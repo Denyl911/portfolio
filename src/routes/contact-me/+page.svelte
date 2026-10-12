@@ -63,14 +63,17 @@ $effect(() => {
 	return () => clearTimeout(highlightTimer);
 });
 
-const contactItems = [{ type: 'email', value: 'imdenyl@gmail.com' }];
+const contactItems = [
+	{ type: 'email', value: 'imdenyl@proton.me' },
+	{ type: 'email', value: 'imdenyl@gmail.com' },
+];
 
 const findMeAlsoInItems = [
-	{ name: 'Youtube', link: 'https://www.youtube.com/@denilsondelarosa5649' },
+	{ name: 'Youtube', link: 'https://www.youtube.com/@d-rose911' },
 	{ name: 'Mastodon', link: 'https://mastodon.social/@denyl' },
 	{
 		name: 'LinkedIn',
-		link: 'https://www.linkedin.com/in/denilson-de-la-rosa-s%C3%A1nchez-7171281b9',
+		link: 'https://www.linkedin.com/in/denilson-de-la-rosa-s-7171281b9',
 	},
 	{ name: 'Github', link: 'https://github.com/Denyl911' },
 ];

@@ -21,7 +21,7 @@ import GlareHover from '$lib/components/bits/GlareHover.svelte';
 			>
 			<a
 				data-interactive-cursor="navitem"
-				href="https://www.linkedin.com/in/denilson-de-la-rosa-s%C3%A1nchez-7171281b9"
+				href="https://www.linkedin.com/in/denilson-de-la-rosa-s-7171281b9"
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label="LinkedIn"

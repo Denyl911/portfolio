@@ -13,8 +13,8 @@ export const apps: OsApp[] = [
 		id: 'terminal',
 		name: 'Terminal',
 		icon: 'terminal',
-		enabled: false,
-		component: () => import('./ComingSoon.svelte'),
+		enabled: true,
+		component: () => import('./terminal/TerminalApp.svelte'),
 	},
 	{
 		id: 'games',

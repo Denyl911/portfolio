@@ -19,6 +19,9 @@
 			"a11y": {
 				"useAnchorContent": "off",
 				"useValidAnchor": "info"
+			},
+			"suspicious": {
+				"noAssignInExpressions": "warn"
 			}
 		}
 	},

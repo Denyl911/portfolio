@@ -1,6 +1,6 @@
+import { skillCategories, skills } from '$lib/data/skills';
 import type { audio as audioType } from '../../audio/engine.svelte';
 import type { os as osType } from '../../state/os.svelte';
-import { skillCategories, skills } from '$lib/data/skills';
 import { enabledApps, getApp } from '../registry';
 import { C_NUM, C_STR, highlightJson, type Seg } from './format';
 
@@ -13,6 +13,9 @@ export type TermCtx = {
 	resolution: string;
 	uptime: string;
 	sudoAttempts: number;
+	cwd: string;
+	setCwd: (p: string) => void;
+	go: (href: string) => void;
 };
 
 let uid = 0;
@@ -35,6 +38,9 @@ export const COMMANDS: Record<string, { usage: string; desc: string }> = {
 	},
 	'fetch-skills': { usage: 'fetch-skills', desc: 'Print tech stack as JSON' },
 	open: { usage: 'open <app>', desc: 'Open an app (music, terminal, ...)' },
+	ls: { usage: 'ls [path]', desc: 'List site pages' },
+	pwd: { usage: 'pwd', desc: 'Print current path' },
+	cd: { usage: 'cd <path>', desc: 'Navigate the site (.. ~ /)' },
 	sudo: { usage: 'sudo', desc: 'Become superuser (good luck)' },
 	whoami: { usage: 'whoami', desc: 'Who are you?' },
 	clear: { usage: 'clear', desc: 'Clear the screen' },
@@ -43,6 +49,39 @@ export const COMMANDS: Record<string, { usage: string; desc: string }> = {
 export function parse(input: string): { cmd: string; args: string[] } {
 	const parts = input.trim().split(/\s+/).filter(Boolean);
 	return { cmd: (parts[0] ?? '').toLowerCase(), args: parts.slice(1) };
+}
+
+/** Site pages exposed as a tiny virtual filesystem. */
+export const PAGES = [
+	{ id: 'home', path: '/', label: '_hello' },
+	{ id: 'about-me', path: '/about-me', label: '_about-me' },
+	{ id: 'projects', path: '/projects', label: '_projects' },
+	{ id: 'contact-me', path: '/contact-me', label: '_contact-me' },
+];
+
+/**
+ * Resolve a cd/ls argument against cwd. Handles absolute paths, relative,
+ * `.`, `..`, `~` and no-arg (home). Returns the normalized path, or null
+ * when it matches no known page.
+ */
+export function resolvePath(
+	cwd: string,
+	arg: string | undefined,
+): string | null {
+	let raw = (arg ?? '').trim();
+	if (raw === '' || raw === '~') raw = '/';
+	const parts: string[] = raw.startsWith('/')
+		? []
+		: cwd.split('/').filter(Boolean);
+	for (const seg of raw.split('/')) {
+		if (seg === '' || seg === '.') continue;
+		else if (seg === '..') parts.pop();
+		else if (seg === '~') parts.length = 0;
+		else parts.push(seg.toLowerCase());
+	}
+	const path = `/${parts.join('/')}`;
+	if (path === '/') return '/';
+	return PAGES.some((p) => p.path === path) ? path : null;
 }
 
 const ART = [
@@ -206,6 +245,33 @@ function sudo(ctx: TermCtx): TermLine[] {
 	return [err('OK, the FBI has been notified. (Not really.)')];
 }
 
+function ls(args: string[], ctx: TermCtx): TermLine[] {
+	const target = resolvePath(ctx.cwd, args[0]);
+	if (target === null) return [err(`ls: no such directory: ${args[0] ?? ''}`)];
+	if (target !== '/') return [];
+	const segs: Seg[] = [];
+	for (const p of PAGES) {
+		if (p.path === '/') continue;
+		segs.push({ t: `${p.id}/  `, c: ctx.accent });
+	}
+	return [line('out', segs)];
+}
+
+function pwd(ctx: TermCtx): TermLine[] {
+	return [line('out', [{ t: ctx.cwd }])];
+}
+
+function cd(args: string[], ctx: TermCtx): TermLine[] {
+	const target = resolvePath(ctx.cwd, args[0]);
+	if (target === null) return [err(`cd: no such directory: ${args[0] ?? ''}`)];
+	if (target === ctx.cwd) return [];
+	ctx.setCwd(target);
+	// Leaving the Phone page unmounts the terminal (state is persisted),
+	// so navigating IS the command's effect.
+	ctx.go(target);
+	return [];
+}
+
 export type RunResult = { lines: TermLine[]; clear?: boolean };
 
 export async function run(raw: string, ctx: TermCtx): Promise<RunResult> {
@@ -224,6 +290,12 @@ export async function run(raw: string, ctx: TermCtx): Promise<RunResult> {
 			return { lines: fetchSkills() };
 		case 'open':
 			return { lines: openApp(args, ctx) };
+		case 'ls':
+			return { lines: ls(args, ctx) };
+		case 'pwd':
+			return { lines: pwd(ctx) };
+		case 'cd':
+			return { lines: cd(args, ctx) };
 		case 'sudo':
 			return { lines: sudo(ctx) };
 		case 'whoami':

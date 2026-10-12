@@ -14,6 +14,7 @@ import {
 import {
 	fallbackReply,
 	makeMsg,
+	nextScriptBeat,
 	resolveReply,
 	type ScriptedReply,
 	typingDelay,
@@ -105,7 +106,7 @@ function send(threadId: string, text: string) {
 	const c = getContact(threadId);
 	if (!t || !c) return;
 	t.messages = [...t.messages.slice(-99), makeMsg('me', text)];
-	const r = resolveReply(c, t, text);
+	const r = resolveReply(c, text);
 	persist();
 	if (r.kind === 'llm') {
 		void sendLlm(threadId);
@@ -118,9 +119,15 @@ async function sendLlm(threadId: string) {
 	const c: Contact | undefined = getContact(threadId);
 	const t = threads[threadId];
 	if (!c || !t) return;
-	// One in-flight LLM reply per thread: extra messages get the local fallback.
+	// One in-flight LLM reply per thread. Without LLM (busy or failure),
+	// serve the offline tour: next script beat, then generic fallbacks.
+	const offline = () => {
+		const live = threads[threadId];
+		if (!live) return;
+		scheduleReply(threadId, nextScriptBeat(c, live) ?? fallbackReply(c, live));
+	};
 	if (llmBusy[threadId]) {
-		scheduleReply(threadId, fallbackReply(c, t));
+		offline();
 		return;
 	}
 	llmBusy[threadId] = true;
@@ -137,8 +144,7 @@ async function sendLlm(threadId: string) {
 		deliver(threadId, text);
 	} catch {
 		if (typingIn === threadId) typingIn = null;
-		const live = threads[threadId];
-		if (live) scheduleReply(threadId, fallbackReply(c, live));
+		offline();
 	} finally {
 		llmBusy[threadId] = false;
 	}

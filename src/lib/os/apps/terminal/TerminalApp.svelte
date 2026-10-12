@@ -1,11 +1,17 @@
 <script lang="ts">
 import { onMount, tick } from 'svelte';
+import { goto } from '$app/navigation';
 import { audio } from '../../audio/engine.svelte';
 import { themeAccent } from '../../audio/tracks';
 import { os } from '../../state/os.svelte';
 import { run, type TermCtx, type TermLine } from './commands';
 
-type SavedTerm = { lines: TermLine[]; history: string[]; sudo: number };
+type SavedTerm = {
+	lines: TermLine[];
+	history: string[];
+	sudo: number;
+	cwd: string;
+};
 
 const PROMPT = '➜ ~';
 const C_PROMPT = '#43d9ad';
@@ -13,6 +19,7 @@ const C_PROMPT = '#43d9ad';
 let lines = $state<TermLine[]>([]);
 let history = $state<string[]>([]);
 let sudoAttempts = $state(0);
+let cwd = $state('/');
 let value = $state('');
 let histIdx = $state(-1);
 let scroller: HTMLDivElement | null = $state(null);
@@ -41,6 +48,13 @@ function ctx(): TermCtx {
 				: `${window.innerWidth}x${window.innerHeight}`,
 		uptime: fmtUptime(),
 		sudoAttempts,
+		cwd,
+		setCwd: (p: string) => {
+			cwd = p;
+		},
+		go: (href: string) => {
+			void goto(href);
+		},
 	};
 }
 
@@ -49,6 +63,7 @@ function persist() {
 		lines: lines.slice(-200),
 		history: history.slice(-50),
 		sudo: sudoAttempts,
+		cwd,
 	});
 }
 
@@ -59,7 +74,7 @@ async function submit(raw: string) {
 		{
 			id: Date.now() + Math.random(),
 			kind: 'in',
-			segs: [{ t: `${PROMPT} `, c: C_PROMPT }, { t: raw }],
+			segs: [{ t: `➜ ${cwd} `, c: C_PROMPT }, { t: raw }],
 		},
 	];
 	if (input !== '') {
@@ -102,6 +117,8 @@ onMount(async () => {
 		lines = saved.lines.slice(-200);
 		history = saved.history ?? [];
 		sudoAttempts = saved.sudo ?? 0;
+		if (typeof saved.cwd === 'string' && saved.cwd.startsWith('/'))
+			cwd = saved.cwd;
 	} else {
 		const c = ctx();
 		const res = await run('neofetch', c);
@@ -138,9 +155,9 @@ onMount(async () => {
 	<form
 		class="flex shrink-0 items-center gap-2 border-t border-white/10 px-3 py-2"
 		onsubmit={(e) => {
-			e.preventDefault();
-			void submit(value);
-		}}
+	e.preventDefault();
+	void submit(value);
+}}
 	>
 		<span
 			aria-hidden="true"

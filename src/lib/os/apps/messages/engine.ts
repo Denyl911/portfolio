@@ -10,15 +10,15 @@ export type ScriptedReply = {
 
 export type Resolution = ScriptedReply | { kind: 'llm' };
 
-/** Resolve the next reply: keyword hit → script beat → LLM. Pure. */
-export function resolveReply(
-	contact: Contact,
-	thread: ThreadState,
-	text: string,
-): Resolution {
+/** Resolve the next reply: keyword hit → LLM. Pure.
+ *  Script beats are NOT consumed here: they are the offline tour, served
+ *  via nextScriptBeat() when the LLM is unavailable (see MessagesApp).
+ */
+export function resolveReply(contact: Contact, text: string): Resolution {
 	const t = text.toLowerCase();
 	for (const k of contact.keywords) {
-		if (k.match.some((m) => t.includes(m))) {
+		// Word boundaries: 'ai' must not match 'said', 'git' must not match 'github'.
+		if (k.match.some((m) => new RegExp(`\\b${escapeRegExp(m)}\\b`).test(t))) {
 			return {
 				kind: 'scripted',
 				text: k.reply,
@@ -28,17 +28,26 @@ export function resolveReply(
 			};
 		}
 	}
-	if (thread.scriptIdx < contact.script.length) {
-		const b = contact.script[thread.scriptIdx];
-		return {
-			kind: 'scripted',
-			text: b.reply,
-			quick: b.quick ?? contact.quick,
-			advance: true,
-			cta: b.cta,
-		};
-	}
 	return { kind: 'llm' };
+}
+
+/**
+ * Next script beat for the offline tour (no LLM available). Returns null
+ * when the script is exhausted. Caller advances thread.scriptIdx.
+ */
+export function nextScriptBeat(
+	contact: Contact,
+	thread: ThreadState,
+): (ScriptedReply & { advance: true }) | null {
+	if (thread.scriptIdx >= contact.script.length) return null;
+	const b = contact.script[thread.scriptIdx];
+	return {
+		kind: 'scripted',
+		text: b.reply,
+		quick: b.quick ?? contact.quick,
+		advance: true,
+		cta: b.cta,
+	};
 }
 
 /** Generic fallback when the LLM is unavailable. Pure. */
@@ -49,6 +58,10 @@ export function fallbackReply(
 	const fb =
 		contact.fallbacks[thread.messages.length % contact.fallbacks.length];
 	return { kind: 'scripted', text: fb, quick: contact.quick, advance: false };
+}
+
+function escapeRegExp(s: string): string {
+	return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /** Typing delay scaled to reply length, clamped. */

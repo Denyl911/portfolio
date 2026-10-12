@@ -75,6 +75,12 @@ export const CONTACTS: Contact[] = [
 					'Note G holds what many call the first computer algorithm — for Bernoulli numbers. The Ada language was named after me in 1980.',
 			},
 			{
+				match: ['note'],
+				reply:
+					'Notes A through G annotate Menabrea’s paper. Note G holds the Bernoulli algorithm — my most famous pages.',
+				quick: ['Bernoulli numbers?', 'Who was Babbage?'],
+			},
+			{
 				match: ['music', 'poetical', 'poetry'],
 				reply:
 					'I called it "poetical science": numbers could compose music, if you teach the Engine how.',
@@ -369,7 +375,7 @@ export const CONTACTS: Contact[] = [
 		],
 		keywords: [
 			{
-				match: ['hire', 'contact', 'email', 'job', 'freelance'],
+				match: ['hire', 'contact', 'email', 'freelance'],
 				reply:
 					'You can reach me right here on the site — message form, no middlemen.',
 				quick: ['Your stack?', 'Experience?'],

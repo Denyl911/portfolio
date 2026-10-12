@@ -28,8 +28,9 @@ export const apps: OsApp[] = [
 		id: 'messages',
 		name: 'Mensajes',
 		icon: 'messages',
-		enabled: false,
-		component: () => import('./ComingSoon.svelte'),
+		enabled: true,
+		keepAlive: true,
+		component: () => import('./messages/MessagesApp.svelte'),
 	},
 	// Las apps futuras sustituyen su component por su import() real
 	// sin tocar Phone.svelte ni OsHost: solo cambian enabled y component.

@@ -47,13 +47,13 @@ export function parse(input: string): { cmd: string; args: string[] } {
 
 const ART = [
 	'         .--.         ',
-	'       .\'    \'.       ',
-	'     .\'  ____  \'.     ',
+	"       .'    '.       ",
+	"     .'  ____  '.     ",
 	'    /   /    \\   \\    ',
 	'   |   |  ()  |   |   ',
 	'    \\   \\____/   /    ',
-	'     \'.        .\'     ',
-	'       \'.____.\'       ',
+	"     '.        .'     ",
+	"       '.____.'       ",
 ];
 
 function neofetch(ctx: TermCtx): TermLine[] {
@@ -211,8 +211,8 @@ export type RunResult = { lines: TermLine[]; clear?: boolean };
 export async function run(raw: string, ctx: TermCtx): Promise<RunResult> {
 	const { cmd, args } = parse(raw);
 	if (cmd === '') return { lines: [] };
-  switch (cmd) {
-    case 'fastfetch':
+	switch (cmd) {
+		case 'fastfetch':
 		case 'neofetch':
 			return { lines: neofetch(ctx) };
 		case 'help':

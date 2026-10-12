@@ -52,3 +52,17 @@ El lock suma scanlines y un aura teñida con el acento del tema musical.
    con botón visible de restaurar; en MVP queda `null`.
 
 Sin tocar `Phone.svelte`, `MiniPlayer.svelte` ni `AudioEngine`.
+
+## Mensajes + LLM (OpenRouter, capa free)
+
+Cuando un mensaje no coincide con keywords ni guion, la app llama a
+`POST /api/chat` (`src/routes/api/chat/+server.ts`), un proxy server-side
+hacia OpenRouter: la key **nunca** sale al cliente. Sin key o ante cualquier
+fallo, responde el banco local de `fallbacks` (degradación silenciosa).
+
+Setup: copiar `.env.example` a `.env` y definir `OPENROUTER_API_KEY`
+(key free de https://openrouter.ai/keys). Opcional: `OPENROUTER_MODEL`
+(por defecto un modelo con sufijo `:free`). Cada contacto define su
+`persona` (biblia del personaje) en `chats.ts`; el system prompt limita a
+<45 palabras en inglés y prohibe romper personaje. Una respuesta LLM en
+vuelo por hilo como máximo; el historial enviado se capa a 10 mensajes.

@@ -3,7 +3,7 @@ import type { OsApp } from './types';
 export const apps: OsApp[] = [
 	{
 		id: 'music',
-		name: 'Música',
+		name: 'Music',
 		icon: 'music',
 		enabled: true,
 		keepAlive: true,
@@ -18,15 +18,15 @@ export const apps: OsApp[] = [
 	},
 	{
 		id: 'games',
-		name: 'Juegos',
+		name: 'Games',
 		icon: 'games',
-		enabled: false,
+		enabled: true,
 		keepAlive: true,
-		component: () => import('./ComingSoon.svelte'),
+		component: () => import('./games/GamesApp.svelte'),
 	},
 	{
 		id: 'messages',
-		name: 'Mensajes',
+		name: 'Messages',
 		icon: 'messages',
 		enabled: true,
 		keepAlive: true,

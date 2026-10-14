@@ -66,3 +66,14 @@ Setup: copiar `.env.example` a `.env` y definir `OPENROUTER_API_KEY`
 `persona` (biblia del personaje) en `chats.ts`; el system prompt limita a
 <45 palabras en inglés y prohibe romper personaje. Una respuesta LLM en
 vuelo por hilo como máximo; el historial enviado se capa a 10 mensajes.
+
+## Juegos (binjgb WASM)
+
+Harness propio en `apps/games/emulator.ts` sobre el build MIT vendorizado
+(`static/vendor/binjgb/`, ver `THIRD-PARTY.md`). Detalle que muerde:
+`emulator_new_simple` solo copia la referencia del ROM (zero-copy), así que
+`emulator_delete()` ya libera esos bytes — el harness **nunca** hace `_free`
+del ROM (doble-free comprobado que corrompe el heap al tercer juego).
+Batería por juego en `gb-battery-<id>` y snapshots en `gb-state-<id>`
+(`localStorage`, con `try/catch` por cuota). ROMs en `static/roms/`
+(git-ignorados, solo nombres+licencia en `catalog.ts`).

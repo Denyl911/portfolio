@@ -21,3 +21,7 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Game ROMs stay local (see static/roms/README.md)
+static/roms/*.gb
+static/roms/*.gbc

@@ -99,5 +99,22 @@
 	"os.soon": "Bientôt",
 	"os.soonHint": "Cette app est en route",
 	"os.appsLabel": "Applications",
-	"os.lock": "Verrouiller l’écran"
+	"os.lock": "Verrouiller l’écran",
+	"os.games.loading": "Chargement de la ROM…",
+	"os.games.missingTitle": "ROM manquante",
+	"os.games.missingText": "Déposez le fichier du jeu dans :",
+	"os.games.exit": "Retour aux jeux",
+	"os.games.pause": "Pause",
+	"os.games.resume": "Reprendre",
+	"os.games.mute": "Muet",
+	"os.games.unmute": "Activer le son",
+	"os.games.help": "Aide des contrôles",
+	"os.games.kDpad": "Croix",
+	"os.games.kB": "Bouton B",
+	"os.games.kA": "Bouton A",
+	"os.games.kStart": "Start",
+	"os.games.kSelect": "Select",
+	"os.games.kPause": "Pause",
+	"os.games.kMute": "Muet",
+	"os.games.kMenu": "Menu"
 }

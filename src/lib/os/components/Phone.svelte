@@ -7,6 +7,7 @@ import {
 	Signal,
 	Wifi,
 } from 'lucide-svelte';
+import type { Component } from 'svelte';
 // biome-ignore lint/correctness/noUnusedImports: i18n translation
 import { _ } from 'svelte-i18n';
 import { getApp } from '../apps/registry';
@@ -29,6 +30,17 @@ $effect(() => {
 });
 
 const activeApp = $derived(os.activeApp ? getApp(os.activeApp) : undefined);
+// Keep-alive: apps flagged keepAlive mount once and survive app switches
+// (hidden, not unmounted) so emulators keep their state.
+let appModules = $state<Record<string, Promise<{ default: Component }>>>({});
+
+$effect(() => {
+	const id = os.activeApp;
+	const app = id ? getApp(id) : undefined;
+	if (id && app?.keepAlive && !appModules[id]) {
+		appModules[id] = app.component();
+	}
+});
 const effectClass = $derived(
 	os.screenEffect === 'matrix'
 		? 'os-fx-matrix'
@@ -95,7 +107,13 @@ const effectClass = $derived(
 					</p>
 					<span class="w-9" aria-hidden="true"></span>
 				</div>
-				<div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+			{/if}
+			<div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+				{#if !activeApp}
+					{#await import('./HomeScreen.svelte') then { default: HomeScreen }}
+						<HomeScreen />
+					{/await}
+				{:else if !activeApp.keepAlive}
 					{#await activeApp.component() then { default: App }}
 						<App />
 					{:catch}
@@ -103,14 +121,24 @@ const effectClass = $derived(
 							{$_('os.loadError')}
 						</p>
 					{/await}
-				</div>
-			{:else}
-				<div class="flex min-h-0 flex-1 flex-col overflow-hidden">
-					{#await import('./HomeScreen.svelte') then { default: HomeScreen }}
-						<HomeScreen />
-					{/await}
-				</div>
-			{/if}
+				{/if}
+				{#each Object.entries(appModules) as [id, mod] (id)}
+					<div
+						class="min-h-0 flex-1 flex-col overflow-hidden {os.unlocked &&
+						os.activeApp === id
+							? 'flex'
+							: 'hidden'}"
+					>
+						{#await mod then { default: KeptApp }}
+							<KeptApp />
+						{:catch}
+							<p class="p-4 text-center text-xs text-red-300">
+								{$_('os.loadError')}
+							</p>
+						{/await}
+					</div>
+				{/each}
+			</div>
 			<!-- Barra inferior: inicio -->
 			<div class="flex shrink-0 justify-center border-t border-white/10 py-1.5">
 				<button

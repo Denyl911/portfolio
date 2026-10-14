@@ -99,5 +99,22 @@
 	"os.soon": "Soon",
 	"os.soonHint": "This app is on the way",
 	"os.appsLabel": "Applications",
-	"os.lock": "Lock screen"
+	"os.lock": "Lock screen",
+	"os.games.loading": "Loading ROM…",
+	"os.games.missingTitle": "ROM missing",
+	"os.games.missingText": "Drop the game file in:",
+	"os.games.exit": "Back to games",
+	"os.games.pause": "Pause game",
+	"os.games.resume": "Resume game",
+	"os.games.mute": "Mute game",
+	"os.games.unmute": "Unmute game",
+	"os.games.help": "Controls help",
+	"os.games.kDpad": "D-pad",
+	"os.games.kB": "Button B",
+	"os.games.kA": "Button A",
+	"os.games.kStart": "Start",
+	"os.games.kSelect": "Select",
+	"os.games.kPause": "Pause",
+	"os.games.kMute": "Mute",
+	"os.games.kMenu": "Menu"
 }

@@ -5,6 +5,7 @@ import {
 	Rabbit,
 	Pause,
 	Play,
+	Upload,
 	Volume2,
 	VolumeX,
 	X,
@@ -14,7 +15,7 @@ import { onDestroy, onMount, tick } from 'svelte';
 import { _ } from 'svelte-i18n';
 import { audio } from '../../audio/engine.svelte';
 import { os } from '../../state/os.svelte';
-import { GAMES, getGame } from './catalog';
+import { GAMES, getGame, type GameEntry } from './catalog';
 import { GbEmulator, type GbButton } from './emulator';
 import GamePad from './controls/GamePad.svelte';
 import { KEYMAP, UI_KEYS, type UiAction } from './controls/keymap';
@@ -22,6 +23,8 @@ import { KEYMAP, UI_KEYS, type UiAction } from './controls/keymap';
 const ROM_CACHE = new Map<string, ArrayBuffer>();
 const BAT_KEY = (id: string) => `gb-battery-${id}`;
 const STATE_KEY = (id: string) => `gb-state-${id}`;
+const CUSTOM_ID = 'custom';
+const MAX_ROM_BYTES = 8 * 1024 * 1024;
 
 const CARD_ICONS = { rabbit: Rabbit, blocks: Blocks, flag: Flag } as const;
 
@@ -36,10 +39,26 @@ let muted = $state(false);
 let showHelp = $state(false);
 let coarse = $state(false);
 let keysAttached = false;
+let customName = $state('');
+let battId = $state('');
+let fileInput: HTMLInputElement | null = $state(null);
 
 let canvasEl: HTMLCanvasElement | null = $state(null);
 
-const game = $derived(gameId ? getGame(gameId) : undefined);
+const game = $derived<GameEntry | undefined>(
+	gameId === CUSTOM_ID
+		? {
+				id: CUSTOM_ID,
+				title: customName || 'Custom ROM',
+				rom: customName,
+				accent: '#8b98a9',
+				icon: 'blocks',
+				license: '',
+			}
+		: gameId
+			? getGame(gameId)
+			: undefined,
+);
 
 function loadBattery(id: string): Uint8Array | undefined {
 	try {
@@ -75,14 +94,25 @@ function stashSnapshot() {
 	// Snapshot only when paused: exiting while running means a fresh boot
 	// next time. (Battery SRAM always persists — that's the cartridge's own
 	// save, independent of this snapshot.)
-	if (!emu || !gameId || !paused) return;
+	if (!emu || !battId || !paused) return;
 	try {
 		const snap = emu.saveState();
 		if (snap)
-			localStorage.setItem(STATE_KEY(gameId), JSON.stringify(Array.from(snap)));
+			localStorage.setItem(STATE_KEY(battId), JSON.stringify(Array.from(snap)));
 	} catch {
 		/* quota ignored */
 	}
+}
+
+function customStore(name: string): string {
+	return `custom-${name
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.slice(0, 40)}`;
+}
+
+function saveProgress() {
+	os.saveAppState('games', { gameId, customName, store: battId });
 }
 
 function clearSnapshot(id: string) {
@@ -101,11 +131,16 @@ function destroyEmu() {
 	detachKeys();
 }
 
-async function selectGame(id: string, opts?: { startPaused?: boolean }) {
-	const g = getGame(id);
-	if (!g) return;
+async function boot(
+	entry: { id: string; title: string },
+	loadRom: () => Promise<ArrayBuffer>,
+	store: string,
+	opts?: { startPaused?: boolean },
+) {
 	destroyEmu();
-	gameId = id;
+	gameId = entry.id;
+	battId = store;
+	if (entry.id === CUSTOM_ID) customName = entry.title;
 	view = 'emu';
 	status = 'loading';
 	paused = false;
@@ -113,26 +148,17 @@ async function selectGame(id: string, opts?: { startPaused?: boolean }) {
 	audio.pause();
 	await tick();
 	try {
-		let rom = ROM_CACHE.get(id);
-		if (!rom) {
-			const res = await fetch(`/roms/${g.rom}`);
-			if (!res.ok) {
-				status = 'missing';
-				return;
-			}
-			rom = await res.arrayBuffer();
-			ROM_CACHE.set(id, rom);
-		}
+		const rom = await loadRom();
 		if (!canvasEl) throw new Error('no-canvas');
 		const em = await GbEmulator.create(canvasEl, {
 			rom,
-			battery: loadBattery(id),
+			battery: loadBattery(store),
 			muted,
-			onBattery: (b) => saveBattery(id, b),
+			onBattery: (b) => saveBattery(store, b),
 		});
 		// Restore exact position only if we left paused (e.g. after lock).
 		// Otherwise the ROM boots fresh from the start.
-		const snap = loadSavedState(id);
+		const snap = loadSavedState(store);
 		const restored = snap ? em.loadState(snap) : false;
 		emu = em;
 		status = 'ready';
@@ -144,21 +170,72 @@ async function selectGame(id: string, opts?: { startPaused?: boolean }) {
 			paused = true;
 		}
 		attachKeys();
-		os.saveAppState('games', { gameId });
+		saveProgress();
 	} catch (e) {
 		status = (e as Error).message === 'missing' ? 'missing' : 'error';
 	}
 }
 
+async function selectGame(id: string, opts?: { startPaused?: boolean }) {
+	const g = getGame(id);
+	if (!g) return;
+	await boot(
+		{ id: g.id, title: g.title },
+		async () => {
+			let rom = ROM_CACHE.get(id);
+			if (!rom) {
+				const res = await fetch(`/roms/${g.rom}`);
+				if (!res.ok) throw new Error('missing');
+				rom = await res.arrayBuffer();
+				ROM_CACHE.set(id, rom);
+			}
+			return rom;
+		},
+		id,
+		opts,
+	);
+}
+
+async function loadCustomFile(file: File) {
+	if (
+		!/\.gbc?$/i.test(file.name) ||
+		file.size === 0 ||
+		file.size > MAX_ROM_BYTES
+	) {
+		destroyEmu();
+		gameId = CUSTOM_ID;
+		battId = customStore(file.name);
+		customName = file.name;
+		view = 'emu';
+		status = 'error';
+		paused = false;
+		return;
+	}
+	const bytes = await file.arrayBuffer();
+	ROM_CACHE.set(CUSTOM_ID, bytes);
+	await boot(
+		{ id: CUSTOM_ID, title: file.name },
+		async () => bytes,
+		customStore(file.name),
+	);
+}
+
+function onFilePicked(e: Event) {
+	const input = e.target as HTMLInputElement;
+	const file = input.files?.[0];
+	input.value = '';
+	if (file) void loadCustomFile(file);
+}
+
 function exitToMenu() {
 	if (paused) stashSnapshot();
-	else if (gameId) clearSnapshot(gameId);
+	else if (battId) clearSnapshot(battId);
 	destroyEmu();
 	view = 'menu';
 	gameId = null;
 	status = 'menu';
 	paused = false;
-	os.saveAppState('games', { gameId: null });
+	os.saveAppState('games', { gameId: null, customName: '', store: '' });
 }
 
 function pauseGame() {
@@ -267,9 +344,27 @@ onMount(() => {
 	document.addEventListener('visibilitychange', onVisibility);
 	// Resume where we left off (e.g. after lock): reload ROM + snapshot,
 	// starting paused (no gesture on remount, so no autoplay).
-	const saved = os.loadAppState<{ gameId: string | null }>('games');
+	const saved = os.loadAppState<{
+		gameId: string | null;
+		customName?: string;
+		store?: string;
+	}>('games');
 	if (saved?.gameId && getGame(saved.gameId)) {
 		void selectGame(saved.gameId, { startPaused: true });
+	} else if (saved?.gameId === CUSTOM_ID && saved.store) {
+		const cached = ROM_CACHE.get(CUSTOM_ID);
+		if (cached) {
+			const store = saved.store;
+			customName = saved.customName ?? 'Custom ROM';
+			void boot(
+				{ id: CUSTOM_ID, title: customName },
+				async () => cached,
+				store,
+				{
+					startPaused: true,
+				},
+			);
+		}
 	}
 	return () => document.removeEventListener('visibilitychange', onVisibility);
 });
@@ -327,6 +422,38 @@ onDestroy(() => {
 					>
 				</button>
 			{/each}
+			<button
+				type="button"
+				onclick={() => fileInput?.click()}
+				aria-label={$_('os.games.customTitle')}
+				class="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-white/20 bg-transparent p-3 text-left transition-all hover:scale-[1.02] hover:border-white/40 active:scale-[0.98]"
+			>
+				<span
+					class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300"
+				>
+					<Upload size={26} aria-hidden="true" />
+				</span>
+				<span class="min-w-0 flex-1">
+					<span class="block truncate text-sm font-bold text-white">
+						{$_('os.games.customTitle')}
+					</span>
+					<span class="mt-1 block truncate text-[10px] text-slate-500">
+						{$_('os.games.customSub')}
+					</span>
+				</span>
+				<span
+					aria-hidden="true"
+					class="shrink-0 text-lg text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-white"
+					>›</span
+				>
+			</button>
+			<input
+				bind:this={fileInput}
+				type="file"
+				accept=".gb,.gbc"
+				hidden
+				onchange={onFilePicked}
+			>
 		</div>
 	{:else}
 		<div class="flex min-h-0 flex-1 flex-col gap-1.5 p-2">
@@ -348,7 +475,7 @@ onDestroy(() => {
 						</p>
 					</div>
 				{/if}
-				{#if status === 'missing' || status === 'error'}
+				{#if status === 'missing'}
 					<div
 						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-[#011627]/95 p-4 text-center"
 					>
@@ -362,6 +489,25 @@ onDestroy(() => {
 							class="rounded bg-white/10 px-2 py-1 text-[11px] text-[#fea55f]"
 							>static/roms/{game?.rom}</code
 						>
+						<button
+							type="button"
+							onclick={exitToMenu}
+							class="mt-1 rounded-lg border border-white/20 px-3 py-1.5 text-xs text-white hover:border-white/40"
+						>
+							{$_('os.games.exit')}
+						</button>
+					</div>
+				{/if}
+				{#if status === 'error'}
+					<div
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-[#011627]/95 p-4 text-center"
+					>
+						<p class="text-sm font-bold text-white">
+							{$_('os.games.invalidTitle')}
+						</p>
+						<p class="text-[11px] text-slate-400">
+							{$_('os.games.invalidText')}
+						</p>
 						<button
 							type="button"
 							onclick={exitToMenu}

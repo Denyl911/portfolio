@@ -116,5 +116,9 @@
 	"os.games.kSelect": "Select",
 	"os.games.kPause": "Pausa",
 	"os.games.kMute": "Silenciar",
-	"os.games.kMenu": "Menú"
+	"os.games.kMenu": "Menú",
+	"os.games.customTitle": "ROM personalizado",
+	"os.games.customSub": "Archivo .gb / .gbc de tu dispositivo",
+	"os.games.invalidTitle": "ROM no válida",
+	"os.games.invalidText": "Ese archivo no es una ROM válida de Game Boy."
 }

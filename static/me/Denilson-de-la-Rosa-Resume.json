@@ -14,7 +14,7 @@
   },
   "basics": {
     "name": "Denilson De La Rosa",
-    "headline": "Backend Engineer · Go · Bun · TypeScript",
+    "headline": "Backend Engineer · Bun · Node.js · TypeScript",
     "email": "imdenyl@gmail.com",
     "phone": "+52 (228) 409 6902",
     "location": "Xalapa, Veracruz, Mexico",
@@ -39,7 +39,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p><strong>Backend-focused full-stack engineer</strong> with <strong>2+ years designing and shipping production APIs</strong> and the data models behind them.</p><p>Core stack: <strong>Go (Fiber/Huma/GORM)</strong> and <strong>Bun + Elysia + Drizzle</strong> with PostgreSQL and MariaDB — auth, migrations, OpenAPI, background workers, audit logs and tests. I also build the client when the product needs one: SvelteKit, React, Vue, React Native and Tauri.</p><p>Delivered <strong>15+ projects</strong> for clients in retail, insurance, events and media, <strong>owning backend architecture from schema to deploy</strong>. <strong>National finalist at InnovaTecNM 2024</strong>. English C1, Spanish native.</p>"
+    "content": "<p><strong>Backend-focused full-stack engineer</strong> with <strong>2+ years designing and shipping production APIs</strong> and the data models behind them.</p><p>Primary stack: <strong>Bun + Elysia + Drizzle</strong> and <strong>Node.js/Express</strong> with PostgreSQL and MariaDB — auth, migrations, OpenAPI, background workers, audit logs and tests. I also use <strong>Go (Fiber/Huma/GORM)</strong> for services that benefit from it, and build the client when the product needs one: SvelteKit, React, Vue, React Native and Tauri.</p><p>Delivered <strong>15+ projects</strong> for clients in retail, insurance, events and media, <strong>owning backend architecture from schema to deploy</strong>. <strong>National finalist at InnovaTecNM 2024</strong>. English C1, Spanish native.</p>"
   },
   "sections": {
     "profiles": {
@@ -119,7 +119,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<ul><li>Own end-to-end delivery of client platforms: scope, data modeling, API design, implementation, deployment and handover.</li><li>Design production APIs in <strong>Go (Fiber/Huma/GORM)</strong> and <strong>Bun + Elysia + Drizzle</strong> over PostgreSQL/MariaDB, with JWT auth, migrations, OpenAPI docs, background workers and tests.</li><li>Model relational data and access rules — multi-level permissions, audit trails, expiring reservations — and integrate third-party services (S3, Stripe, WordPress, Telegram, Google IAP).</li><li>Build the clients when needed: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native and Tauri 2 across desktop, web and Android.</li><li>Work directly with non-technical stakeholders: translate requirements into milestones, demo increments, document APIs and hand over maintainable codebases.</li><li><strong>Stack:</strong> Go, Bun, TypeScript, PostgreSQL, MariaDB, Drizzle, GORM, Docker/Podman, AWS S3, Stripe.</li></ul>",
+          "description": "<ul><li>Own end-to-end delivery of client platforms: scope, data modeling, API design, implementation, deployment and handover.</li><li>Design production APIs primarily with <strong>Bun + Elysia + Drizzle</strong> and <strong>Node.js/Express</strong> over PostgreSQL/MariaDB — JWT auth, migrations, OpenAPI docs, background workers and tests — and use <strong>Go (Fiber/Huma/GORM)</strong> for services that benefit from it.</li><li>Model relational data and access rules — multi-level permissions, audit trails, expiring reservations — and integrate third-party services (S3, Stripe, WordPress, Telegram, Google IAP).</li><li>Build the clients when needed: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native and Tauri 2 across desktop, web and Android.</li><li>Work directly with non-technical stakeholders: translate requirements into milestones, demo increments, document APIs and hand over maintainable codebases.</li><li><strong>Stack:</strong> Bun, Elysia, Node.js, TypeScript, PostgreSQL, MariaDB, Drizzle, Go, Docker/Podman, AWS S3, Stripe.</li></ul>",
           "roles": []
         }
       ]
@@ -166,24 +166,6 @@
       "keepTogether": false,
       "startOnNewPage": false,
       "items": [
-        {
-          "id": "ri2axrivfvmzq5jm7rdmjnl5pz",
-          "hidden": false,
-          "name": "Retail POS & Inventory Platform",
-          "period": "2026",
-          "dates": {
-            "start": "2026",
-            "end": null,
-            "present": false,
-            "raw": "2026"
-          },
-          "website": {
-            "url": "",
-            "label": "",
-            "inlineLink": false
-          },
-          "description": "<p><strong>Private client · case study.</strong> Multi-platform point of sale for desktop, web and Android.</p><ul><li>Go + Fiber/Huma + GORM API on MariaDB with JWT auth, goose migrations and OpenAPI docs.</li><li>SvelteKit 5 + Tauri 2 client: sales, returns, inventory, role-based access and barcode scanning.</li></ul>"
-        },
         {
           "id": "sd4ii70v2dwn5t8pe86zt79bp6",
           "hidden": false,
@@ -237,6 +219,24 @@
             "inlineLink": false
           },
           "description": "<p><strong>Private client · case study.</strong> Automated news discovery, rewriting and publishing.</p><ul><li>Crawl4AI scraping, SearXNG discovery, URL dedup and embedding-based clustering.</li><li>LLM rewriting and enrichment, S3 media, WordPress autopilot and Telegram bot operations.</li></ul>"
+        },
+        {
+          "id": "ri2axrivfvmzq5jm7rdmjnl5pz",
+          "hidden": false,
+          "name": "Retail POS & Inventory Platform",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Private client · case study.</strong> Multi-platform point of sale for desktop, web and Android.</p><ul><li>Go + Fiber/Huma + GORM API on MariaDB with JWT auth, goose migrations and OpenAPI docs.</li><li>SvelteKit 5 + Tauri 2 client: sales, returns, inventory, role-based access and barcode scanning.</li></ul>"
         },
         {
           "id": "4l9wchhu7sto4rxgexz1zyn7nj",
@@ -322,17 +322,15 @@
       "startOnNewPage": false,
       "items": [
         {
-          "id": "ijra2yja2iid8tgqzajgwbd059",
+          "id": "lyl6135ie53i0n5ml6dgzs4p47",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Go",
-          "proficiency": "Advanced",
-          "level": 4,
+          "name": "Bun",
+          "proficiency": "Expert",
+          "level": 5,
           "keywords": [
-            "Fiber",
-            "Huma",
-            "GORM"
+            "Elysia"
           ]
         },
         {
@@ -349,15 +347,15 @@
           ]
         },
         {
-          "id": "lyl6135ie53i0n5ml6dgzs4p47",
+          "id": "ofvpb6mw57bx59iymmru5qkol3",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Bun",
+          "name": "Node.js",
           "proficiency": "Expert",
           "level": 5,
           "keywords": [
-            "Elysia"
+            "Express"
           ]
         },
         {
@@ -366,22 +364,22 @@
           "icon": "",
           "iconColor": "",
           "name": "Elysia",
-          "proficiency": "Advanced",
-          "level": 4,
+          "proficiency": "Expert",
+          "level": 5,
           "keywords": [
             "Drizzle"
           ]
         },
         {
-          "id": "ofvpb6mw57bx59iymmru5qkol3",
+          "id": "2osnc89o5flpuh19cn64938koa",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Node.js",
+          "name": "Drizzle ORM",
           "proficiency": "Advanced",
           "level": 4,
           "keywords": [
-            "Express"
+            "PostgreSQL"
           ]
         },
         {
@@ -410,15 +408,31 @@
           ]
         },
         {
-          "id": "2osnc89o5flpuh19cn64938koa",
+          "id": "ijra2yja2iid8tgqzajgwbd059",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Drizzle ORM",
+          "name": "Go",
           "proficiency": "Advanced",
           "level": 4,
           "keywords": [
-            "PostgreSQL"
+            "Fiber",
+            "Huma",
+            "GORM"
+          ]
+        },
+        {
+          "id": "uik6e71jtmfttl7p3ueswtj5we",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Testing",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "Bun test",
+            "Vitest",
+            "Go test"
           ]
         },
         {
@@ -452,20 +466,6 @@
           "keywords": [
             "Checkout",
             "Catalog migration"
-          ]
-        },
-        {
-          "id": "uik6e71jtmfttl7p3ueswtj5we",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Testing",
-          "proficiency": "Advanced",
-          "level": 4,
-          "keywords": [
-            "Bun test",
-            "Vitest",
-            "Go test"
           ]
         },
         {

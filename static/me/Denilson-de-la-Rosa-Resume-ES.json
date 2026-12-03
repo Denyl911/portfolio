@@ -14,7 +14,7 @@
   },
   "basics": {
     "name": "Denilson De La Rosa",
-    "headline": "Ingeniero Backend · Go · Bun · TypeScript",
+    "headline": "Ingeniero Backend · Bun · Node.js · TypeScript",
     "email": "imdenyl@gmail.com",
     "phone": "+52 (228) 409 6902",
     "location": "Xalapa, Veracruz, México",
@@ -39,7 +39,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p><strong>Ingeniero full-stack con foco en backend</strong> y <strong>más de 2 años diseñando y entregando APIs de producción</strong> y los modelos de datos detrás de ellas.</p><p>Stack principal: <strong>Go (Fiber/Huma/GORM)</strong> y <strong>Bun + Elysia + Drizzle</strong> con PostgreSQL y MariaDB — auth, migraciones, OpenAPI, workers en segundo plano, bitácoras de auditoría y pruebas. También construyo el cliente cuando el producto lo necesita: SvelteKit, React, Vue, React Native y Tauri.</p><p>He entregado <strong>más de 15 proyectos</strong> para clientes de retail, seguros, eventos y medios, <strong>siendo responsable de la arquitectura backend desde el esquema hasta el deploy</strong>. <strong>Finalista nacional en InnovaTecNM 2024</strong>. Inglés C1, español nativo.</p>"
+    "content": "<p><strong>Ingeniero full-stack con foco en backend</strong> y <strong>más de 2 años diseñando y entregando APIs de producción</strong> y los modelos de datos detrás de ellas.</p><p>Stack principal: <strong>Bun + Elysia + Drizzle</strong> y <strong>Node.js/Express</strong> con PostgreSQL y MariaDB — auth, migraciones, OpenAPI, workers en segundo plano, bitácoras de auditoría y pruebas. También uso <strong>Go (Fiber/Huma/GORM)</strong> para servicios donde aporta, y construyo el cliente cuando el producto lo necesita: SvelteKit, React, Vue, React Native y Tauri.</p><p>He entregado <strong>más de 15 proyectos</strong> para clientes de retail, seguros, eventos y medios, <strong>siendo responsable de la arquitectura backend desde el esquema hasta el deploy</strong>. <strong>Finalista nacional en InnovaTecNM 2024</strong>. Inglés C1, español nativo.</p>"
   },
   "sections": {
     "profiles": {
@@ -119,7 +119,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<ul><li>Responsable de la entrega end-to-end de plataformas para clientes: alcance, modelado de datos, diseño de API, implementación, despliegue y entrega.</li><li>Diseño APIs de producción en <strong>Go (Fiber/Huma/GORM)</strong> y <strong>Bun + Elysia + Drizzle</strong> sobre PostgreSQL/MariaDB, con auth JWT, migraciones, docs OpenAPI, workers en segundo plano y pruebas.</li><li>Modelo datos relacionales y reglas de acceso — permisos multinivel, auditoría, reservas con expiración — e integro servicios externos (S3, Stripe, WordPress, Telegram, Google IAP).</li><li>Construyo los clientes cuando hace falta: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native y Tauri 2 en desktop, web y Android.</li><li>Trabajo directo con stakeholders no técnicos: traduzco requisitos a hitos, demuestro incrementos, documento APIs y entrego código mantenible.</li><li><strong>Stack:</strong> Go, Bun, TypeScript, PostgreSQL, MariaDB, Drizzle, GORM, Docker/Podman, AWS S3, Stripe.</li></ul>",
+          "description": "<ul><li>Responsable de la entrega end-to-end de plataformas para clientes: alcance, modelado de datos, diseño de API, implementación, despliegue y entrega.</li><li>Diseño APIs de producción principalmente con <strong>Bun + Elysia + Drizzle</strong> y <strong>Node.js/Express</strong> sobre PostgreSQL/MariaDB — auth JWT, migraciones, docs OpenAPI, workers en segundo plano y pruebas — y uso <strong>Go (Fiber/Huma/GORM)</strong> para servicios donde aporta.</li><li>Modelo datos relacionales y reglas de acceso — permisos multinivel, auditoría, reservas con expiración — e integro servicios externos (S3, Stripe, WordPress, Telegram, Google IAP).</li><li>Construyo los clientes cuando hace falta: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native y Tauri 2 en desktop, web y Android.</li><li>Trabajo directo con stakeholders no técnicos: traduzco requisitos a hitos, demuestro incrementos, documento APIs y entrego código mantenible.</li><li><strong>Stack:</strong> Bun, Elysia, Node.js, TypeScript, PostgreSQL, MariaDB, Drizzle, Go, Docker/Podman, AWS S3, Stripe.</li></ul>",
           "roles": []
         }
       ]
@@ -166,24 +166,6 @@
       "keepTogether": false,
       "startOnNewPage": false,
       "items": [
-        {
-          "id": "ri2axrivfvmzq5jm7rdmjnl5pz",
-          "hidden": false,
-          "name": "POS e Inventario",
-          "period": "2026",
-          "dates": {
-            "start": "2026",
-            "end": null,
-            "present": false,
-            "raw": "2026"
-          },
-          "website": {
-            "url": "",
-            "label": "",
-            "inlineLink": false
-          },
-          "description": "<p><strong>Cliente privado · caso de estudio.</strong> Punto de venta multiplataforma para escritorio, web y Android.</p><ul><li>API en Go + Fiber/Huma + GORM sobre MariaDB con auth JWT, migraciones goose y docs OpenAPI.</li><li>Cliente SvelteKit 5 + Tauri 2: ventas, devoluciones, inventario, permisos por rol y escaneo de códigos.</li></ul>"
-        },
         {
           "id": "sd4ii70v2dwn5t8pe86zt79bp6",
           "hidden": false,
@@ -237,6 +219,24 @@
             "inlineLink": false
           },
           "description": "<p><strong>Cliente privado · caso de estudio.</strong> Descubrimiento, reescritura y publicación automática de noticias.</p><ul><li>Scraping con Crawl4AI, descubrimiento con SearXNG, deduplicación de URLs y clustering por embeddings.</li><li>Reescritura y enriquecimiento con LLM, medios en S3, autopilot a WordPress y operación por bot de Telegram.</li></ul>"
+        },
+        {
+          "id": "ri2axrivfvmzq5jm7rdmjnl5pz",
+          "hidden": false,
+          "name": "POS e Inventario",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Cliente privado · caso de estudio.</strong> Punto de venta multiplataforma para escritorio, web y Android.</p><ul><li>API en Go + Fiber/Huma + GORM sobre MariaDB con auth JWT, migraciones goose y docs OpenAPI.</li><li>Cliente SvelteKit 5 + Tauri 2: ventas, devoluciones, inventario, permisos por rol y escaneo de códigos.</li></ul>"
         },
         {
           "id": "4l9wchhu7sto4rxgexz1zyn7nj",
@@ -322,17 +322,15 @@
       "startOnNewPage": false,
       "items": [
         {
-          "id": "ijra2yja2iid8tgqzajgwbd059",
+          "id": "lyl6135ie53i0n5ml6dgzs4p47",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Go",
-          "proficiency": "Avanzado",
-          "level": 4,
+          "name": "Bun",
+          "proficiency": "Experto",
+          "level": 5,
           "keywords": [
-            "Fiber",
-            "Huma",
-            "GORM"
+            "Elysia"
           ]
         },
         {
@@ -349,15 +347,15 @@
           ]
         },
         {
-          "id": "lyl6135ie53i0n5ml6dgzs4p47",
+          "id": "ofvpb6mw57bx59iymmru5qkol3",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Bun",
+          "name": "Node.js",
           "proficiency": "Experto",
           "level": 5,
           "keywords": [
-            "Elysia"
+            "Express"
           ]
         },
         {
@@ -366,22 +364,22 @@
           "icon": "",
           "iconColor": "",
           "name": "Elysia",
-          "proficiency": "Avanzado",
-          "level": 4,
+          "proficiency": "Experto",
+          "level": 5,
           "keywords": [
             "Drizzle"
           ]
         },
         {
-          "id": "ofvpb6mw57bx59iymmru5qkol3",
+          "id": "2osnc89o5flpuh19cn64938koa",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Node.js",
+          "name": "Drizzle ORM",
           "proficiency": "Avanzado",
           "level": 4,
           "keywords": [
-            "Express"
+            "PostgreSQL"
           ]
         },
         {
@@ -410,15 +408,31 @@
           ]
         },
         {
-          "id": "2osnc89o5flpuh19cn64938koa",
+          "id": "ijra2yja2iid8tgqzajgwbd059",
           "hidden": false,
           "icon": "",
           "iconColor": "",
-          "name": "Drizzle ORM",
+          "name": "Go",
           "proficiency": "Avanzado",
           "level": 4,
           "keywords": [
-            "PostgreSQL"
+            "Fiber",
+            "Huma",
+            "GORM"
+          ]
+        },
+        {
+          "id": "uik6e71jtmfttl7p3ueswtj5we",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Testing",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Bun test",
+            "Vitest",
+            "Go test"
           ]
         },
         {
@@ -452,20 +466,6 @@
           "keywords": [
             "Checkout",
             "Catalog migration"
-          ]
-        },
-        {
-          "id": "uik6e71jtmfttl7p3ueswtj5we",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Testing",
-          "proficiency": "Avanzado",
-          "level": 4,
-          "keywords": [
-            "Bun test",
-            "Vitest",
-            "Go test"
           ]
         },
         {

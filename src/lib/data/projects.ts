@@ -205,7 +205,7 @@ export const projectsData: Project[] = [
 		],
 		galleryImages: [portfolio, port1, port2, port3],
 		githubLink: 'https://github.com/Denyl911/portfolio',
-		projectLink: 'https://denyl.xyz/',
+		projectLink: 'https://denyl.qzz.io/',
 	},
 ];
 

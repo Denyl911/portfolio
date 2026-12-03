@@ -19,8 +19,8 @@
     "phone": "+52 (228) 409 6902",
     "location": "Xalapa, Veracruz, México",
     "website": {
-      "url": "https://denyl.xyz",
-      "label": "denyl.xyz"
+      "url": "https://denyl.qzz.io",
+      "label": "denyl.qzz.io"
     },
     "customFields": [
       {
@@ -83,9 +83,9 @@
           "icon": "globe",
           "iconColor": "",
           "network": "Portfolio",
-          "username": "denyl.xyz",
+          "username": "denyl.qzz.io",
           "website": {
-            "url": "https://denyl.xyz",
+            "url": "https://denyl.qzz.io",
             "label": "",
             "inlineLink": false
           }
@@ -115,7 +115,7 @@
             "raw": "2023 — Presente"
           },
           "website": {
-            "url": "https://denyl.xyz",
+            "url": "https://denyl.qzz.io",
             "label": "",
             "inlineLink": false
           },
@@ -304,7 +304,7 @@
             "raw": "2026"
           },
           "website": {
-            "url": "https://denyl.xyz",
+            "url": "https://denyl.qzz.io",
             "label": "",
             "inlineLink": false
           },

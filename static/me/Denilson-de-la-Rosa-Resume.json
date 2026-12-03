@@ -14,7 +14,7 @@
   },
   "basics": {
     "name": "Denilson De La Rosa",
-    "headline": "Full-Stack Engineer · Go · Bun · TypeScript",
+    "headline": "Backend Engineer · Go · Bun · TypeScript",
     "email": "imdenyl@gmail.com",
     "phone": "+52 (228) 409 6902",
     "location": "Xalapa, Veracruz, Mexico",
@@ -39,7 +39,7 @@
     "showHeading": true,
     "keepTogether": false,
     "startOnNewPage": false,
-    "content": "<p>Full-stack engineer with <strong>2+ years shipping production platforms end to end</strong> — from database and API design to web, mobile and desktop clients.</p><p>Backend specialty in <strong>Go (Fiber/Huma/GORM)</strong> and <strong>Bun + Elysia + Drizzle</strong> with PostgreSQL and MariaDB; frontend in SvelteKit, React and Vue; mobile with Expo/React Native and desktop with Tauri 2.</p><p>Delivered <strong>15+ projects</strong> for clients in retail, insurance, events and media, including a multi-platform POS, an HMAC-signed QR check-in platform, a corporate cloud-storage API and an AI news pipeline. <strong>National finalist at InnovaTecNM 2024</strong>. English C1, Spanish native.</p>"
+    "content": "<p><strong>Backend-focused full-stack engineer</strong> with <strong>2+ years designing and shipping production APIs</strong> and the data models behind them.</p><p>Core stack: <strong>Go (Fiber/Huma/GORM)</strong> and <strong>Bun + Elysia + Drizzle</strong> with PostgreSQL and MariaDB — auth, migrations, OpenAPI, background workers, audit logs and tests. Comfortable across SvelteKit, React, Vue, React Native and Tauri when the product needs a client.</p><p>Delivered <strong>15+ projects</strong> for clients in retail, insurance, events and media, including a multi-platform POS, an HMAC-signed QR check-in platform, a corporate cloud-storage API and an AI news pipeline. <strong>National finalist at InnovaTecNM 2024</strong>. English C1, Spanish native.</p>"
   },
   "sections": {
     "profiles": {
@@ -105,7 +105,7 @@
           "id": "z6mi0gc947rrsnezhqvc8lgu13",
           "hidden": false,
           "company": "Self-employed",
-          "position": "Freelance Full-Stack Developer",
+          "position": "Freelance Backend & Full-Stack Developer",
           "location": "Xalapa, Mexico · Remote",
           "period": "2023 — Present",
           "dates": {
@@ -119,7 +119,7 @@
             "label": "",
             "inlineLink": false
           },
-          "description": "<ul><li>Delivered <strong>15+ production projects end to end</strong> — data modeling, APIs, UI and deployment — for clients in retail, insurance, events, media and education.</li><li>Built a <strong>multi-platform point-of-sale</strong> (Go + Fiber/Huma + GORM + MariaDB API; SvelteKit 5 + Tauri 2 for desktop, web and Android) covering sales, returns, inventory, RBAC and barcode scanning.</li><li>Designed an <strong>event registration and QR check-in platform</strong> (Bun + Elysia + Drizzle/PostgreSQL): HMAC-signed tickets, gate validation, email workers and a hash-chained audit log.</li><li>Built a <strong>corporate cloud-storage API</strong> with inherited folder permissions, multipart uploads, ZIP downloads, CSV assignment and Excel exports.</li><li>Shipped an <strong>AI news pipeline</strong> (Crawl4AI, SearXNG, embeddings, LLM rewriting) that publishes to WordPress on autopilot and is operated from a Telegram bot.</li><li><strong>Stack:</strong> Go, Bun, TypeScript, SvelteKit, React, Vue, PostgreSQL, MariaDB, Docker/Podman, AWS S3, Stripe.</li></ul>",
+          "description": "<ul><li>Designed and shipped production APIs in <strong>Go (Fiber/Huma/GORM)</strong> and <strong>Bun + Elysia + Drizzle</strong> over PostgreSQL/MariaDB, with JWT auth, migrations, OpenAPI docs, background workers and tests.</li><li>Built the backend for a <strong>multi-platform POS</strong> (Go + MariaDB): sales, returns, inventory, RBAC and barcode workflows, consumed by SvelteKit 5 + Tauri 2 clients for desktop, web and Android.</li><li>Designed <strong>event registration and QR check-in</strong> (Bun + Elysia + PostgreSQL): HMAC-signed tickets, gate validation, expiring reservations, email workers and a hash-chained audit log.</li><li>Built a <strong>corporate cloud-storage API</strong> with inherited folder permissions, multipart uploads, ZIP downloads, CSV assignment and Excel exports.</li><li>Shipped an <strong>AI news pipeline</strong> (Crawl4AI, SearXNG, embeddings, LLM rewriting, S3, WordPress) operated from a Telegram bot.</li><li>Full-stack delivery when needed: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native and Tauri 2.</li><li><strong>Stack:</strong> Go, Bun, TypeScript, PostgreSQL, MariaDB, Drizzle, GORM, Docker/Podman, AWS S3, Stripe.</li></ul>",
           "roles": []
         }
       ]
@@ -203,6 +203,24 @@
           "description": "<p><strong>Private client · case study.</strong> Registration, seating and gate validation for corporate events.</p><ul><li>Bun + Elysia + Drizzle/PostgreSQL API with expiring reservations and HMAC-signed QR tickets.</li><li>Email queue with workers, duplicate detection and a hash-chained audit log.</li></ul>"
         },
         {
+          "id": "x8d1zmhbg1ujw7xi6jky0dqive",
+          "hidden": false,
+          "name": "Cloud Storage API",
+          "period": "2025 — 2026",
+          "dates": {
+            "start": "2025",
+            "end": "2026",
+            "present": false,
+            "raw": "2025 — 2026"
+          },
+          "website": {
+            "url": "https://github.com/Denyl911/cloudStorage",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Open source.</strong> Corporate file storage with hierarchical permissions.</p><ul><li>Bun + Elysia + Drizzle/PostgreSQL: inherited folder access, multipart uploads, ZIP downloads.</li><li>Diagnostic forms with CSV assignment, Excel exports and SHA-256-hashed sessions.</li></ul>"
+        },
+        {
           "id": "llmdneva8cwbkqqq5gbkbj1o91",
           "hidden": false,
           "name": "AI News Ingestion & Publishing",
@@ -237,24 +255,6 @@
             "inlineLink": false
           },
           "description": "<p><strong>Open source.</strong> Multi-sport tournaments with live brackets, standings and an organizer dashboard.</p><ul><li>Bun + Elysia API (REST, WebSockets, OpenAPI) and TanStack Start web app.</li><li>Types shared from Drizzle tables to TypeBox schemas and a typed Eden client; Turborepo monorepo.</li></ul>"
-        },
-        {
-          "id": "x8d1zmhbg1ujw7xi6jky0dqive",
-          "hidden": false,
-          "name": "Cloud Storage API",
-          "period": "2025 — 2026",
-          "dates": {
-            "start": "2025",
-            "end": "2026",
-            "present": false,
-            "raw": "2025 — 2026"
-          },
-          "website": {
-            "url": "https://github.com/Denyl911/cloudStorage",
-            "label": "",
-            "inlineLink": false
-          },
-          "description": "<p><strong>Open source.</strong> Corporate file storage with hierarchical permissions.</p><ul><li>Bun + Elysia + Drizzle/PostgreSQL: inherited folder access, multipart uploads, ZIP downloads.</li><li>Diagnostic forms with CSV assignment, Excel exports and SHA-256-hashed sessions.</li></ul>"
         },
         {
           "id": "ewxyt99sebptyrs5h5gut43n6k",
@@ -349,16 +349,6 @@
           ]
         },
         {
-          "id": "a9iozdtgafaco7iwg5tuan9ajt",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "JavaScript",
-          "proficiency": "Expert",
-          "level": 5,
-          "keywords": []
-        },
-        {
           "id": "lyl6135ie53i0n5ml6dgzs4p47",
           "hidden": false,
           "icon": "",
@@ -393,6 +383,100 @@
           "keywords": [
             "Express"
           ]
+        },
+        {
+          "id": "7cjswfc584nt93lpxu6esil1om",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "PostgreSQL",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "Drizzle"
+          ]
+        },
+        {
+          "id": "3hw91i0bxngn64d85ivnckdjgm",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "MariaDB / MySQL",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "GORM",
+            "Sequelize"
+          ]
+        },
+        {
+          "id": "2osnc89o5flpuh19cn64938koa",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Drizzle ORM",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "id": "dozin1dj8ojyazj6t5lxcjtlyn",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Docker / Podman",
+          "proficiency": "Intermediate",
+          "level": 3,
+          "keywords": []
+        },
+        {
+          "id": "piw7w7c6chttape24y09yi7etf",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "AWS S3",
+          "proficiency": "Intermediate",
+          "level": 3,
+          "keywords": []
+        },
+        {
+          "id": "upmglv7bbobe22157ldezvi3ke",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Stripe",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "Checkout",
+            "Catalog migration"
+          ]
+        },
+        {
+          "id": "uik6e71jtmfttl7p3ueswtj5we",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Testing",
+          "proficiency": "Advanced",
+          "level": 4,
+          "keywords": [
+            "Bun test",
+            "Vitest",
+            "Go test"
+          ]
+        },
+        {
+          "id": "d170t07p31ohrh6e8mcwi73bcc",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Git",
+          "proficiency": "Expert",
+          "level": 5,
+          "keywords": []
         },
         {
           "id": "3bxbquvtt4oup6xxcxz5oumrrg",
@@ -449,88 +533,6 @@
           "keywords": [
             "Desktop",
             "Android"
-          ]
-        },
-        {
-          "id": "7cjswfc584nt93lpxu6esil1om",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "PostgreSQL",
-          "proficiency": "Advanced",
-          "level": 4,
-          "keywords": [
-            "Drizzle"
-          ]
-        },
-        {
-          "id": "3hw91i0bxngn64d85ivnckdjgm",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "MariaDB / MySQL",
-          "proficiency": "Advanced",
-          "level": 4,
-          "keywords": [
-            "GORM",
-            "Sequelize"
-          ]
-        },
-        {
-          "id": "dozin1dj8ojyazj6t5lxcjtlyn",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Docker / Podman",
-          "proficiency": "Intermediate",
-          "level": 3,
-          "keywords": []
-        },
-        {
-          "id": "piw7w7c6chttape24y09yi7etf",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "AWS S3",
-          "proficiency": "Intermediate",
-          "level": 3,
-          "keywords": []
-        },
-        {
-          "id": "upmglv7bbobe22157ldezvi3ke",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Stripe",
-          "proficiency": "Advanced",
-          "level": 4,
-          "keywords": [
-            "Checkout",
-            "Catalog migration"
-          ]
-        },
-        {
-          "id": "d170t07p31ohrh6e8mcwi73bcc",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Git",
-          "proficiency": "Expert",
-          "level": 5,
-          "keywords": []
-        },
-        {
-          "id": "uik6e71jtmfttl7p3ueswtj5we",
-          "hidden": false,
-          "icon": "",
-          "iconColor": "",
-          "name": "Testing",
-          "proficiency": "Advanced",
-          "level": 4,
-          "keywords": [
-            "Bun test",
-            "Vitest",
-            "Go test"
           ]
         }
       ],
@@ -662,6 +664,25 @@
             "inlineLink": false
           },
           "description": "<p>Junior backend development bootcamp.</p>"
+        },
+        {
+          "id": "2nb7be2mj5gt1b292ux71eriyb",
+          "hidden": false,
+          "title": "Mobile App Development Course",
+          "issuer": "Google Skillshop",
+          "date": "October 2024",
+          "dates": {
+            "start": "2024-10",
+            "end": null,
+            "present": false,
+            "raw": "October 2024"
+          },
+          "website": {
+            "url": "https://skillshop.exceedlms.com/student/award/1T5pjbSuAXtqU9o4QUoa65AM",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>Curso de Desarrollo de Apps Móviles completed via Google Skillshop.</p>"
         }
       ]
     },

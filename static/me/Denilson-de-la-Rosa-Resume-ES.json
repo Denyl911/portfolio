@@ -1,0 +1,792 @@
+{
+  "picture": {
+    "hidden": false,
+    "fit": "cover",
+    "url": "https://storage.rxresu.me/cmf8ubcen9kmkrxdfoqolzrxg/pictures/awnfiq9jpz6njs57yvqqdzf0.jpg",
+    "size": 64,
+    "rotation": 0,
+    "aspectRatio": 1,
+    "borderRadius": 6,
+    "borderColor": "rgba(0, 0, 0, 0)",
+    "borderWidth": 0,
+    "shadowColor": "rgba(0, 0, 0, 0.5)",
+    "shadowWidth": 0
+  },
+  "basics": {
+    "name": "Denilson De La Rosa",
+    "headline": "Ingeniero Backend · Go · Bun · TypeScript",
+    "email": "imdenyl@gmail.com",
+    "phone": "+52 (228) 409 6902",
+    "location": "Xalapa, Veracruz, México",
+    "website": {
+      "url": "https://denyl.xyz",
+      "label": "denyl.xyz"
+    },
+    "customFields": [
+      {
+        "id": "hlm9asdjuc5qpcgw450xxuqlkf",
+        "icon": "briefcase",
+        "text": "Abierto a tiempo completo y freelance · Remoto / México",
+        "link": ""
+      }
+    ]
+  },
+  "summary": {
+    "title": "Resumen",
+    "icon": "",
+    "columns": 1,
+    "hidden": false,
+    "showHeading": true,
+    "keepTogether": false,
+    "startOnNewPage": false,
+    "content": "<p><strong>Ingeniero full-stack con foco en backend</strong> y <strong>más de 2 años diseñando y entregando APIs de producción</strong> y los modelos de datos detrás de ellas.</p><p>Stack principal: <strong>Go (Fiber/Huma/GORM)</strong> y <strong>Bun + Elysia + Drizzle</strong> con PostgreSQL y MariaDB — auth, migraciones, OpenAPI, workers en segundo plano, bitácoras de auditoría y pruebas. Cómodo con SvelteKit, React, Vue, React Native y Tauri cuando el producto necesita un cliente.</p><p>He entregado <strong>más de 15 proyectos</strong> para clientes de retail, seguros, eventos y medios, incluyendo un POS multiplataforma, una plataforma de check-in con QR firmados, una API de almacenamiento corporativo y un pipeline de noticias con IA. <strong>Finalista nacional en InnovaTecNM 2024</strong>. Inglés C1, español nativo.</p>"
+  },
+  "sections": {
+    "profiles": {
+      "title": "Perfiles",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "v4qfgr429257ulo0p96zyqnmol",
+          "hidden": false,
+          "icon": "github",
+          "iconColor": "",
+          "network": "GitHub",
+          "username": "Denyl911",
+          "website": {
+            "url": "https://github.com/Denyl911",
+            "label": "",
+            "inlineLink": false
+          }
+        },
+        {
+          "id": "jt4m9zshcj7gd2g8n3919nu3wk",
+          "hidden": false,
+          "icon": "linkedin",
+          "iconColor": "",
+          "network": "LinkedIn",
+          "username": "Denilson De La Rosa",
+          "website": {
+            "url": "https://www.linkedin.com/in/denilson-de-la-rosa-s%C3%A1nchez-7171281b9",
+            "label": "",
+            "inlineLink": false
+          }
+        },
+        {
+          "id": "nybt7zybrt798exj734hujqp5b",
+          "hidden": false,
+          "icon": "globe",
+          "iconColor": "",
+          "network": "Portfolio",
+          "username": "denyl.xyz",
+          "website": {
+            "url": "https://denyl.xyz",
+            "label": "",
+            "inlineLink": false
+          }
+        }
+      ]
+    },
+    "experience": {
+      "title": "Experiencia",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "z6mi0gc947rrsnezhqvc8lgu13",
+          "hidden": false,
+          "company": "Autónomo",
+          "position": "Desarrollador Backend y Full-Stack Freelance",
+          "location": "Xalapa, México · Remoto",
+          "period": "2023 — Presente",
+          "dates": {
+            "start": "2023",
+            "end": null,
+            "present": true,
+            "raw": "2023 — Presente"
+          },
+          "website": {
+            "url": "https://denyl.xyz",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<ul><li>Diseñé y entregué APIs de producción en <strong>Go (Fiber/Huma/GORM)</strong> y <strong>Bun + Elysia + Drizzle</strong> sobre PostgreSQL/MariaDB, con auth JWT, migraciones, docs OpenAPI, workers en segundo plano y pruebas.</li><li>Construí el backend de un <strong>POS multiplataforma</strong> (Go + MariaDB): ventas, devoluciones, inventario, permisos por rol y códigos de barras, consumido por clientes SvelteKit 5 + Tauri 2 para escritorio, web y Android.</li><li>Diseñé el <strong>registro de eventos y check-in por QR</strong> (Bun + Elysia + PostgreSQL): boletos firmados con HMAC, validación en puerta, reservas con expiración, workers de correo y bitácora encadenada por hash.</li><li>Construí una <strong>API de almacenamiento corporativo</strong> con permisos heredados por carpeta, subidas multipart, descargas ZIP, asignación por CSV y exportación a Excel.</li><li>Entregué un <strong>pipeline de noticias con IA</strong> (Crawl4AI, SearXNG, embeddings, reescritura con LLM, S3, WordPress) operado desde un bot de Telegram.</li><li>Entrega full-stack cuando se requiere: SvelteKit, React/TanStack, Vue/Nuxt, Expo/React Native y Tauri 2.</li><li><strong>Stack:</strong> Go, Bun, TypeScript, PostgreSQL, MariaDB, Drizzle, GORM, Docker/Podman, AWS S3, Stripe.</li></ul>",
+          "roles": []
+        }
+      ]
+    },
+    "education": {
+      "title": "Educación",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "x3r6uixtjiyidfns8db7pk6wc7",
+          "hidden": false,
+          "school": "Instituto Tecnológico Superior de Xalapa",
+          "degree": "Licenciatura",
+          "area": "Ingeniería en Sistemas Computacionales",
+          "grade": "",
+          "location": "Xalapa, México",
+          "period": "Agosto 2021 — Junio 2025",
+          "dates": {
+            "start": "2021-08",
+            "end": "2025-06",
+            "present": false,
+            "raw": "Agosto 2021 — Junio 2025"
+          },
+          "website": {
+            "url": "https://www.itsx.edu.mx/",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>Especialidad en software. Finalista nacional en <strong>InnovaTecNM 2024</strong> con SCANTEATE, una app de apoyo socio-emocional para niños con autismo.</p>"
+        }
+      ]
+    },
+    "projects": {
+      "title": "Proyectos",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "ri2axrivfvmzq5jm7rdmjnl5pz",
+          "hidden": false,
+          "name": "POS e Inventario",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Cliente privado · caso de estudio.</strong> Punto de venta multiplataforma para escritorio, web y Android.</p><ul><li>API en Go + Fiber/Huma + GORM sobre MariaDB con auth JWT, migraciones goose y docs OpenAPI.</li><li>Cliente SvelteKit 5 + Tauri 2: ventas, devoluciones, inventario, permisos por rol y escaneo de códigos.</li></ul>"
+        },
+        {
+          "id": "sd4ii70v2dwn5t8pe86zt79bp6",
+          "hidden": false,
+          "name": "Registro y Check-in QR",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Cliente privado · caso de estudio.</strong> Registro, asientos y validación en puerta para eventos corporativos.</p><ul><li>API Bun + Elysia + Drizzle/PostgreSQL con reservas con expiración y boletos QR firmados con HMAC.</li><li>Cola de correos con workers, detección de duplicados y bitácora de auditoría encadenada por hash.</li></ul>"
+        },
+        {
+          "id": "x8d1zmhbg1ujw7xi6jky0dqive",
+          "hidden": false,
+          "name": "API de Almacenamiento",
+          "period": "2025 — 2026",
+          "dates": {
+            "start": "2025",
+            "end": "2026",
+            "present": false,
+            "raw": "2025 — 2026"
+          },
+          "website": {
+            "url": "https://github.com/Denyl911/cloudStorage",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Open source.</strong> Almacenamiento corporativo de archivos con permisos jerárquicos.</p><ul><li>Bun + Elysia + Drizzle/PostgreSQL: acceso heredado por carpeta, subidas multipart y descargas ZIP.</li><li>Formularios de diagnóstico con asignación por CSV, exportación a Excel y sesiones hasheadas con SHA-256.</li></ul>"
+        },
+        {
+          "id": "llmdneva8cwbkqqq5gbkbj1o91",
+          "hidden": false,
+          "name": "Ingesta y Publicación de Noticias con IA",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Cliente privado · caso de estudio.</strong> Descubrimiento, reescritura y publicación automática de noticias.</p><ul><li>Scraping con Crawl4AI, descubrimiento con SearXNG, deduplicación de URLs y clustering por embeddings.</li><li>Reescritura y enriquecimiento con LLM, medios en S3, autopilot a WordPress y operación por bot de Telegram.</li></ul>"
+        },
+        {
+          "id": "4l9wchhu7sto4rxgexz1zyn7nj",
+          "hidden": false,
+          "name": "Plataforma de Torneos",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "https://github.com/Denyl911/sports-platform",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Open source.</strong> Torneos multideporte con llaves en vivo, tablas y panel para organizadores.</p><ul><li>API Bun + Elysia (REST, WebSockets, OpenAPI) y web app en TanStack Start.</li><li>Tipos compartidos desde tablas Drizzle a esquemas TypeBox y cliente Eden tipado; monorepo con Turborepo.</li></ul>"
+        },
+        {
+          "id": "ewxyt99sebptyrs5h5gut43n6k",
+          "hidden": false,
+          "name": "SCANTEATE",
+          "period": "2024 — 2025",
+          "dates": {
+            "start": "2024",
+            "end": "2025",
+            "present": false,
+            "raw": "2024 — 2025"
+          },
+          "website": {
+            "url": "https://github.com/Denyl911/scanteateAPIv2",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Producto.</strong> App móvil de apoyo socio-emocional para niños con autismo.</p><ul><li>Cliente Expo/React Native con API Bun + Elysia, actividades asistidas por IA y detección de emociones.</li><li>Finalista nacional en InnovaTecNM 2024.</li></ul>"
+        },
+        {
+          "id": "uwsx80lcf7n6t7d46yqdh065kc",
+          "hidden": false,
+          "name": "Plugin Noctalia Hyprglaze",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "https://github.com/Denyl911/noctalia-hyprglaze",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Open source.</strong> Plugin de Noctalia para el daemon de wallpapers hyprglaze.</p><ul><li>Plugin Luau: efectos, temas y shaders de Shadertoy por salida, tema que sigue la paleta y control por instancia.</li><li>116 pruebas unitarias más un e2e con Hyprland anidado.</li></ul>"
+        },
+        {
+          "id": "om0eykzzkjhyi319adqksmnt8n",
+          "hidden": false,
+          "name": "Portafolio",
+          "period": "2026",
+          "dates": {
+            "start": "2026",
+            "end": null,
+            "present": false,
+            "raw": "2026"
+          },
+          "website": {
+            "url": "https://denyl.xyz",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p><strong>Open source.</strong> Este portafolio: SvelteKit 2 + Svelte 5.</p><ul><li>Mini OS interactivo, i18n EN/ES/FR, Tailwind CSS 4, GSAP y audio Strudel renderizado offline.</li></ul>"
+        }
+      ]
+    },
+    "skills": {
+      "title": "Habilidades",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "ijra2yja2iid8tgqzajgwbd059",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Go",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Fiber",
+            "Huma",
+            "GORM"
+          ]
+        },
+        {
+          "id": "glt7j1hwp5zubwekr64t6eh2zx",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "TypeScript",
+          "proficiency": "Experto",
+          "level": 5,
+          "keywords": [
+            "Node.js",
+            "Bun"
+          ]
+        },
+        {
+          "id": "lyl6135ie53i0n5ml6dgzs4p47",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Bun",
+          "proficiency": "Experto",
+          "level": 5,
+          "keywords": [
+            "Elysia"
+          ]
+        },
+        {
+          "id": "habfcj7zphqrr2v13razkm8hkz",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Elysia",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Drizzle"
+          ]
+        },
+        {
+          "id": "ofvpb6mw57bx59iymmru5qkol3",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Node.js",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Express"
+          ]
+        },
+        {
+          "id": "7cjswfc584nt93lpxu6esil1om",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "PostgreSQL",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Drizzle"
+          ]
+        },
+        {
+          "id": "3hw91i0bxngn64d85ivnckdjgm",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "MariaDB / MySQL",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "GORM",
+            "Sequelize"
+          ]
+        },
+        {
+          "id": "2osnc89o5flpuh19cn64938koa",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Drizzle ORM",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "PostgreSQL"
+          ]
+        },
+        {
+          "id": "dozin1dj8ojyazj6t5lxcjtlyn",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Docker / Podman",
+          "proficiency": "Intermedio",
+          "level": 3,
+          "keywords": []
+        },
+        {
+          "id": "piw7w7c6chttape24y09yi7etf",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "AWS S3",
+          "proficiency": "Intermedio",
+          "level": 3,
+          "keywords": []
+        },
+        {
+          "id": "upmglv7bbobe22157ldezvi3ke",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Stripe",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Checkout",
+            "Catalog migration"
+          ]
+        },
+        {
+          "id": "uik6e71jtmfttl7p3ueswtj5we",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Testing",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Bun test",
+            "Vitest",
+            "Go test"
+          ]
+        },
+        {
+          "id": "d170t07p31ohrh6e8mcwi73bcc",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Git",
+          "proficiency": "Experto",
+          "level": 5,
+          "keywords": []
+        },
+        {
+          "id": "3bxbquvtt4oup6xxcxz5oumrrg",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Svelte / SvelteKit",
+          "proficiency": "Experto",
+          "level": 5,
+          "keywords": [
+            "Svelte 5"
+          ]
+        },
+        {
+          "id": "hugvdeb6obvqg2d8ebesffp9qn",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "React",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "TanStack"
+          ]
+        },
+        {
+          "id": "rc9uqs62p2gx0htiepbd4sq705",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Vue / Nuxt",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": []
+        },
+        {
+          "id": "cp3srn3jm651syjs8pxnk4mdbl",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "React Native / Expo",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": []
+        },
+        {
+          "id": "csf5y2x4vgsfqif4mls31y6nnt",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Tauri",
+          "proficiency": "Avanzado",
+          "level": 4,
+          "keywords": [
+            "Desktop",
+            "Android"
+          ]
+        }
+      ],
+      "keywordLayout": "inline",
+      "layout": "default"
+    },
+    "languages": {
+      "title": "Idiomas",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "twnw8e2libeb79il7gzqtn2plf",
+          "hidden": false,
+          "language": "Español",
+          "fluency": "Native",
+          "level": 5
+        },
+        {
+          "id": "h92sygkuxi0f3mlsvllxv0i5gf",
+          "hidden": false,
+          "language": "Inglés",
+          "fluency": "C1",
+          "level": 4
+        }
+      ]
+    },
+    "interests": {
+      "title": "Intereses",
+      "icon": "",
+      "columns": 2,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "iueeg89b3q7zgwwp00n32wex1i",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Voleibol",
+          "keywords": []
+        },
+        {
+          "id": "9xv14ssd58v8xmwb81yhlxvr6k",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Ciclismo y senderismo",
+          "keywords": []
+        },
+        {
+          "id": "uc4chitc4nd8bkd22mj7lsop00",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Música",
+          "keywords": []
+        },
+        {
+          "id": "00f00rkgl0pdot0vq16c7kocrl",
+          "hidden": false,
+          "icon": "",
+          "iconColor": "",
+          "name": "Lectura",
+          "keywords": []
+        }
+      ]
+    },
+    "awards": {
+      "title": "Premios",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "ps3xa0qfmlhgszdx248pgiuz8g",
+          "hidden": false,
+          "title": "InnovaTecNM 2024 — Finalista Nacional",
+          "awarder": "Tecnológico Nacional de México",
+          "date": "Noviembre 2024",
+          "dates": {
+            "start": "2024-11",
+            "end": null,
+            "present": false,
+            "raw": "Noviembre 2024"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>Finalista en la etapa nacional con SCANTEATE, una app de apoyo socio-emocional para niños con autismo.</p>"
+        }
+      ]
+    },
+    "certifications": {
+      "title": "Certificaciones",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": [
+        {
+          "id": "k6w31h1urb024ne85umfhoi7de",
+          "hidden": false,
+          "title": "Desarrollador Backend",
+          "issuer": "Hackademy",
+          "date": "Enero 2019",
+          "dates": {
+            "start": "2019-01",
+            "end": null,
+            "present": false,
+            "raw": "Enero 2019"
+          },
+          "website": {
+            "url": "",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>Bootcamp junior de desarrollo backend.</p>"
+        },
+        {
+          "id": "2nb7be2mj5gt1b292ux71eriyb",
+          "hidden": false,
+          "title": "Curso de Desarrollo de Apps Móviles",
+          "issuer": "Google Skillshop",
+          "date": "Octubre 2024",
+          "dates": {
+            "start": "2024-10",
+            "end": null,
+            "present": false,
+            "raw": "Octubre 2024"
+          },
+          "website": {
+            "url": "https://skillshop.exceedlms.com/student/award/1T5pjbSuAXtqU9o4QUoa65AM",
+            "label": "",
+            "inlineLink": false
+          },
+          "description": "<p>Curso de desarrollo de apps móviles completado en Google Skillshop.</p>"
+        }
+      ]
+    },
+    "publications": {
+      "title": "Publicaciones",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    },
+    "volunteer": {
+      "title": "Voluntariado",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    },
+    "references": {
+      "title": "Referencias",
+      "icon": "",
+      "columns": 1,
+      "hidden": false,
+      "showHeading": true,
+      "keepTogether": false,
+      "startOnNewPage": false,
+      "items": []
+    }
+  },
+  "customSections": [],
+  "metadata": {
+    "template": "glalie",
+    "layout": {
+      "sidebarWidth": 35,
+      "pages": [
+        {
+          "fullWidth": false,
+          "main": [
+            "summary",
+            "experience",
+            "projects",
+            "education",
+            "awards",
+            "certifications",
+            "volunteer",
+            "references"
+          ],
+          "sidebar": [
+            "profiles",
+            "skills",
+            "languages",
+            "interests",
+            "publications"
+          ]
+        }
+      ]
+    },
+    "page": {
+      "gapX": 4,
+      "gapY": 6,
+      "marginX": 18,
+      "marginY": 18,
+      "format": "a4",
+      "locale": "es-MX",
+      "dateFormat": "short",
+      "hideLinkUnderline": false,
+      "hideIcons": false,
+      "hideSectionIcons": true
+    },
+    "design": {
+      "level": {
+        "icon": "star",
+        "type": "circle"
+      },
+      "colors": {
+        "primary": "rgba(13, 148, 136, 1)",
+        "text": "rgba(0, 0, 0, 1)",
+        "background": "rgba(255, 255, 255, 1)"
+      }
+    },
+    "typography": {
+      "body": {
+        "fontFamily": "Roboto Condensed",
+        "fontWeights": [
+          "400"
+        ],
+        "fontSize": 10.5,
+        "lineHeight": 1.5
+      },
+      "heading": {
+        "fontFamily": "Roboto Condensed",
+        "fontWeights": [
+          "600"
+        ],
+        "fontSize": 13.5,
+        "lineHeight": 1.5
+      }
+    },
+    "notes": "",
+    "styleRules": []
+  }
+}

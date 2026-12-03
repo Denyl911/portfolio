@@ -6,35 +6,52 @@ export type GameEntry = {
 	/** Accent color for the menu card. */
 	accent: string;
 	/** Lucide icon name key used by the menu card. */
-	icon: 'rabbit' | 'blocks' | 'flag';
+	icon: 'swords' | 'brain' | 'blocks' | 'scissors' | 'skull';
 	/** License / source of the ROM file. Fill in when adding the ROM. */
 	license: string;
 };
 
+/** Open-source homebrew ROMs — safe to ship with the app. */
 export const GAMES: GameEntry[] = [
 	{
-		id: 'pokemon',
-		title: 'Pokémon',
-		rom: 'Pokemon-Red_Version.gb',
-		accent: '#f5c518',
-		icon: 'rabbit',
-		license: 'Commercial — local user copy, not distributed',
+		id: 'enkidu',
+		title: 'Enkidu',
+		rom: 'Enkidu_jam-CORRECTED.gbc',
+		accent: '#a78bfa',
+		icon: 'swords',
+		license: 'Open source · GBJAM entry',
 	},
 	{
-		id: 'tetris',
-		title: 'Tetris',
-		rom: 'Tetris.gb',
+		id: 'memory-palace',
+		title: 'Memory Palace',
+		rom: 'MEMORYPALACE_jam.gbc',
+		accent: '#f472b6',
+		icon: 'brain',
+		license: 'Open source · GBJAM entry',
+	},
+	{
+		id: 'ormblok',
+		title: 'OrmBlok',
+		rom: 'OrmBlok_jam.gbc',
 		accent: '#22d3ee',
 		icon: 'blocks',
-		license: 'Commercial — local user copy, not distributed',
+		license: 'Open source · GBJAM entry',
 	},
 	{
-		id: 'mario',
-		title: 'Super Mario',
-		rom: 'Super_Mario_Land.gb',
-		accent: '#ef4444',
-		icon: 'flag',
-		license: 'Commercial — local user copy, not distributed',
+		id: 'sheep-split',
+		title: 'SheepSplit',
+		rom: 'SheepSplit_v1.0_jam.gbc',
+		accent: '#a3e635',
+		icon: 'scissors',
+		license: 'Open source · GBJAM entry',
+	},
+	{
+		id: 'skulls',
+		title: 'Skulls',
+		rom: 'skulls.gbc',
+		accent: '#f87171',
+		icon: 'skull',
+		license: 'Open source · homebrew',
 	},
 ];
 

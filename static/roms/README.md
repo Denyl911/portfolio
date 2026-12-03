@@ -2,11 +2,15 @@
 
 The Games app loads these files at runtime:
 
-| File                    | Game        |
-| ----------------------- | ----------- |
-| `Pokemon-Red_Version.gb`| Pokémon     |
-| `Tetris.gb`             | Tetris      |
-| `Super_Mario_Land.gb`   | Super Mario |
+| File                           | Game           |
+| ------------------------------ | -------------- |
+| `Enkidu_jam-CORRECTED.gbc`     | Enkidu         |
+| `MEMORYPALACE_jam.gbc`         | Memory Palace  |
+| `OrmBlok_jam.gbc`              | OrmBlok        |
+| `SheepSplit_v1.0_jam.gbc`      | SheepSplit     |
+| `skulls.gbc`                   | Skulls         |
+
+All bundled ROMs are open-source homebrew and safe to distribute.
 
 Rules:
 

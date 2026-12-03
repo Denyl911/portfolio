@@ -1,4 +1,4 @@
-import type { Track } from '../audio/tracks';
+import type { MusicTheme } from '../audio/tracks';
 
 export const STORAGE_KEY = 'portfolio-os:v1';
 export const STORAGE_VERSION = 1;
@@ -7,12 +7,10 @@ export type PersistedOs = {
 	version: number;
 	volume: number;
 	muted: boolean;
-	theme: Track['theme'];
+	theme: MusicTheme;
 	trackId: string | null;
 	time: number;
 	unlocked: boolean;
-	welcomed: boolean;
-	appId: string | null;
 };
 
 const defaults: PersistedOs = {
@@ -23,8 +21,6 @@ const defaults: PersistedOs = {
 	trackId: null,
 	time: 0,
 	unlocked: false,
-	welcomed: false,
-	appId: null,
 };
 
 export function loadPersisted(): PersistedOs {
@@ -51,8 +47,6 @@ export function loadPersisted(): PersistedOs {
 					? Math.max(0, parsed.time)
 					: 0,
 			unlocked: parsed.unlocked === true,
-			welcomed: parsed.welcomed === true,
-			appId: typeof parsed.appId === 'string' ? parsed.appId : null,
 		};
 	} catch {
 		return { ...defaults };

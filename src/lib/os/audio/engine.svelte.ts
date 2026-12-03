@@ -1,6 +1,6 @@
 import { browser } from '$app/environment';
 import { loadPersisted, savePersisted } from '../state/persistence';
-import { type MusicTheme, TRACKS, type Track, tracksByTheme } from './tracks';
+import { type MusicTheme, TRACKS, type Track } from './tracks';
 
 export type { MusicTheme, Track };
 
@@ -27,9 +27,13 @@ class AudioEngine {
 	private pendingTime: number | null = null;
 	private saveTimer: ReturnType<typeof setTimeout> | null = null;
 	private restored = false;
+	/** Bolsa de reproducción aleatoria: no repite hasta agotar la lista. */
+	private bag: number[] = [];
+	/** Historial para que «anterior» vuelva a la pista real anterior. */
+	private history: number[] = [];
 
 	get playlist(): Track[] {
-		return tracksByTheme(this.theme);
+		return TRACKS;
 	}
 
 	/** Nº de bins del analizador (fftSize / 2). Para dimensionar el Uint8Array. */
@@ -38,9 +42,24 @@ class AudioEngine {
 	}
 
 	get track(): Track {
-		const list = this.playlist;
-		if (list.length === 0) return TRACKS[0];
-		return list[Math.min(this.trackIndex, list.length - 1)];
+		return TRACKS[Math.min(this.trackIndex, TRACKS.length - 1)] ?? TRACKS[0];
+	}
+
+	/** Siguiente índice al azar, sin repetir hasta completar la lista. */
+	private pickRandom(): number {
+		if (this.bag.length === 0) {
+			this.bag = TRACKS.map((_, i) => i);
+			for (let i = this.bag.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
+			}
+			// Evita que la primera de la nueva bolsa sea la pista actual.
+			const last = this.bag.length - 1;
+			if (last > 0 && this.bag[last] === this.trackIndex) {
+				[this.bag[last], this.bag[0]] = [this.bag[0], this.bag[last]];
+			}
+		}
+		return this.bag.pop() ?? 0;
 	}
 
 	/** Llamado una vez por OsAudioHost al montar el <audio> persistente. */
@@ -62,8 +81,10 @@ class AudioEngine {
 			const list = this.playlist;
 			const idx = saved.trackId
 				? list.findIndex((t) => t.id === saved.trackId)
-				: 0;
-			this.trackIndex = idx >= 0 ? idx : 0;
+				: -1;
+			// Sin pista guardada, arranca en una canción al azar.
+			this.trackIndex =
+				idx >= 0 ? idx : Math.floor(Math.random() * TRACKS.length);
 			this.pendingTime = saved.time > 0 ? saved.time : null;
 			if (!el.src) el.src = this.track.src;
 		} else if (!el.src) {
@@ -190,23 +211,26 @@ class AudioEngine {
 	}
 
 	next(silent = false): void {
-		const list = this.playlist;
-		if (list.length === 0) return;
+		if (TRACKS.length === 0) return;
 		const wasPlaying = this.playing || silent;
-		this.trackIndex = (this.trackIndex + 1) % list.length;
+		this.history.push(this.trackIndex);
+		this.trackIndex = this.pickRandom();
 		this.loadCurrent(wasPlaying);
 	}
 
 	prev(): void {
-		const list = this.playlist;
-		if (list.length === 0) return;
+		if (TRACKS.length === 0) return;
 		// Como los reproductores clásicos: si pasó de 3 s, reinicia la pista.
 		if (this.el && this.el.currentTime > 3) {
 			this.seek(0);
 			return;
 		}
 		const wasPlaying = this.playing;
-		this.trackIndex = (this.trackIndex - 1 + list.length) % list.length;
+		const previous = this.history.pop();
+		this.trackIndex =
+			previous !== undefined && previous !== this.trackIndex
+				? previous
+				: this.pickRandom();
 		this.loadCurrent(wasPlaying);
 	}
 
@@ -215,7 +239,8 @@ class AudioEngine {
 			void this.play();
 			return;
 		}
-		this.trackIndex = index;
+		this.history.push(this.trackIndex);
+		this.trackIndex = Math.max(0, Math.min(index, TRACKS.length - 1));
 		this.loadCurrent(true);
 	}
 
@@ -250,15 +275,9 @@ class AudioEngine {
 
 	setTheme(t: MusicTheme): void {
 		if (t === this.theme) return;
-		const wasPlaying = this.playing;
-		const currentId = this.track.id;
+		// El tema solo cambia la paleta: no toca la pista ni la reproducción.
 		this.theme = t;
-		const list = this.playlist;
-		// Conservar la pista si existe en el nuevo tema; si no, empezar en 0.
-		const idx = list.findIndex((tr) => tr.id === currentId);
-		this.trackIndex = idx >= 0 ? idx : 0;
-		this.loadCurrent(wasPlaying);
-		savePersisted({ theme: t, trackId: this.track.id });
+		savePersisted({ theme: t });
 	}
 
 	getFrequencyData(out: Uint8Array): void {

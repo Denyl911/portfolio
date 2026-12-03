@@ -1,10 +1,12 @@
 <script lang="ts">
 import {
 	Blocks,
-	Flag,
-	Rabbit,
+	Brain,
 	Pause,
 	Play,
+	Scissors,
+	Skull,
+	Swords,
 	Upload,
 	Volume2,
 	VolumeX,
@@ -26,7 +28,13 @@ const STATE_KEY = (id: string) => `gb-state-${id}`;
 const CUSTOM_ID = 'custom';
 const MAX_ROM_BYTES = 8 * 1024 * 1024;
 
-const CARD_ICONS = { rabbit: Rabbit, blocks: Blocks, flag: Flag } as const;
+const CARD_ICONS = {
+	swords: Swords,
+	brain: Brain,
+	blocks: Blocks,
+	scissors: Scissors,
+	skull: Skull,
+} as const;
 
 type Status = 'menu' | 'loading' | 'ready' | 'missing' | 'error';
 

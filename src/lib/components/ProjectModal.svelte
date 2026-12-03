@@ -30,15 +30,21 @@ const hasGallery = $derived(images.length > 0);
 const hasMultiple = $derived(images.length > 1);
 
 const badgeStyles: Record<ProjectBadge, string> = {
-	Mobile: 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
-	API: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
-	Backend: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
-	Featured: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
-	CLI: 'border-slate-400/30 bg-slate-900/70 text-slate-300',
-	Scraper: 'border-orange-400/30 bg-orange-950/70 text-orange-300',
-	Desktop: 'border-cyan-400/30 bg-cyan-950/70 text-cyan-300',
-	Web: 'border-cyan-400/30 bg-cyan-950/70 text-cyan-300',
+	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
+	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
+	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
+	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
 };
+
+const badgeLabel = $derived(
+	badge === 'live'
+		? $_('badgeLive')
+		: badge === 'open-source'
+			? $_('badgeOpenSource')
+			: badge === 'product'
+				? $_('badgeProduct')
+				: $_('badgePrivate'),
+);
 
 function navigateGallery(direction: 'next' | 'prev') {
 	if (images.length < 2) return;
@@ -115,18 +121,15 @@ function handleClose() {
 									badge
 								]}"
 							>
-								{badge}
+								{badgeLabel}
 							</span>
 						{/if}
-						<span class="font-mono text-xs text-[#607B96]">
-							project-{String(project.id).padStart(2, '0')}
-						</span>
 					</div>
 					<h2
 						id="project-modal-title"
 						class="text-lg font-bold leading-tight text-white sm:text-2xl"
 					>
-						{project.title ?? `Project ${project.id}`}
+						<span class="text-[#607B96]">//&nbsp;</span>{project.title}
 					</h2>
 				</div>
 				<button

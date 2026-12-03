@@ -30,15 +30,32 @@ const extraTechs = $derived(
 );
 
 const badgeStyles: Record<ProjectBadge, string> = {
-	Mobile: 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
-	API: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
-	Backend: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
-	Featured: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
-	CLI: 'border-slate-400/30 bg-slate-900/70 text-slate-300',
-	Scraper: 'border-orange-400/30 bg-orange-950/70 text-orange-300',
-	Desktop: 'border-cyan-400/30 bg-cyan-950/70 text-cyan-300',
-	Web: 'border-cyan-400/30 bg-cyan-950/70 text-cyan-300',
+	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
+	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
+	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
+	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
 };
+
+function activateCard() {
+	openModal(project);
+}
+
+function onCardKeydown(event: KeyboardEvent) {
+	if (event.key === 'Enter' || event.key === ' ') {
+		event.preventDefault();
+		activateCard();
+	}
+}
+
+const badgeLabel = $derived(
+	badge === 'live'
+		? $_('badgeLive')
+		: badge === 'open-source'
+			? $_('badgeOpenSource')
+			: badge === 'product'
+				? $_('badgeProduct')
+				: $_('badgePrivate'),
+);
 </script>
 
 {#snippet cardBody()}
@@ -59,7 +76,7 @@ const badgeStyles: Record<ProjectBadge, string> = {
 			<span
 				class="absolute top-3 right-3 rounded-md border px-2 py-1 text-[11px] font-medium backdrop-blur-sm {badgeStyles[badge]}"
 			>
-				{badge}
+				{badgeLabel}
 			</span>
 		{/if}
 		<div
@@ -70,9 +87,9 @@ const badgeStyles: Record<ProjectBadge, string> = {
 		class="flex flex-1 flex-col p-4 sm:p-5"
 		data-interactive-cursor="navitem"
 	>
-		<h3 class="mb-2 text-lg font-semibold">
-			<span class="font-bold text-[#615fff]">Project {project.id}</span>
-			<span class="text-white">// {project.title}</span>
+		<h3 class="mb-2 flex items-baseline gap-1.5 text-lg font-semibold">
+			<span class="text-[#607b96]">//</span>
+			<span class="text-white">{project.title}</span>
 		</h3>
 		<p
 			class="mb-3 line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-gray-300"
@@ -98,23 +115,26 @@ const badgeStyles: Record<ProjectBadge, string> = {
 				{/if}
 			</div>
 		{/if}
-		<button
-			type="button"
-			data-interactive-cursor="btn"
-			onclick={() => openModal(project)}
-			class="mt-auto flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#45556c]/60 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-gradient-to-r hover:from-[#ffb86a] hover:to-[#FEA55F] hover:text-[#01080E] focus:outline focus:outline-2 focus:outline-[#ffb86a]"
+		<span
+			class="mt-auto flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#45556c]/60 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-[#ffb86a] group-hover:to-[#FEA55F] group-hover:text-[#01080E]"
 		>
 			{$_('viewProject')} <span aria-hidden="true">→</span>
-		</button>
+		</span>
 	</div>
 {/snippet}
 
 {#if reduceEffects}
-	<article
-		class="group flex h-full flex-col overflow-hidden rounded-xl border border-white/20 bg-black/20"
+	<div
+		role="button"
+		tabindex="0"
+		aria-haspopup="dialog"
+		aria-label={project.title}
+		onclick={activateCard}
+		onkeydown={onCardKeydown}
+		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/20 bg-black/20 transition-transform duration-300 hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb86a]"
 	>
 		{@render cardBody()}
-	</article>
+	</div>
 {:else}
 	<SpotlightCard
 		spotlightColor="rgba(97, 95, 255, 0.25)"
@@ -130,9 +150,17 @@ const badgeStyles: Record<ProjectBadge, string> = {
 			transitionDuration={650}
 			class="!border-0"
 		>
-			<article class="group flex h-full flex-col overflow-hidden rounded-xl">
+			<div
+				role="button"
+				tabindex="0"
+				aria-haspopup="dialog"
+				aria-label={project.title}
+				onclick={activateCard}
+				onkeydown={onCardKeydown}
+				class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb86a]"
+			>
 				{@render cardBody()}
-			</article>
+			</div>
 		</GlareHover>
 	</SpotlightCard>
 {/if}

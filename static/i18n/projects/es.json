@@ -2,93 +2,63 @@
 	"projects": [
 		{
 			"id": 1,
-			"title": "trust-generator",
-			"description": "Sistema de gestión de asegurados.",
-			"longDescription": "TrustGenerator es un sistema de gestión de asegurados cuyo front-end está desarrollado en Vue.js y el back-end en Node.js con Express."
+			"title": "sports-platform",
+			"description": "Plataforma de torneos multideporte con llaves, tablas y panel para organizadores.",
+			"longDescription": "Monorepo construido sobre una idea: los tipos viajan de la base de datos al cliente sin copiarse — tablas Drizzle a esquemas TypeBox, rutas Elysia validadas y cliente Eden, todo verificado por tipos. API Bun + Elysia con REST, WebSockets y OpenAPI, sitio público y dashboard en TanStack Start, PostgreSQL y Turborepo."
 		},
 		{
 			"id": 2,
-			"title": "scanteate",
-			"description": "Aplicación móvil para apoyar el desarrollo socio-emocional de niños con autismo.",
-			"longDescription": "SCANTEATE es una aplicación móvil para apoyar el desarrollo socio-emocional de niños con autismo. Su principal fortaleza es su versatilidad y combinación de herramientas, ya que cuenta con un sistema de detección emocional en vivo; solo haz clic en un botón y la emoción estará presente."
+			"title": "retail-pos",
+			"description": "Sistema de punto de venta e inventario para un negocio de retail.",
+			"longDescription": "API en Go (Fiber + Huma, GORM, MariaDB, migraciones goose) con sesiones JWT y docs OpenAPI, consumida por un cliente SvelteKit 5 + Tauri 2 para escritorio, web y Android. Ventas, devoluciones, inventario y permisos por rol con escaneo de código de barras."
 		},
 		{
 			"id": 3,
-			"title": "la-excelencia-joyeria",
-			"description": "Sistema de punto de venta.",
-			"longDescription": "Un punto de venta que se encarga de registrar ventas, gestionar inventario, procesar pagos, generar informes y mucho más."
+			"title": "event-checkin",
+			"description": "Plataforma de registro y check-in por QR para eventos corporativos.",
+			"longDescription": "API Bun + Elysia + Drizzle/PostgreSQL: padrón de invitados, reservas de mesas con expiración, boletos QR firmados con HMAC, check-in en puerta con detección de duplicados, cola de correos con workers y bitácora de auditoría encadenada por hash."
 		},
 		{
 			"id": 4,
-			"title": "kidcash",
-			"description": "Aplicación móvil para promover una buena salud financiera en niños.",
-			"longDescription": "Aplicación móvil para promover una buena salud financiera en niños. Tiene actividades, recordatorios y una interfaz fácil de usar."
+			"title": "policyholder-crm",
+			"description": "Sistema de gestión de asegurados y pólizas.",
+			"longDescription": "Frontend Vue/Nuxt con API Node.js/Express para registro de asegurados, ciclo de vida de pólizas y reportes. Autenticación JWT, separación por roles y documentación OpenAPI."
 		},
 		{
 			"id": 5,
-			"title": "cloud-storage",
-			"description": "API de gestión de archivos en la nube.",
-			"longDescription": "API de gestión de archivos en la nube al estilo Drive desarrollada con tecnologías innovadoras."
+			"title": "news-autopilot",
+			"description": "Pipeline de ingesta y publicación de noticias asistido por IA.",
+			"longDescription": "Scraping con Crawl4AI, descubrimiento con SearXNG, deduplicación de URLs y clustering por embeddings, reescritura y enriquecimiento multi-fuente con LLM, imágenes en S3 y publicación automática en WordPress — operado desde un bot de Telegram con notas de voz."
 		},
 		{
 			"id": 6,
-			"title": "crm-api",
-			"description": "API de gestión de relaciones con clientes",
-			"longDescription": "API de gestión de relaciones con clientes con gestión de contactos, gestión de proyectos, análisis e informes, etc."
+			"title": "scanteate",
+			"description": "App móvil de apoyo socio-emocional para niños con autismo.",
+			"longDescription": "App multiplataforma en Expo/React Native con API Bun + Elysia, actividades asistidas por IA y detección de emociones. Finalista nacional en InnovaTecNM."
 		},
 		{
 			"id": 7,
-			"title": "portfolio",
-			"description": "Este portafolio.",
-			"longDescription": "Este portafolio presenta un concepto de diseño distintivo, desarrollado en Svelte"
+			"title": "cloud-storage",
+			"description": "API de almacenamiento corporativo con permisos jerárquicos.",
+			"longDescription": "API Bun + Elysia + Drizzle/PostgreSQL: árboles de carpetas compartidas con permisos heredados, subidas multipart, descarga de carpetas en ZIP, gestión de clientes y proyectos, formularios de diagnóstico con asignación por CSV y exportación a Excel; sesiones UUIDv7 hasheadas con SHA-256."
 		},
 		{
 			"id": 8,
-			"title": "stripe-copy-products-to-sandbox",
-			"description": "Script CLI para copiar productos y precios de Stripe de Live a Sandbox.",
-			"longDescription": "Script en Bun que pagina todos los productos de Live, recrea en Test los faltantes con mismo id, nombre y metadatos, y copia cada precio preservando moneda, monto, facturación recurrente e impuestos. Idempotente con el flag original_live_id, configurado con STRIPE_LIVE_KEY y STRIPE_TEST_KEY."
+			"title": "hyprglaze-plugin",
+			"description": "Plugin de Noctalia para el daemon de wallpapers hyprglaze.",
+			"longDescription": "Plugin en Luau para efectos, temas y shaders de Shadertoy por salida, miniaturas reales renderizadas headless, tema que sigue la paleta y control por instancia. 116 pruebas unitarias más un e2e con Hyprland anidado."
 		},
 		{
 			"id": 9,
-			"title": "news-scrapper",
-			"description": "API de ingesta automatizada de noticias con edición IA y publicación en WordPress.",
-			"longDescription": "API en Elysia + Bun con búsqueda SearXNG, scraping Crawl4AI, pipeline de embeddings y edición con LLM, bot de Telegram para ingesta, crons de autopilot, rate limiting y docs OpenAPI. Módulos: ingesta, edición, usuarios y publicación en WordPress."
+			"title": "drose-generative",
+			"description": "Arte generativo de una rosa con p5.js.",
+			"longDescription": "Pétalos con ruido Perlin que se deforman hacia una silueta en D, cinco paletas, exportación PNG/favicon y controles por teclado. Construido con p5.js en instance mode, Vite y Bun."
 		},
 		{
 			"id": 10,
-			"title": "hazmas-api",
-			"description": "API de gestión de equipo comercial para HazMasPatrimonial (KPIs, metas, ranking).",
-			"longDescription": "Backend en Elysia + Drizzle + Postgres para la plataforma de asesores HazMasPatrimonial: grupos, colaboradores, liderazgo, KPIs, metas, métricas de prospección, medallero y ranking, feed público y detalle de citas. Auth JWT, Firebase Admin y Nodemailer."
-		},
-		{
-			"id": 11,
-			"title": "solid-audio-recorder",
-			"description": "Grabadora de audio en navegador con visualización de onda en vivo.",
-			"longDescription": "Ejemplo en SolidStart con MediaRecorder y Web Audio API: pide acceso al micrófono, dibuja un osciloscopio en tiempo real con AnalyserNode, graba clips start/stop en audio/ogg y los lista para reproducir."
-		},
-		{
-			"id": 12,
-			"title": "educash",
-			"description": "Primera versión de KidCash en React Native: sobres de ahorro para niños.",
-			"longDescription": "App en Expo + expo-router, predecesora de KidCash. Gestiona apartados (sobres de ahorro), movimientos de ingresos y egresos y totales diarios persistidos con AsyncStorage, con flujos de home, apartados, registro y bienvenida. Enfocada en educación financiera."
-		},
-		{
-			"id": 13,
-			"title": "gamified-api",
-			"description": "Backend de promo gamificada con juego, puntajes, colecciones y reportes.",
-			"longDescription": "API en Elysia + Drizzle + Postgres para un juego estilo Danonino: usuarios, sesiones de juego, puntajes, colecciones y reportes, más crons de CSV-a-Salesforce y refresco de tokens, subidas a S3 con Sharp, React Email + Nodemailer, integración Google GenAI/OpenAI, auth JWT, rate limiting y docs OpenAPI."
-		},
-		{
-			"id": 14,
-			"title": "pagos-react",
-			"description": "Plataforma de pagos con Stripe y landings de servicios para *********.",
-			"longDescription": "Plataforma en TanStack Start + React 19 + Stripe: API de checkout-session, endpoints de subidas y usuarios, persistencia Drizzle + MySQL, notificaciones Nodemailer y páginas de servicios (auditoría digital, campañas publicitarias, consultoría, estrategia digital, LinkedIn leads, redes sociales). Tailwindcss + shadcn UI, Vitest y Biome."
-		},
-		{
-			"id": 15,
-			"title": "haz-mas-web-app",
-			"description": "App de escritorio de métricas para ******* (Svelte + Tauri).",
-			"longDescription": "Frontend de escritorio en Svelte 5 + SvelteKit + Tauri 2 que consume hazmas-api: filtrado avanzado de métricas, contadores KPI animados y progreso de metas, métricas por colaborador, vistas paginadas, exportación a PDF con jsPDF y a Excel con xlsx, notificaciones nativas y tablas con TanStack Table y LayerChart. UI Tailwindcss + shadcn-svelte, probado con Vitest."
+			"title": "portfolio",
+			"description": "Este portafolio.",
+			"longDescription": "Portafolio en SvelteKit 2 + Svelte 5 con un mini OS interactivo, i18n EN/ES/FR, Tailwind CSS 4, GSAP y audio de Strudel renderizado offline."
 		}
 	]
 }

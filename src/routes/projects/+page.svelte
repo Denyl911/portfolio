@@ -2,7 +2,9 @@
 import {
 	SiBun,
 	SiExpo,
+	SiGo,
 	SiHtml5,
+	SiLua,
 	SiNodedotjs,
 	SiReact,
 	SiSolid,
@@ -51,6 +53,9 @@ const categories = [
 	'NodeJs',
 	'BunJs',
 	'AI',
+	'Go',
+	'Lua',
+	'Creative',
 	'Stripe',
 	'HTML',
 	'Mobile',
@@ -181,6 +186,15 @@ $effect(() => {
 		<SiStripe size={16} />
 	{/if}
 	{#if category === 'AI'}
+		<SparklesIcon size={16} />
+	{/if}
+	{#if category === 'Go'}
+		<SiGo size={16} />
+	{/if}
+	{#if category === 'Lua'}
+		<SiLua size={16} />
+	{/if}
+	{#if category === 'Creative'}
 		<SparklesIcon size={16} />
 	{/if}
 	{#if category === 'Mobile'}

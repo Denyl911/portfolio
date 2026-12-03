@@ -12,6 +12,7 @@ import { _ } from 'svelte-i18n';
 import BlurText from '$lib/components/bits/BlurText.svelte';
 import DecryptedText from '$lib/components/bits/DecryptedText.svelte';
 import ElectricBorder from '$lib/components/bits/ElectricBorder.svelte';
+import FoldText from '$lib/components/bits/FoldText.svelte';
 import TextType from '$lib/components/bits/TextType.svelte';
 
 const githubLink = 'https://github.com/Denyl911/portfolio';
@@ -117,45 +118,69 @@ onMount(() => {
 	</div>
 	<!-- <Particles class="absolute inset-0 z-0" /> -->
 	<div
-		class="relative z-10 mx-auto flex w-full max-w-full flex-grow flex-col items-center justify-center gap-8 px-4 py-10 sm:px-6 lg:max-w-5/6 lg:flex-row lg:justify-between lg:py-0"
+		class="relative z-10 mx-auto flex w-full max-w-full flex-grow flex-col items-center justify-center gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 lg:max-w-5/6 lg:flex-row lg:justify-between lg:gap-10 lg:py-0"
 	>
 		<div
-			class="w-full py-6 text-center sm:py-10 lg:w-1/2 lg:py-0 lg:text-left"
+			class="w-full py-4 text-center sm:py-6 lg:w-1/2 lg:py-0 lg:text-left"
 			data-interactive-cursor="text"
 		>
-			<p class="text-c-white text-lg">{$_('hello')}. {$_('iAm')}</p>
-			<div id="name" data-interactive-cursor="mixblend">
-				<BlurText
+			<p class="text-c-white text-base sm:text-lg">{$_('hello')}. {$_('iAm')}</p>
+			<div id="name" class="mt-2" data-interactive-cursor="mixblend">
+				<!-- <BlurText
 					text="Denilson De La Rosa"
 					delay={100}
 					animateBy="words"
 					class="my-2 justify-center text-4xl font-bold break-words text-[#fea55f] sm:text-5xl lg:justify-start"
+				/> -->
+				<FoldText
+					text="Denilson De La Rosa"
+					foldStyle="paper"
+					splitBy="char"
+					hinge="top"
+					trigger="mount"
+					foldAngle={92}
+					duration={0.65}
+					stagger={0.045}
+					staggerFrom="start"
+					ease="power3.out"
+					loopDelay={1.4}
+					hoverRefold
+					refoldRadius={140}
+					refoldAngle={45}
+					perspective={700}
+					creaseShading={0.55}
+					fontSize="clamp(2rem, 6vw, 3.75rem)"
+					fontWeight={800}
+					color="#fea55f"
 				/>
 			</div>
 			<div
-				class="mt-1 min-h-[2.5rem] text-xl font-medium break-words text-[#43d9ad] sm:text-2xl lg:mx-0"
+				class="mt-3 min-h-[2.5rem] text-lg font-medium break-words text-[#43d9ad] sm:mt-4 sm:text-2xl"
+				data-interactive-cursor="code"
 			>
-				<span data-interactive-cursor="code"> &gt; </span>
 				<TextType
+					prefix="> "
 					text={[$_('fullStackDeveloper'), $_('degree'), $_('phrase')]}
 					typingSpeed={75}
 					pauseDuration={2700}
 					deletingSpeed={50}
 					showCursor={true}
+					cursorStyle="block"
 					cursorCharacter="█"
 					cursorBlinkDuration={0.9}
+					typeEffect="rise"
 				/>
 			</div>
 
 			<div
-				class="mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+				class="mt-8 w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:mt-10"
 				aria-hidden="true"
 			>
 				<div
-					class="marquee-track flex w-max items-center gap-8 pr-8 text-gray-400"
+					class="marquee-track flex w-max items-center gap-6 pr-8 text-gray-400 sm:gap-8"
 				>
 					{#each techs as t (t.label)}
-						<span class="flex items-center gap-2 text-sm"
+						<span class="flex items-center gap-2 text-xs sm:text-sm"
 							><t.Icon size={18} />{t.label}</span
 						>
 					{/each}
@@ -168,12 +193,12 @@ onMount(() => {
 			</div>
 
 			<div
-				class="text-midnight mt-8 w-full max-w-full rounded-md bg-[#011221] p-3 text-left text-xs sm:text-sm lg:mt-10"
+				class="text-midnight mt-8 w-full max-w-full space-y-1 rounded-md bg-[#011221] p-4 text-left text-xs sm:mt-10 sm:text-sm"
 			>
-				<p class="mb-1">{$_('os.heroKicker')}</p>
-				<p class="mb-1">{$_('findOnGithub')}</p>
+				<p>{$_('os.heroKicker')}</p>
+				<p>{$_('findOnGithub')}</p>
 				<div
-					class="block max-w-full overflow-x-auto rounded-md bg-[#011221] p-3 break-all"
+					class="block max-w-full overflow-x-auto rounded-md bg-[#010c15] p-3 break-all"
 					data-interactive-cursor="code"
 				>
 					<span class="text-[#4D5BCE]">const</span>
@@ -193,12 +218,24 @@ onMount(() => {
 					>;
 				</div>
 			</div>
-			<div class="mt-8 inline-block lg:mt-10">
-				<ElectricBorder color="#ffb86a" borderRadius={8} speed={0.6}>
+			<div class="mt-8 grid w-full grid-cols-2 items-stretch gap-3 sm:mt-10 sm:flex sm:w-auto">
+				<a
+					href="/about-me"
+					class="flex min-h-[48px] min-w-0 items-center justify-center rounded-md border border-[#43d9ad]/40 bg-[#43d9ad]/10 px-4 py-3.5 text-center text-sm font-medium whitespace-nowrap text-[#43d9ad] transition-all duration-300 hover:border-[#43d9ad] hover:bg-[#43d9ad] hover:text-[#020618] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#43d9ad] sm:flex-none sm:px-8"
+					data-interactive-cursor="btn"
+				>
+					{$_('readAboutMe')}
+				</a>
+				<ElectricBorder
+					class="min-w-0 sm:flex-none"
+					color="#ffb86a"
+					borderRadius={8}
+					speed={0.6}
+				>
 					<a
 						href="/projects"
-						class="block min-h-[48px] rounded-md bg-gradient-to-r from-[#ffb86a] to-[#FEA55F] px-8 py-3.5 text-center text-[#020618] transition-all duration-300 hover:from-[#FEA55F] hover:to-[#ffb86a]"
-						data-interactive-cursor="navitem"
+						class="flex min-h-[48px] w-full items-center justify-center rounded-md border border-transparent bg-gradient-to-r from-[#ffb86a] to-[#FEA55F] px-4 py-3.5 text-center text-sm font-medium whitespace-nowrap text-[#020618] sm:px-8 transition-all duration-300 hover:from-[#FEA55F] hover:to-[#ffb86a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb86a]"
+						data-interactive-cursor="btn"
 					>
 						{$_('viewProjects')}
 					</a>
@@ -209,7 +246,7 @@ onMount(() => {
 		<div
 			id="os-anchor"
 			bind:this={phoneWrap}
-			class="game-enter relative z-10 flex w-full justify-center lg:w-auto lg:mr-13"
+			class="game-enter relative z-10 flex w-full justify-center lg:mr-6 lg:w-auto"
 		>
 			{#if showPhone}
 				{#await import('$lib/os/components/Phone.svelte') then { default: Phone }}

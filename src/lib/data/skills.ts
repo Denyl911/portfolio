@@ -19,6 +19,18 @@ export const skills: Skill[] = [
 		category: 'Programming Languages',
 	},
 	{
+		name: 'Go',
+		icon: 'SiGo',
+		level: 84,
+		category: 'Programming Languages',
+	},
+	{
+		name: 'Lua',
+		icon: 'SiLua',
+		level: 76,
+		category: 'Programming Languages',
+	},
+	{
 		name: 'Python',
 		icon: 'SiPython',
 		level: 78,
@@ -81,6 +93,12 @@ export const skills: Skill[] = [
 	{
 		name: 'MySQL',
 		icon: 'SiMysql',
+		level: 82,
+		category: 'Databases & ORMs',
+	},
+	{
+		name: 'MariaDB',
+		icon: 'SiMariadb',
 		level: 82,
 		category: 'Databases & ORMs',
 	},

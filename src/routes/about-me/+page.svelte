@@ -10,11 +10,14 @@ import {
 	SiFigma,
 	SiFirebase,
 	SiGit,
+	SiGo,
 	SiHtml5,
 	SiJavascript,
+	SiLua,
 	SiMarkdown,
 	SiMysql,
 	SiNodedotjs,
+	SiMariadb,
 	SiOpenai,
 	SiPostgresql,
 	SiPython,
@@ -500,7 +503,13 @@ onMount(async () => {
 											class="skill-item !rounded-lg !border-bluegray !bg-[#011221] !p-4"
 										>
 											<div class="flex items-center mb-2">
-												{#if skill.icon === 'SiJavascript'}
+												{#if skill.icon === 'SiGo'}
+											<span class="mr-2 text-cyan-300"><SiGo size={24} /></span>
+										{:else if skill.icon === 'SiLua'}
+											<span class="mr-2 text-indigo-300"><SiLua size={24} /></span>
+										{:else if skill.icon === 'SiMariadb'}
+											<span class="mr-2 text-amber-500"><SiMariadb size={24} /></span>
+										{:else if skill.icon === 'SiJavascript'}
 													<span class="mr-2 text-yellow-400"
 														><SiJavascript size={24} /></span
 													>

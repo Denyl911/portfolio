@@ -1,9 +1,4 @@
 <script module lang="ts">
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-	gsap.registerPlugin(ScrollTrigger);
-
 	export type SplitBy = 'char' | 'word' | 'line';
 	export type Hinge = 'top' | 'bottom' | 'left' | 'right';
 	export type Trigger = 'mount' | 'hover' | 'scroll' | 'loop';
@@ -137,6 +132,9 @@
 </script>
 
 <script lang="ts">
+	import { gsap } from 'gsap';
+	import type { ScrollTrigger as ScrollTriggerType } from 'gsap/ScrollTrigger';
+
 	let {
 		text = 'Design unfolds',
 		splitBy = 'char',
@@ -315,7 +313,8 @@
 		};
 
 		let timeline: gsap.core.Timeline | null = null;
-		let scrollTrigger: ScrollTrigger | null = null;
+		let scrollTrigger: ScrollTriggerType | null = null;
+		let cancelled = false;
 
 		const play = (loop: boolean) => {
 			timeline?.kill();
@@ -338,11 +337,20 @@
 			root.addEventListener('mouseenter', handleEnter);
 		} else if (currentTrigger === 'scroll') {
 			render();
-			scrollTrigger = ScrollTrigger.create({
-				trigger: root,
-				start: 'top 82%',
-				once: true,
-				onEnter: handleEnter
+			// Dynamic import: gsap/ScrollTrigger is CJS and breaks named imports
+			// during SSR on Node ESM. It is only needed in the browser.
+			import('gsap/ScrollTrigger').then((mod) => {
+				if (cancelled) return;
+				const ScrollTrigger =
+					(mod as unknown as { ScrollTrigger?: typeof ScrollTriggerType }).ScrollTrigger ??
+					(mod as unknown as { default: typeof ScrollTriggerType }).default;
+				gsap.registerPlugin(ScrollTrigger);
+				scrollTrigger = ScrollTrigger.create({
+					trigger: root,
+					start: 'top 82%',
+					once: true,
+					onEnter: handleEnter
+				});
 			});
 		} else {
 			play(currentTrigger === 'loop');
@@ -429,6 +437,7 @@
 		}
 
 		return () => {
+			cancelled = true;
 			root.removeEventListener('mouseenter', handleEnter);
 			window.removeEventListener('pointermove', handleMove);
 			window.removeEventListener('scroll', handleScroll, { capture: true });

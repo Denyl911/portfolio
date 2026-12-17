@@ -1,14 +1,9 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-// biome-ignore lint/correctness/noUnusedImports: transalations
 import { _ } from 'svelte-i18n';
 import GlareHover from '$lib/components/bits/GlareHover.svelte';
 import SpotlightCard from '$lib/components/bits/SpotlightCard.svelte';
-import {
-	getProjectBadge,
-	type Project,
-	type ProjectBadge,
-} from '$lib/data/projects';
+import { BADGE_STYLES, badgeLabelKey, type Project } from '$lib/data/projects';
 
 let {
 	project,
@@ -23,18 +18,11 @@ onMount(() => {
 		(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
 });
 
-const badge = $derived(getProjectBadge(project));
+const badge = $derived(project.badge);
 const visibleTechs = $derived((project.technologies ?? []).slice(0, 4));
 const extraTechs = $derived(
 	Math.max(0, (project.technologies ?? []).length - 4),
 );
-
-const badgeStyles: Record<ProjectBadge, string> = {
-	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
-	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
-	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
-	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
-};
 
 function activateCard() {
 	openModal(project);
@@ -47,34 +35,23 @@ function onCardKeydown(event: KeyboardEvent) {
 	}
 }
 
-const badgeLabel = $derived(
-	badge === 'live'
-		? $_('badgeLive')
-		: badge === 'open-source'
-			? $_('badgeOpenSource')
-			: badge === 'product'
-				? $_('badgeProduct')
-				: $_('badgePrivate'),
-);
+const badgeLabel = $derived($_(badgeLabelKey(badge)));
 </script>
 
 {#snippet cardBody()}
 	<div class="relative aspect-[16/10] overflow-hidden">
-		<picture>
-			<source srcset={project.imageUrl} type="image/webp">
-			<img
-				src={project.imageUrl.replace('.webp', '.png')}
-				alt={project.title ?? 'Project preview'}
-				width={800}
-				height={500}
-				loading="lazy"
-				decoding="async"
-				class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-			>
-		</picture>
+		<img
+			src={project.imageUrl}
+			alt={project.title ?? 'Project preview'}
+			width={800}
+			height={500}
+			loading="lazy"
+			decoding="async"
+			class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+		>
 		{#if badge}
 			<span
-				class="absolute top-3 right-3 rounded-md border px-2 py-1 text-[11px] font-medium backdrop-blur-sm {badgeStyles[badge]}"
+				class="absolute top-3 right-3 rounded-md border px-2 py-1 text-[11px] font-medium backdrop-blur-sm {BADGE_STYLES[badge]}"
 			>
 				{badgeLabel}
 			</span>
@@ -97,7 +74,7 @@ const badgeLabel = $derived(
 			{project.description}
 		</p>
 		{#if visibleTechs.length > 0}
-			<!-- biome-ignore lint/a11y/useAriaPropsSupportedByRole: <explanation> -->
+			<!-- biome-ignore lint/a11y/useAriaPropsSupportedByRole: grouping label only, no interactive role -->
 			<div class="mb-4 flex flex-wrap gap-1.5" aria-label="Technologies">
 				{#each visibleTechs as tech (tech)}
 					<span
@@ -124,6 +101,7 @@ const badgeLabel = $derived(
 {/snippet}
 
 {#if reduceEffects}
+	<!-- biome-ignore lint/a11y/useSemanticElements: card body has heading/flow content that is invalid inside <button> -->
 	<div
 		role="button"
 		tabindex="0"
@@ -150,6 +128,7 @@ const badgeLabel = $derived(
 			transitionDuration={650}
 			class="!border-0"
 		>
+			<!-- biome-ignore lint/a11y/useSemanticElements: card body has heading/flow content that is invalid inside <button> -->
 			<div
 				role="button"
 				tabindex="0"

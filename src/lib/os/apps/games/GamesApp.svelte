@@ -17,10 +17,10 @@ import { onDestroy, onMount, tick } from 'svelte';
 import { _ } from 'svelte-i18n';
 import { audio } from '../../audio/engine.svelte';
 import { os } from '../../state/os.svelte';
-import { GAMES, getGame, type GameEntry } from './catalog';
-import { GbEmulator, type GbButton } from './emulator';
+import { GAMES, type GameEntry, getGame } from './catalog';
 import GamePad from './controls/GamePad.svelte';
 import { KEYMAP, UI_KEYS, type UiAction } from './controls/keymap';
+import { type GbButton, GbEmulator } from './emulator';
 
 const ROM_CACHE = new Map<string, ArrayBuffer>();
 const BAT_KEY = (id: string) => `gb-battery-${id}`;
@@ -47,6 +47,8 @@ let muted = $state(false);
 let showHelp = $state(false);
 let coarse = $state(false);
 let keysAttached = false;
+/** Invalidated by every destroyEmu() so a boot finishing after exit bails out. */
+let bootSeq = 0;
 let customName = $state('');
 let battId = $state('');
 let fileInput: HTMLInputElement | null = $state(null);
@@ -132,6 +134,7 @@ function clearSnapshot(id: string) {
 }
 
 function destroyEmu() {
+	bootSeq++;
 	if (emu) {
 		emu.destroy();
 		emu = null;
@@ -146,6 +149,7 @@ async function boot(
 	opts?: { startPaused?: boolean },
 ) {
 	destroyEmu();
+	const seq = bootSeq;
 	gameId = entry.id;
 	battId = store;
 	if (entry.id === CUSTOM_ID) customName = entry.title;
@@ -155,8 +159,10 @@ async function boot(
 	// Don't mix game audio with music.
 	audio.pause();
 	await tick();
+	if (seq !== bootSeq) return;
 	try {
 		const rom = await loadRom();
+		if (seq !== bootSeq) return;
 		if (!canvasEl) throw new Error('no-canvas');
 		const em = await GbEmulator.create(canvasEl, {
 			rom,
@@ -164,6 +170,10 @@ async function boot(
 			muted,
 			onBattery: (b) => saveBattery(store, b),
 		});
+		if (seq !== bootSeq) {
+			em.destroy();
+			return;
+		}
 		// Restore exact position only if we left paused (e.g. after lock).
 		// Otherwise the ROM boots fresh from the start.
 		const snap = loadSavedState(store);
@@ -180,6 +190,7 @@ async function boot(
 		attachKeys();
 		saveProgress();
 	} catch (e) {
+		if (seq !== bootSeq) return;
 		status = (e as Error).message === 'missing' ? 'missing' : 'error';
 	}
 }
@@ -291,7 +302,9 @@ function releaseAll() {
 }
 
 function onKeyDown(e: KeyboardEvent) {
-	if (!emu || status !== 'ready') return;
+	// keepAlive keeps this listener mounted while another app is shown.
+	if (!emu || status !== 'ready' || os.activeApp !== 'games' || !os.unlocked)
+		return;
 	const t = e.target as HTMLElement | null;
 	if (
 		t &&

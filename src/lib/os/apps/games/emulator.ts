@@ -385,11 +385,12 @@ export class GbEmulator {
 
 	destroy() {
 		if (this.destroyed) return;
+		// Flush before flagging destroyed: flushBattery() no-ops when destroyed.
+		this.flushBattery();
 		this.destroyed = true;
 		if (this.raf !== 0) cancelAnimationFrame(this.raf);
 		this.raf = 0;
 		if (this.batteryTimer) clearInterval(this.batteryTimer);
-		this.flushBattery();
 		this.actx.close().catch(() => {});
 		// NOTE: no _free(romPtr) — ownership of the ROM bytes transferred to
 		// the emulator at creation; emulator_delete() frees them.

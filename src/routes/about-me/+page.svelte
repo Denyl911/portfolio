@@ -14,10 +14,10 @@ import {
 	SiHtml5,
 	SiJavascript,
 	SiLua,
+	SiMariadb,
 	SiMarkdown,
 	SiMysql,
 	SiNodedotjs,
-	SiMariadb,
 	SiOpenai,
 	SiPostgresql,
 	SiPython,
@@ -38,7 +38,6 @@ import MailIcon from 'lucide-svelte/icons/mail';
 import PhoneIcon from 'lucide-svelte/icons/phone';
 import XIcon from 'lucide-svelte/icons/x';
 import { marked } from 'marked';
-import { onMount } from 'svelte';
 import { get } from 'svelte/store';
 import { _, locale } from 'svelte-i18n';
 import avatar from '$lib/assets/me-dither.webp';
@@ -81,25 +80,35 @@ const visibleSnippets = $derived(
 	snippetsExpanded ? shuffledSnippets : shuffledSnippets.slice(0, 3),
 );
 
-async function loadTranslations() {
+let translationsSeq = 0;
+
+/** Returns false when a newer load superseded this one (stale response). */
+async function loadTranslations(): Promise<boolean> {
+	const seq = ++translationsSeq;
 	let lang = 'en';
 	const unsubscribe = locale.subscribe((value) => {
-		if (value) {
+		if (value && ['en', 'es', 'fr'].includes(value)) {
 			lang = value;
 		}
 	});
 	unsubscribe();
 	try {
 		const response = await fetch(`/i18n/personalInfo/${lang}.json`);
-		PersonalInfoItems = await response.json();
+		if (!response.ok) throw new Error(`personalInfo i18n: ${response.status}`);
+		const items = (await response.json()) as PersonalInfoItemsType;
+		if (seq !== translationsSeq) return false;
+		PersonalInfoItems = items;
 		currentContent = PersonalInfoItems.bio.subItems.myBio.content;
 		showSkills = false;
 		activeItemKey = 'bio';
 		activeSubKey = 'myBio';
 		activeDesktopTab = PersonalInfoItems.bio.subItems.myBio.text;
+		return true;
 	} catch (error) {
+		if (seq !== translationsSeq) return false;
 		console.error('Error loading translations:', error);
 		currentContent = 'Content not available.';
+		return true;
 	}
 }
 
@@ -110,8 +119,7 @@ async function renderBio() {
 
 $effect(() => {
 	const unsubscribe = locale.subscribe(async (lang) => {
-		if (lang) {
-			await loadTranslations();
+		if (lang && (await loadTranslations())) {
 			await renderBio();
 		}
 	});
@@ -164,11 +172,6 @@ function shuffle(array: CodeSnippet[]) {
 	}
 	return array;
 }
-
-onMount(async () => {
-	await loadTranslations();
-	await renderBio();
-});
 </script>
 
 <div class="flex h-full min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
@@ -504,12 +507,18 @@ onMount(async () => {
 										>
 											<div class="flex items-center mb-2">
 												{#if skill.icon === 'SiGo'}
-											<span class="mr-2 text-cyan-300"><SiGo size={24} /></span>
-										{:else if skill.icon === 'SiLua'}
-											<span class="mr-2 text-indigo-300"><SiLua size={24} /></span>
-										{:else if skill.icon === 'SiMariadb'}
-											<span class="mr-2 text-amber-500"><SiMariadb size={24} /></span>
-										{:else if skill.icon === 'SiJavascript'}
+													<span class="mr-2 text-cyan-300"
+														><SiGo size={24} /></span
+													>
+												{:else if skill.icon === 'SiLua'}
+													<span class="mr-2 text-indigo-300"
+														><SiLua size={24} /></span
+													>
+												{:else if skill.icon === 'SiMariadb'}
+													<span class="mr-2 text-amber-500"
+														><SiMariadb size={24} /></span
+													>
+												{:else if skill.icon === 'SiJavascript'}
 													<span class="mr-2 text-yellow-400"
 														><SiJavascript size={24} /></span
 													>
@@ -621,7 +630,7 @@ onMount(async () => {
 											>
 												<div
 													class="progress-fill bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-[width] duration-1000 ease-out"
-													style="width: {showSkills ? skill.level + '%' : '0%'}"
+													style="width: {showSkills ? `${skill.level}%` : '0%'}"
 												></div>
 											</div>
 											<span class="text-xs text-midnight mt-1"

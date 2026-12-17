@@ -6,13 +6,8 @@ import ExternalLink from 'lucide-svelte/icons/external-link';
 import Images from 'lucide-svelte/icons/images';
 import XIcon from 'lucide-svelte/icons/x';
 import { untrack } from 'svelte';
-// biome-ignore lint/correctness/noUnusedImports: translations
 import { _ } from 'svelte-i18n';
-import {
-	getProjectBadge,
-	type Project,
-	type ProjectBadge,
-} from '$lib/data/projects';
+import { BADGE_STYLES, badgeLabelKey, type Project } from '$lib/data/projects';
 
 let {
 	project,
@@ -24,27 +19,12 @@ let {
 let dialogEl = $state<HTMLDialogElement | null>(null);
 let currentImageIndex = $state(0);
 
-const badge = $derived(project ? getProjectBadge(project) : null);
+const badge = $derived(project ? project.badge : null);
 const images = $derived(project?.galleryImages ?? []);
 const hasGallery = $derived(images.length > 0);
 const hasMultiple = $derived(images.length > 1);
 
-const badgeStyles: Record<ProjectBadge, string> = {
-	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
-	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
-	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
-	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
-};
-
-const badgeLabel = $derived(
-	badge === 'live'
-		? $_('badgeLive')
-		: badge === 'open-source'
-			? $_('badgeOpenSource')
-			: badge === 'product'
-				? $_('badgeProduct')
-				: $_('badgePrivate'),
-);
+const badgeLabel = $derived(badge ? $_(badgeLabelKey(badge)) : '');
 
 function navigateGallery(direction: 'next' | 'prev') {
 	if (images.length < 2) return;
@@ -117,9 +97,7 @@ function handleClose() {
 					<div class="mb-1.5 flex items-center gap-2">
 						{#if badge}
 							<span
-								class="rounded-md border px-2 py-0.5 text-[11px] font-medium {badgeStyles[
-									badge
-								]}"
+								class="rounded-md border px-2 py-0.5 text-[11px] font-medium {BADGE_STYLES[badge]}"
 							>
 								{badgeLabel}
 							</span>
@@ -216,21 +194,13 @@ function handleClose() {
 								<div
 									class="flex max-h-[50vh] min-h-[200px] items-center justify-center"
 								>
-									<picture>
-										<source
-											srcset={images[currentImageIndex]}
-											type="image/webp"
-										>
-										<img
-											src={images[currentImageIndex].replace('.webp', '.png')}
-											alt="{project.title ?? `Project ${project.id}`} — {$_(
-													'screenshot'
-												)} {currentImageIndex + 1}/{images.length}"
-											class="max-h-[50vh] w-auto max-w-full object-contain"
-											loading="lazy"
-											decoding="async"
-										>
-									</picture>
+									<img
+										src={images[currentImageIndex]}
+										alt="{project.title ?? `Project ${project.id}`} — {$_('screenshot')} {currentImageIndex + 1}/{images.length}"
+										class="max-h-[50vh] w-auto max-w-full object-contain"
+										loading="lazy"
+										decoding="async"
+									>
 								</div>
 
 								{#if hasMultiple}
@@ -269,21 +239,17 @@ function handleClose() {
 											onclick={() => (currentImageIndex = i)}
 											aria-label="{$_('screenshot')} {i + 1} / {images.length}"
 											aria-current={i === currentImageIndex}
-											class="flex-none cursor-pointer overflow-hidden rounded-md ring-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a] {i ===
-											currentImageIndex
-												? 'ring-[#ffb86a]'
-												: 'opacity-60 ring-transparent hover:opacity-100'}"
+											class="flex-none cursor-pointer overflow-hidden rounded-md ring-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a] {i === currentImageIndex
+	? 'ring-[#ffb86a]'
+	: 'opacity-60 ring-transparent hover:opacity-100'}"
 										>
-											<picture>
-												<source srcset={image} type="image/webp">
-												<img
-													src={image.replace('.webp', '.png')}
-													alt=""
-													class="h-14 w-20 object-cover"
-													loading="lazy"
-													decoding="async"
-												>
-											</picture>
+											<img
+												src={image}
+												alt=""
+												class="h-14 w-20 object-cover"
+												loading="lazy"
+												decoding="async"
+											>
 										</button>
 									{/each}
 								</div>

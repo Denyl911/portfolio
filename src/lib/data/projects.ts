@@ -1,17 +1,17 @@
 import { locale } from 'svelte-i18n';
 import cloudstorage from '$lib/assets/cloudstorage.webp';
-import droseCover from '$lib/assets/d-rose-cover.webp';
 import drose from '$lib/assets/d-rose.webp';
 import drose2 from '$lib/assets/d-rose-2.webp';
+import droseCover from '$lib/assets/d-rose-cover.webp';
 import droseFavicon from '$lib/assets/d-rose-favicon.webp';
 import eventCheckin from '$lib/assets/event-checkin.webp';
 import hyprglaze from '$lib/assets/hyprglaze-plugin.webp';
 import newsAutopilot from '$lib/assets/news-autopilot.webp';
 import policyholderCrm from '$lib/assets/policyholder-crm.webp';
-import portfolio from '$lib/assets/portfolio.webp';
 import port1 from '$lib/assets/port1.webp';
 import port2 from '$lib/assets/port2.webp';
 import port3 from '$lib/assets/port3.webp';
+import portfolio from '$lib/assets/portfolio.webp';
 import retailPos from '$lib/assets/retail-pos.webp';
 import scan1 from '$lib/assets/scan1.webp';
 import scan2 from '$lib/assets/scan2.webp';
@@ -209,23 +209,42 @@ export const projectsData: Project[] = [
 	},
 ];
 
+export const BADGE_STYLES: Record<ProjectBadge, string> = {
+	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
+	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
+	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
+	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
+};
 
-export function getProjectBadge(project: Project): ProjectBadge {
-	return project.badge;
+/** i18n key for a badge label (see src/lib/i18n/*.json). */
+export function badgeLabelKey(badge: ProjectBadge): string {
+	return badge === 'live'
+		? 'badgeLive'
+		: badge === 'open-source'
+			? 'badgeOpenSource'
+			: badge === 'product'
+				? 'badgeProduct'
+				: 'badgePrivate';
 }
 
-export async function loadProjectsTranslations() {
+let loadSeq = 0;
+
+/** Returns null when a newer call superseded this one (stale response). */
+export async function loadProjectsTranslations(): Promise<Project[] | null> {
+	const seq = ++loadSeq;
 	let lang = 'en';
 	const unsubscribe = locale.subscribe((value) => {
-		if (value) {
+		if (value && ['en', 'es', 'fr'].includes(value)) {
 			lang = value;
 		}
 	});
 	unsubscribe();
 
 	try {
-		const response = await fetch(`i18n/projects/${lang}.json`);
+		const response = await fetch(`/i18n/projects/${lang}.json`);
+		if (!response.ok) throw new Error(`projects i18n: ${response.status}`);
 		const data = await response.json();
+		if (seq !== loadSeq) return null;
 
 		return projectsData.map((project) => {
 			const translatedProject = data.projects.find(
@@ -237,6 +256,7 @@ export async function loadProjectsTranslations() {
 			};
 		});
 	} catch (error) {
+		if (seq !== loadSeq) return null;
 		console.error('Error loading projects translations:', error);
 		return projectsData;
 	}

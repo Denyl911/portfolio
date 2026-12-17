@@ -1,15 +1,10 @@
 import { loadPersisted, savePersisted } from './persistence';
 
-export type ScreenEffect = null | 'matrix' | 'retro';
-
 class OsState {
 	unlocked = $state(false);
 	activeApp = $state<string | null>(null);
 	miniplayerDismissed = $state(false);
 	appState = $state<Record<string, unknown>>({});
-	screenEffect = $state<ScreenEffect>(null);
-	/** Interruptor manual "Reducir efectos" (además de la media query). */
-	reduceMotion = $state(false);
 	restored = $state(false);
 
 	constructor() {

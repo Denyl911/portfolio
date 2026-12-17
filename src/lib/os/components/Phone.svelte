@@ -41,26 +41,19 @@ $effect(() => {
 		appModules[id] = app.component();
 	}
 });
-const effectClass = $derived(
-	os.screenEffect === 'matrix'
-		? 'os-fx-matrix'
-		: os.screenEffect === 'retro'
-			? 'os-fx-retro'
-			: '',
-);
 </script>
 
 <section
 	class={compact
-		? 'mx-auto w-full max-w-[340px]'
-		: 'relative w-[300px] shrink-0 rounded-[2.6rem] border border-[#1E2D3D] bg-[#020810] p-2.5 shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.04)]'}
+	? 'mx-auto w-full max-w-[340px]'
+	: 'relative w-[300px] shrink-0 rounded-[2.6rem] border border-[#1E2D3D] bg-[#020810] p-2.5 shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.04)]'}
 	aria-label={$_('os.phoneLabel')}
 >
 	<!-- Pantalla con relación de aspecto fija 9:19.5: idéntica en todas las apps -->
 	<div
 		class="relative flex w-full flex-col overflow-hidden bg-[#011627] {compact
-			? 'mx-auto aspect-[9/19.5] max-w-[calc(72dvh*0.4615)] rounded-2xl border border-[#1E2D3D]'
-			: 'aspect-[9/19.5] rounded-[2rem]'} {effectClass}"
+	? 'mx-auto aspect-[9/19.5] max-w-[calc(72dvh*0.4615)] rounded-2xl border border-[#1E2D3D]'
+	: 'aspect-[9/19.5] rounded-[2rem]'}"
 	>
 		<!-- Isla dinámica superpuesta: no ocupa espacio en el layout -->
 		<div
@@ -124,10 +117,7 @@ const effectClass = $derived(
 				{/if}
 				{#each Object.entries(appModules) as [id, mod] (id)}
 					<div
-						class="min-h-0 flex-1 flex-col overflow-hidden {os.unlocked &&
-						os.activeApp === id
-							? 'flex'
-							: 'hidden'}"
+						class="min-h-0 flex-1 flex-col overflow-hidden {os.unlocked && os.activeApp === id ? 'flex' : 'hidden'}"
 					>
 						{#await mod then { default: KeptApp }}
 							<KeptApp />
@@ -177,12 +167,3 @@ const effectClass = $derived(
 		</button>
 	{/if}
 </section>
-
-<style>
-.os-fx-matrix {
-	filter: hue-rotate(80deg) saturate(1.4);
-}
-.os-fx-retro {
-	filter: contrast(1.2) sepia(0.4);
-}
-</style>

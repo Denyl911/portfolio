@@ -64,8 +64,7 @@ onMount(() => {
 		idle2(() => loadAnalytics(), { timeout: 3000 });
 	else setTimeout(loadAnalytics, 2000);
 	const savedLocale = localStorage.getItem('locale');
-	console.log('Saved Locale: ', savedLocale);
-	if (savedLocale) {
+	if (savedLocale && ['en', 'es', 'fr'].includes(savedLocale)) {
 		locale.set(savedLocale);
 	}
 	locale.subscribe((value) => {

@@ -185,7 +185,7 @@ async function player(args: string[], ctx: TermCtx): Promise<TermLine[]> {
 			if (raw === '' || !Number.isFinite(n) || n < 0 || n > 100)
 				return [err('Usage: player volume <0-100>')];
 			audio.setMuted(false);
-			audio.setVolume(n > 1 ? n / 100 : n);
+			audio.setVolume(n / 100);
 			return [statusLine(ctx)];
 		}
 		default:

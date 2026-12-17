@@ -17,7 +17,6 @@ import { onMount } from 'svelte';
 import { _ } from 'svelte-i18n';
 import { audio } from '../../audio/engine.svelte';
 import { THEMES, themeAccent } from '../../audio/tracks';
-import { os } from '../../state/os.svelte';
 import Playlist from './Playlist.svelte';
 import Spectrum from './Spectrum.svelte';
 import ThemeSelector from './ThemeSelector.svelte';
@@ -250,10 +249,10 @@ $effect(() => {
 				step={0.05}
 				value={audio.muted ? 0 : audio.volume}
 				oninput={(e) => {
-					const v = Number((e.target as HTMLInputElement).value);
-					if (v > 0 && audio.muted) audio.setMuted(false);
-					audio.setVolume(v);
-				}}
+	const v = Number((e.target as HTMLInputElement).value);
+	if (v > 0 && audio.muted) audio.setMuted(false);
+	audio.setVolume(v);
+}}
 				aria-label={$_('os.volume')}
 				class="am-range am-vol w-full"
 				style="--p: {volPct}%"
@@ -287,9 +286,9 @@ $effect(() => {
 		<button
 			type="button"
 			onclick={() => {
-				const order = THEMES.map((t) => t.id);
-				audio.setTheme(order[(order.indexOf(audio.theme) + 1) % order.length]);
-			}}
+	const order = THEMES.map((t) => t.id);
+	audio.setTheme(order[(order.indexOf(audio.theme) + 1) % order.length]);
+}}
 			aria-label={`${$_('os.theme')}: ${audio.theme}`}
 			title={audio.theme}
 			class="flex h-10 items-center gap-1.5 rounded-full bg-white/15 px-3.5 text-white transition-colors hover:bg-white/25"
@@ -320,14 +319,6 @@ $effect(() => {
 	{:else if panel === 'options'}
 		<div class="flex flex-col gap-2 rounded-xl bg-white/8 p-2.5">
 			<ThemeSelector />
-			<button
-				type="button"
-				onclick={() => (os.reduceMotion = !os.reduceMotion)}
-				aria-pressed={os.reduceMotion}
-				class="rounded-lg border border-white/15 px-2 py-1.5 text-[11px] text-slate-200 hover:text-white"
-			>
-				{$_('os.reduceEffects')}: {os.reduceMotion ? $_('os.on') : $_('os.off')}
-			</button>
 			{#if showCredits}
 				<ul class="flex flex-col gap-1 text-[11px] text-slate-300">
 					{#each audio.playlist as t (t.id)}

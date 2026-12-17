@@ -19,15 +19,12 @@ let {
 <div class="w-full rounded-lg border border-[#1E2D3D] bg-[#011221] p-4 text-sm">
 	<div class="mb-3 flex items-center justify-between">
 		<div class="flex items-center">
-			<picture>
-				<source srcset={avatarUrl} type="image/webp">
-				<img
-					src={avatarUrl.replace('.webp', '.png')}
-					alt={username}
-					class="mr-3 h-8 w-8 rounded-full"
-					loading="lazy"
-				>
-			</picture>
+			<img
+				src={avatarUrl}
+				alt={username}
+				class="mr-3 h-8 w-8 rounded-full"
+				loading="lazy"
+			>
 			<div>
 				<p class="text-[#4D5BCE]">{username}</p>
 				<p class="text-midnight text-xs">Created {createdTime}</p>

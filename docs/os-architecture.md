@@ -24,7 +24,7 @@ montarse/desmontarse libremente sin cortar el audio.
 | `audio/engine.svelte.ts` | `AudioEngine`: `<audio>` + `Analyser→Gain→destino`, playlist, volumen, Media Session, persistencia. `createMediaElementSource` una sola vez. |
 | `audio/tracks.ts` | `Track[]`, `THEMES` (acento por tema), `tracksByTheme`. |
 | `audio/visualizer.ts` | `drawSpectrum()` pura (testeable): barras, modo idle, `reducedMotion`. |
-| `state/os.svelte.ts` | `OsState`: `unlocked`, `activeApp`, `miniplayerDismissed`, `appState[appId]`, `screenEffect` (siempre `null` en MVP), `reduceMotion`. |
+| `state/os.svelte.ts` | `OsState`: `unlocked`, `activeApp`, `miniplayerDismissed`, `appState[appId]`. |
 | `state/persistence.ts` | `localStorage portfolio-os:v1` con versión y `try/catch`. |
 | `apps/registry.ts` + `apps/types.ts` | Registro de apps. |
 | `apps/music/*` | `MusicApp`, `Playlist`, `ThemeSelector`, `Spectrum` (canvas+rAF). |
@@ -48,8 +48,6 @@ El lock suma scanlines y un aura teñida con el acento del tema musical.
 3. Abrirla con `os.openApp('<id>')`; guardar su estado en
    `os.saveAppState('<id>', estado)` para restaurarlo al volver a `_hello`.
 4. Para audio, usar el singleton `audio` (`audio.play()`, `next()`, …).
-5. Para efectos de pantalla, usar `os.screenEffect` (`'matrix' | 'retro'`)
-   con botón visible de restaurar; en MVP queda `null`.
 
 Sin tocar `Phone.svelte`, `MiniPlayer.svelte` ni `AudioEngine`.
 
@@ -58,7 +56,10 @@ Sin tocar `Phone.svelte`, `MiniPlayer.svelte` ni `AudioEngine`.
 Cuando un mensaje no coincide con keywords ni guion, la app llama a
 `POST /api/chat` (`src/routes/api/chat/+server.ts`), un proxy server-side
 hacia OpenRouter: la key **nunca** sale al cliente. Sin key o ante cualquier
-fallo, responde el banco local de `fallbacks` (degradación silenciosa).
+fallo, responde el banco local de `fallbacks` (degradación silenciosa). El
+cliente envía solo `contactId` + historial; el system prompt se construye en
+el servidor desde `CONTACTS` y hay un límite por IP (best-effort por
+instancia, ver `src/lib/server/rate-limit.ts`).
 
 Setup: copiar `.env.example` a `.env` y definir `OPENROUTER_API_KEY`
 (key free de https://openrouter.ai/keys). Opcional: `OPENROUTER_MODEL`

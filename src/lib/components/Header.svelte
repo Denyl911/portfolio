@@ -2,6 +2,7 @@
 import { Languages, Menu } from 'lucide-svelte';
 import XIcon from 'lucide-svelte/icons/x';
 import { onMount } from 'svelte';
+// biome-ignore lint/correctness/noUnusedImports: translations
 import { _, locale } from 'svelte-i18n';
 import { page } from '$app/state';
 
@@ -25,7 +26,8 @@ $effect(() => {
 });
 
 onMount(() => {
-	selectedLang = localStorage.getItem('locale') || 'en';
+	const saved = localStorage.getItem('locale');
+	selectedLang = saved && ['en', 'es', 'fr'].includes(saved) ? saved : 'en';
 });
 
 function toggleMobileMenu() {
@@ -86,7 +88,7 @@ function toggleMobileMenu() {
 				<select
 					data-interactive-cursor="btn"
 					bind:value={selectedLang}
-					onchange={(e) => changeLanguage()}
+					onchange={() => changeLanguage()}
 					class=" rounded border border-[#1E2D3D] px-1 py-0.5 text-xs text-[#607B96]"
 					aria-label="Select language"
 				>
@@ -111,7 +113,7 @@ function toggleMobileMenu() {
 				<select
 					data-interactive-cursor="btn"
 					bind:value={selectedLang}
-					onchange={(e) => changeLanguage()}
+					onchange={() => changeLanguage()}
 					class="rounded border border-[#1E2D3D] px-1 py-0.5 text-xs text-[#607B96]"
 					aria-label="Select language"
 				>

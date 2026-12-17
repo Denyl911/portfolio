@@ -31,8 +31,8 @@ import { _, locale } from 'svelte-i18n';
 import Particles from '$lib/components/Particles.svelte';
 import ProjectCard from '$lib/components/ProjectCard.svelte';
 import ProjectModal from '$lib/components/ProjectModal.svelte';
-import MiniPlayer from '$lib/os/components/MiniPlayer.svelte';
 import { loadProjectsTranslations, type Project } from '$lib/data/projects';
+import MiniPlayer from '$lib/os/components/MiniPlayer.svelte';
 
 let showProjectModal: boolean = $state(false);
 let selectedProject: Project | null = $state(null);
@@ -79,7 +79,8 @@ let projects = $state<Project[]>([]);
 let isMobile = $state(false);
 
 async function loadProjects() {
-	projects = await loadProjectsTranslations();
+	const loaded = await loadProjectsTranslations();
+	if (loaded) projects = loaded;
 }
 
 function toggleCategory(category: string) {
@@ -154,7 +155,9 @@ $effect(() => {
 });
 </script>
 
-{#snippet showCategoryIcon(category: string)}
+{#snippet showCategoryIcon(
+	category: string,
+)}
 	{#if category === 'HTML'}
 		<SiHtml5 size={16} />
 	{/if}
@@ -235,9 +238,7 @@ $effect(() => {
 						type="button"
 						data-interactive-cursor="dropdown"
 						onclick={() => (personalInfoOpenDesktop = !personalInfoOpenDesktop)}
-						class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {personalInfoOpenDesktop
-					? 'text-white'
-					: ''} border-b border-[#1E2D3D]"
+						class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {personalInfoOpenDesktop ? 'text-white' : ''} border-b border-[#1E2D3D]"
 					>
 						{#if personalInfoOpenDesktop}
 							<ChevronDown
@@ -258,9 +259,7 @@ $effect(() => {
 							{#each categories as category (category)}
 								<label
 									data-interactive-cursor="navitem"
-									class="flex cursor-pointer items-center py-1 {selectedCategories.includes(category)
-								? 'text-cwhite'
-								: 'text-midnight'}  hover:text-cwhite"
+									class="flex cursor-pointer items-center py-1 {selectedCategories.includes(category) ? 'text-cwhite' : 'text-midnight'}  hover:text-cwhite"
 								>
 									<input
 										type="checkbox"

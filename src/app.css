@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-@plugin "@tailwindcss/typography";
+@import "tailwindcss";
 
 @theme {
 	--color-midnight: #607b96;
@@ -9,21 +8,12 @@
 
 @config "../tailwind.config.js";
 
-
 @font-face {
-  font-family: 'Fira Code';
-  src: url('/fonts/FiraCode-VariableFont_wght.ttf') format('truetype');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
+	font-family: "Fira Code";
+	src: url("/fonts/FiraCode-VariableFont_wght.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
 }
 
 /* ---- Mobile hardening ---- */
@@ -63,7 +53,7 @@ select {
 button,
 a,
 label,
-[role='button'] {
+[role="button"] {
 	touch-action: manipulation;
 }
 
@@ -159,7 +149,7 @@ body {
 /* Hide the custom cursor while a native <dialog> is open: the dialog lives in
    the top layer, above the cursor's z-index, so the system cursor takes over.
    The extra [aria-hidden] attribute outranks the library's scoped .active rule. */
-body:has(dialog[open]) .lw-interactive-cursor[aria-hidden='true'] {
+body:has(dialog[open]) .lw-interactive-cursor[aria-hidden="true"] {
 	opacity: 0;
 	visibility: hidden;
 }
@@ -174,7 +164,9 @@ body:has(dialog[open]) .lw-interactive-cursor[aria-hidden='true'] {
 	*,
 	*::before,
 	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: must override animation styles set anywhere */
 		animation-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: must override transition styles set anywhere */
 		transition-duration: 0.01ms !important;
 	}
 	html {

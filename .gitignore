@@ -21,3 +21,9 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Script-generated PNG intermediates (scripts/ writes PNG+WebP side by side;
+# only the WebP is shipped, these two PNGs are imported/read as inputs)
+src/lib/assets/*.png
+!src/lib/assets/la-creacion-dithered.png
+!src/lib/assets/d-rose-favicon.png

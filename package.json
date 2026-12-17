@@ -4,11 +4,11 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.5.14",
 		"@strudel/web": "^1.3.0",
-		"@sveltejs/adapter-auto": "^6.0.0",
+		"@sveltejs/adapter-vercel": "^5.0.0",
 		"@sveltejs/kit": "^2.16.0",
 		"@sveltejs/vite-plugin-svelte": "^5.0.0",
-		"@tailwindcss/typography": "^0.5.16",
 		"@tailwindcss/vite": "^4.0.0",
+		"@types/bun": "^1.4.5",
 		"jsrepo": "^3.8.1",
 		"playwright-core": "^1.65.2",
 		"svelte": "^5.0.0",
@@ -26,8 +26,9 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "biome format --write src/",
-		"lint": "biome lint --fix src/",
-		"check:biome": "biome check --fix src/",
+		"lint": "biome lint src/",
+		"check:biome": "biome check src/",
+		"test": "bun test",
 		"audio:render": "node scripts/render-strudel-audio.mjs"
 	},
 	"type": "module",
@@ -36,14 +37,12 @@
 		"@lostisworld/svelte-interactive-cursor": "^0.3.2",
 		"@types/prismjs": "^1.26.6",
 		"@vercel/analytics": "^1.5.0",
-		"appwrite": "^20.0.0",
 		"gsap": "^3.15.0",
 		"lucide-svelte": "^0.511.0",
 		"marked": "^15.0.12",
 		"motion": "^12.38.0",
 		"ogl": "^1.0.11",
 		"prismjs": "^1.30.0",
-		"svelte-i18n": "^4.0.1",
-		"three": "^0.186.0"
+		"svelte-i18n": "^4.0.1"
 	}
 }

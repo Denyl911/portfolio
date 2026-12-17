@@ -115,6 +115,9 @@ class AudioEngine {
 		el.onplay = () => {
 			this.playing = true;
 			this.error = null;
+			// A track that actually plays clears the skip budget; resetting
+			// in loadCurrent would loop forever when every track fails.
+			this.skipCount = 0;
 		};
 		el.onpause = () => {
 			this.playing = false;
@@ -291,7 +294,6 @@ class AudioEngine {
 	private loadCurrent(autoplay: boolean): void {
 		const el = this.el;
 		if (!el) return;
-		this.skipCount = 0;
 		this.error = null;
 		this.currentTime = 0;
 		this.duration = 0;

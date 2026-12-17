@@ -14,9 +14,9 @@ export function buildSystem(contact: Contact): string {
 
 const TIMEOUT_MS = 20000;
 
-/** Calls our server proxy (key never leaves the server). Throws on any failure. */
+/** Calls our server proxy (key and system prompt never leave the server). Throws on any failure. */
 export async function complete(
-	system: string,
+	contactId: string,
 	history: LlmMsg[],
 ): Promise<string> {
 	const ctrl = new AbortController();
@@ -25,7 +25,7 @@ export async function complete(
 		const res = await fetch('/api/chat', {
 			method: 'POST',
 			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ system, messages: history.slice(-10) }),
+			body: JSON.stringify({ contactId, messages: history.slice(-10) }),
 			signal: ctrl.signal,
 		});
 		if (!res.ok) throw new Error(`http ${res.status}`);

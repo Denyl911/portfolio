@@ -1,24 +1,42 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
+import { getContact } from '$lib/os/apps/messages/chats';
+import { buildSystem } from '$lib/os/apps/messages/llm';
+import { rateLimited } from '$lib/server/rate-limit';
 import type { RequestHandler } from './$types';
 
 const MODEL = env.OPENROUTER_MODEL ?? 'liquid/lfm-2.5-2.6b:free';
 const MAX_TOKENS = 150;
+const UPSTREAM_TIMEOUT_MS = 15_000;
+const PER_IP_LIMIT = 20; // per minute, best-effort (see lib/server/rate-limit.ts)
 
 type InMsg = { role?: unknown; content?: unknown };
 
-export const POST: RequestHandler = async ({ request, fetch }) => {
+export const POST: RequestHandler = async ({
+	request,
+	fetch,
+	getClientAddress,
+}) => {
 	const key = env.OPENROUTER_API_KEY;
 	if (!key) return json({ error: 'no-key' }, { status: 503 });
+	if (rateLimited(`chat:${getClientAddress()}`, PER_IP_LIMIT))
+		return json({ error: 'rate-limited' }, { status: 429 });
 
-	let body: { system?: unknown; messages?: unknown };
+	// The client sends only a contact id + history. The system prompt is
+	// built here from server-side data — never accept one from the caller,
+	// or this endpoint is a free LLM proxy for anyone who finds it.
+	let body: { contactId?: unknown; messages?: unknown };
 	try {
 		body = (await request.json()) as typeof body;
 	} catch {
 		return json({ error: 'bad-request' }, { status: 400 });
 	}
-	const system =
-		typeof body?.system === 'string' ? body.system.slice(0, 2000) : '';
+	const contact =
+		typeof body?.contactId === 'string'
+			? getContact(body.contactId)
+			: undefined;
+	if (!contact) return json({ error: 'bad-request' }, { status: 400 });
+	const system = buildSystem(contact);
 	const raw = Array.isArray(body?.messages)
 		? (body.messages as InMsg[]).slice(-10)
 		: [];
@@ -34,7 +52,7 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 			)
 			.map((m) => ({ role: m.role, content: m.content.slice(0, 500) })),
 	];
-	if (!system || messages.length < 2)
+	if (messages.length < 2)
 		return json({ error: 'bad-request' }, { status: 400 });
 
 	let res: Response | null = null;
@@ -57,6 +75,7 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 					temperature: 0.8,
 					max_tokens: MAX_TOKENS,
 				}),
+				signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
 			});
 		} catch {
 			res = null;
@@ -70,7 +89,7 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 			lastBody = '';
 		}
 		// Retry only on rate limits / transient upstream errors.
-		if (res.status !== 429 && res.status >= 500) {
+		if (res.status === 429 || res.status >= 500) {
 			res = null;
 			continue;
 		}

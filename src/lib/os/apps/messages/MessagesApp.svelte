@@ -19,7 +19,7 @@ import {
 	type ScriptedReply,
 	typingDelay,
 } from './engine';
-import { buildSystem, complete, type LlmMsg } from './llm';
+import { complete, type LlmMsg } from './llm';
 
 const KEY = 'portfolio-os:messages:v1';
 type Stored = { threads: Record<string, ThreadState>; greeted: boolean };
@@ -137,7 +137,7 @@ async function sendLlm(threadId: string) {
 			role: m.from === 'me' ? 'user' : 'assistant',
 			content: m.text,
 		}));
-		const text = await complete(buildSystem(c), history);
+		const text = await complete(c.id, history);
 		const live = threads[threadId];
 		if (live) live.quick = [...c.quick];
 		if (typingIn === threadId) typingIn = null;
@@ -172,17 +172,44 @@ onMount(() => {
 	const fresh = seed();
 	if (stored?.threads && typeof stored.threads === 'object') {
 		for (const [id, t] of Object.entries(stored.threads)) {
-			if (fresh[id]?.messages && Array.isArray(t.messages)) {
-				fresh[id] = {
-					messages: t.messages.slice(-100),
-					unread: typeof t.unread === 'number' ? t.unread : 0,
-					scriptIdx: typeof t.scriptIdx === 'number' ? t.scriptIdx : 0,
-					quick:
-						Array.isArray(t.quick) && t.quick.length > 0
-							? t.quick
-							: fresh[id].quick,
-				};
-			}
+			// Storage may be corrupt or from an older shape: never throw here,
+			// or `ready` never flips and the app sticks on "loading…".
+			if (
+				!t ||
+				typeof t !== 'object' ||
+				!fresh[id] ||
+				!Array.isArray(t.messages)
+			)
+				continue;
+			const validMsgs = t.messages.filter(
+				(m): m is Msg =>
+					!!m &&
+					typeof m === 'object' &&
+					(m.from === 'me' || m.from === 'them') &&
+					typeof m.text === 'string' &&
+					Number.isFinite(m.ts),
+			);
+			fresh[id] = {
+				messages: validMsgs
+					.map((m, i) => ({
+						id: typeof m.id === 'string' && m.id ? m.id : `restored-${id}-${i}`,
+						from: m.from,
+						text: m.text,
+						ts: m.ts,
+						...(m.cta &&
+						typeof m.cta.label === 'string' &&
+						typeof m.cta.href === 'string'
+							? { cta: { label: m.cta.label, href: m.cta.href } }
+							: {}),
+					}))
+					.slice(-100),
+				unread: Number.isFinite(t.unread) ? t.unread : 0,
+				scriptIdx: Number.isFinite(t.scriptIdx) ? t.scriptIdx : 0,
+				quick:
+					Array.isArray(t.quick) && t.quick.some((q) => typeof q === 'string')
+						? t.quick.filter((q): q is string => typeof q === 'string')
+						: fresh[id].quick,
+			};
 		}
 		greeted = stored.greeted === true;
 	}

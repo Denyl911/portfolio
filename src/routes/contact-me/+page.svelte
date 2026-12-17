@@ -15,7 +15,6 @@ import Mail from 'lucide-svelte/icons/mail';
 import Phone from 'lucide-svelte/icons/phone';
 import XIcon from 'lucide-svelte/icons/x';
 import { tick } from 'svelte';
-import { ID, tablesDB } from '$lib/appwrite';
 import ElectricBorder from '$lib/components/bits/ElectricBorder.svelte';
 import FadeContent from '$lib/components/bits/FadeContent.svelte';
 import MiniPlayer from '$lib/os/components/MiniPlayer.svelte';
@@ -89,12 +88,17 @@ function toggleMobileAccordion(section: string) {
 async function handleSubmit(event: Event) {
 	event.preventDefault();
 	await contactFormStore.submitForm(async (data) => {
-		await tablesDB.createRow({
-			databaseId: '68c2305f0024382ed1b4',
-			tableId: 'contact',
-			rowId: ID.unique(),
-			data: data,
+		const res = await fetch('/api/contact', {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify(data),
 		});
+		if (!res.ok) {
+			const body = (await res.json().catch(() => null)) as {
+				error?: string;
+			} | null;
+			throw new Error(body?.error || 'Failed to send message');
+		}
 	});
 }
 
@@ -121,9 +125,7 @@ $effect(() => {
 					type="button"
 					data-interactive-cursor="dropdown"
 					onclick={() => (contactsOpenDesktop = !contactsOpenDesktop)}
-					class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {contactsOpenDesktop
-					? 'text-white'
-					: ''} border-b border-[#1E2D3D]"
+					class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {contactsOpenDesktop ? 'text-white' : ''} border-b border-[#1E2D3D]"
 				>
 					{#if contactsOpenDesktop}
 						<ChevronDown
@@ -160,9 +162,7 @@ $effect(() => {
 					type="button"
 					data-interactive-cursor="dropdown"
 					onclick={() => (findMeAlsoInOpenDesktop = !findMeAlsoInOpenDesktop)}
-					class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {findMeAlsoInOpenDesktop
-					? 'text-white'
-					: ''} border-y border-[#1E2D3D]"
+					class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {findMeAlsoInOpenDesktop ? 'text-white' : ''} border-y border-[#1E2D3D]"
 				>
 					{#if findMeAlsoInOpenDesktop}
 						<ChevronDown
@@ -366,10 +366,11 @@ $effect(() => {
 									enterkeyhint="next"
 									value={formData.name}
 									oninput={(e: Event) =>
-								contactFormStore.updateField('name', (e.target as HTMLInputElement).value)}
+	contactFormStore.updateField('name', (e.target as HTMLInputElement).value)}
 									placeholder={$_('namePlaceholder')}
 									class="w-full rounded-lg border border-[#1E2D3D] bg-[#011221] px-4 py-3 text-white focus:border-[#43D9AD] focus:outline-none {errors.name ? 'border-red-500' : ''}"
 									required
+									maxlength="100"
 									data-interactive-cursor="input"
 								>
 								{#if errors.name}
@@ -390,13 +391,11 @@ $effect(() => {
 									enterkeyhint="next"
 									value={formData.email}
 									oninput={(e: Event) =>
-								contactFormStore.updateField(
-									'email',
-									(e.target as HTMLInputElement).value
-								)}
+	contactFormStore.updateField('email', (e.target as HTMLInputElement).value)}
 									placeholder={$_('emailPlaceholder')}
 									class="w-full rounded-lg border border-[#1E2D3D] bg-[#011221] px-4 py-3 text-white focus:border-[#43D9AD] focus:outline-none {errors.email ? 'border-red-500' : ''}"
 									required
+									maxlength="254"
 									data-interactive-cursor="input"
 								>
 								{#if errors.email}
@@ -416,10 +415,10 @@ $effect(() => {
 									enterkeyhint="send"
 									value={formData.message}
 									oninput={(e: Event) =>
-								contactFormStore.updateField(
-									'message',
-									(e.target as HTMLTextAreaElement).value
-								)}
+	contactFormStore.updateField(
+		'message',
+		(e.target as HTMLTextAreaElement).value,
+	)}
 									placeholder={$_('messagePlaceholder')}
 									rows="4"
 									class="w-full rounded-lg border border-[#1E2D3D] bg-[#011221] px-4 py-3 text-white focus:border-[#43D9AD] focus:outline-none {errors.message ? 'border-red-500' : ''}"

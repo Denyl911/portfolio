@@ -70,9 +70,9 @@ const toSnapshots = $derived<AnimSnap[]>(animationTo ?? defaultTo);
 
 function toCssValue(prop: string, v: string | number): string {
 	if (prop === 'y')
-		return `translateY(${typeof v === 'number' ? v + 'px' : v})`;
+		return `translateY(${typeof v === 'number' ? `${v}px` : v})`;
 	if (prop === 'x')
-		return `translateX(${typeof v === 'number' ? v + 'px' : v})`;
+		return `translateX(${typeof v === 'number' ? `${v}px` : v})`;
 	return String(v);
 }
 
@@ -85,10 +85,10 @@ function applyInitial(el: HTMLElement, snap: AnimSnap) {
 	const props: Record<string, string> = {};
 	for (const [k, v] of Object.entries(snap)) {
 		if (k === 'y') {
-			props.transform = `translateY(${typeof v === 'number' ? v + 'px' : v})`;
+			props.transform = `translateY(${typeof v === 'number' ? `${v}px` : v})`;
 		} else if (k === 'x') {
 			props.transform =
-				`${props.transform ?? ''} translateX(${typeof v === 'number' ? v + 'px' : v})`.trim();
+				`${props.transform ?? ''} translateX(${typeof v === 'number' ? `${v}px` : v})`.trim();
 		} else if (k === 'filter') {
 			props.filter = String(v);
 		} else if (k === 'opacity') {
@@ -118,7 +118,9 @@ function effectiveSnap(snap: AnimSnap): AnimSnap {
 $effect(() => {
 	// re-run when snapshots change
 	void fromSnapshot;
-	spanEls.forEach((el) => el && applyInitial(el, effectiveSnap(fromSnapshot)));
+	spanEls.forEach((el) => {
+		if (el) applyInitial(el, effectiveSnap(fromSnapshot));
+	});
 });
 
 $effect(() => {
@@ -178,7 +180,9 @@ $effect(() => {
 	});
 
 	return () => {
-		animations.forEach((a) => a.stop());
+		animations.forEach((a) => {
+			a.stop();
+		});
 	};
 });
 

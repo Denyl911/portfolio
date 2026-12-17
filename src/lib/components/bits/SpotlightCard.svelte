@@ -41,6 +41,7 @@ function handleMouseLeave() {
 }
 </script>
 
+<!-- biome-ignore lint/a11y/noStaticElementInteractions: decorative pointer-only spotlight effect -->
 <div
 	bind:this={divRef}
 	role="presentation"

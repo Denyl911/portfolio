@@ -17,8 +17,8 @@ let { accent = '#43d9ad' }: { accent?: string } = $props();
 				onclick={() => audio.select(i)}
 				aria-current={i === audio.trackIndex ? 'true' : undefined}
 				class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors {i === audio.trackIndex
-					? 'bg-white/10 text-white'
-					: 'text-slate-300 hover:bg-white/5 hover:text-white'}"
+	? 'bg-white/10 text-white'
+	: 'text-slate-300 hover:bg-white/5 hover:text-white'}"
 				style={i === audio.trackIndex ? `border-left: 2px solid ${accent}` : ''}
 			>
 				<img

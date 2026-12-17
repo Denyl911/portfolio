@@ -76,6 +76,7 @@ function animateOut() {
 }
 </script>
 
+<!-- biome-ignore lint/a11y/noStaticElementInteractions: decorative pointer-only glare effect -->
 <div
 	class="relative grid place-items-center overflow-hidden border cursor-pointer {className}"
 	style="width:{width};height:{height};background:{background};border-radius:{borderRadius};border-color:{borderColor};{style}"

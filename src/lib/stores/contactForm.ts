@@ -1,4 +1,4 @@
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 
 // gsap is loaded lazily (dynamic import) so this store stays SSR-safe —
 // a static top-level `import { gsap }` can break the Vercel SSR build.
@@ -67,7 +67,8 @@ const initialState: ContactFormState = {
 };
 
 function createContactFormStore() {
-	const { subscribe, set, update } = writable(initialState);
+	const stateStore = writable<ContactFormState>(initialState);
+	const { subscribe, set, update } = stateStore;
 
 	const validateName = (name: string): string => {
 		if (!name.trim()) return 'Name is required';
@@ -159,10 +160,11 @@ function createContactFormStore() {
 				from: { opacity: 0, scale: 0.8 },
 				to: { opacity: 1, scale: 1, duration: 0.5 },
 			});
-		} catch (error: any) {
+		} catch (error) {
+			const err = error as { error?: string; message?: string } | null;
 			update((state) => ({
 				...state,
-				errorMessage: error.error || error.message || 'Failed to send message',
+				errorMessage: err?.error || err?.message || 'Failed to send message',
 				isSubmitting: false,
 			}));
 			// Animate error (fire-and-forget, decorative only)
@@ -177,13 +179,7 @@ function createContactFormStore() {
 		set(initialState);
 	};
 
-	const getCurrentState = (): ContactFormState => {
-		let current: ContactFormState;
-		subscribe((state) => {
-			current = state;
-		})();
-		return current!;
-	};
+	const getCurrentState = (): ContactFormState => get(stateStore);
 
 	return {
 		subscribe,

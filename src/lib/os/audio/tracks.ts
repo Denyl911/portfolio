@@ -19,7 +19,8 @@ export const THEMES: { id: MusicTheme; name: string; accent: string }[] = [
 ];
 
 const CC0 = 'CC0';
-const ATTR = 'Patrón original compuesto para este portafolio y renderizado offline (dominio público).';
+const ATTR =
+	'Patrón original compuesto para este portafolio y renderizado offline (dominio público).';
 
 export const TRACKS: Track[] = [
 	{

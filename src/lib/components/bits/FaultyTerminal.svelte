@@ -1,5 +1,5 @@
 <script module lang="ts">
-import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
+import { Color, Mesh, Program, Renderer, Triangle } from 'ogl';
 
 type Vec2 = [number, number];
 
@@ -464,10 +464,13 @@ $effect(() => {
 				if (!booted) {
 					booted = true;
 					const idle = (
-						globalThis as unknown as { requestIdleCallback?: Function }
-					).requestIdleCallback as
-						| ((cb: () => void, opts?: { timeout: number }) => number)
-						| undefined;
+						globalThis as unknown as {
+							requestIdleCallback?: (
+								cb: () => void,
+								opts?: { timeout: number },
+							) => number;
+						}
+					).requestIdleCallback;
 					if (typeof idle === 'function') idle(() => boot(), { timeout: 1500 });
 					else setTimeout(boot, 0);
 				} else {

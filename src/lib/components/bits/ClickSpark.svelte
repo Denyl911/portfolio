@@ -138,6 +138,7 @@ function handleClick(e: MouseEvent) {
 }
 </script>
 
+<!-- biome-ignore lint/a11y/noStaticElementInteractions: decorative pointer-only spark effect -->
 <div
 	bind:this={wrapper}
 	onclick={handleClick}

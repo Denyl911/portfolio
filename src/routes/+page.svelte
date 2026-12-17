@@ -9,7 +9,6 @@ import {
 import { onMount } from 'svelte';
 // biome-ignore lint/correctness/noUnusedImports: i18n translation
 import { _ } from 'svelte-i18n';
-import BlurText from '$lib/components/bits/BlurText.svelte';
 import DecryptedText from '$lib/components/bits/DecryptedText.svelte';
 import ElectricBorder from '$lib/components/bits/ElectricBorder.svelte';
 import FoldText from '$lib/components/bits/FoldText.svelte';
@@ -124,7 +123,9 @@ onMount(() => {
 			class="w-full py-4 text-center sm:py-6 lg:w-1/2 lg:py-0 lg:text-left"
 			data-interactive-cursor="text"
 		>
-			<p class="text-c-white text-base sm:text-lg">{$_('hello')}. {$_('iAm')}</p>
+			<p class="text-c-white text-base sm:text-lg">
+				{$_('hello')}. {$_('iAm')}
+			</p>
 			<div id="name" class="mt-2" data-interactive-cursor="mixblend">
 				<!-- <BlurText
 					text="Denilson De La Rosa"
@@ -184,7 +185,7 @@ onMount(() => {
 							><t.Icon size={18} />{t.label}</span
 						>
 					{/each}
-					{#each techs as t ('loop-' + t.label)}
+					{#each techs as t (`loop-${t.label}`)}
 						<span class="flex items-center gap-2 text-sm"
 							><t.Icon size={18} />{t.label}</span
 						>
@@ -218,7 +219,9 @@ onMount(() => {
 					>;
 				</div>
 			</div>
-			<div class="mt-8 grid w-full grid-cols-2 items-stretch gap-3 sm:mt-10 sm:flex sm:w-auto">
+			<div
+				class="mt-8 grid w-full grid-cols-2 items-stretch gap-3 sm:mt-10 sm:flex sm:w-auto"
+			>
 				<a
 					href="/about-me"
 					class="flex min-h-[48px] min-w-0 items-center justify-center rounded-md border border-[#43d9ad]/40 bg-[#43d9ad]/10 px-4 py-3.5 text-center text-sm font-medium whitespace-nowrap text-[#43d9ad] transition-all duration-300 hover:border-[#43d9ad] hover:bg-[#43d9ad] hover:text-[#020618] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#43d9ad] sm:flex-none sm:px-8"

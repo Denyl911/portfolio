@@ -15,11 +15,11 @@ import { THEMES } from '../../audio/tracks';
 			title={th.name}
 			aria-label={`${$_('os.theme')}: ${th.name}`}
 			class="h-8 min-w-[44px] flex-1 rounded-md border px-2 text-[11px] font-medium transition-all {audio.theme === th.id
-				? 'text-[#020618]'
-				: 'border-white/15 text-slate-300 hover:border-white/30 hover:text-white'}"
+	? 'text-[#020618]'
+	: 'border-white/15 text-slate-300 hover:border-white/30 hover:text-white'}"
 			style={audio.theme === th.id
-				? `background: ${th.accent}; border-color: ${th.accent};`
-				: 'background: rgba(255,255,255,0.04);'}
+	? `background: ${th.accent}; border-color: ${th.accent};`
+	: 'background: rgba(255,255,255,0.04);'}
 		>
 			{th.name}
 		</button>

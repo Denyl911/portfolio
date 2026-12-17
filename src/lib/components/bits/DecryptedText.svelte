@@ -311,6 +311,8 @@ const clickProps = $derived(animateOn === 'click');
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <!-- svelte-ignore a11y_click_events_have_key_events -->
+<!-- biome-ignore lint/a11y/noStaticElementInteractions: decorative hover/click scramble animation, pointer-only -->
+<!-- biome-ignore lint/a11y/useKeyWithClickEvents: decorative animation retrigger, no keyboard action needed -->
 <span
 	bind:this={containerEl}
 	class={parentClassName}

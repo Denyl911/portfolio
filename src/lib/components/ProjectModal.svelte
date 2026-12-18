@@ -7,7 +7,12 @@ import Images from 'lucide-svelte/icons/images';
 import XIcon from 'lucide-svelte/icons/x';
 import { untrack } from 'svelte';
 import { _ } from 'svelte-i18n';
-import { BADGE_STYLES, badgeLabelKey, type Project } from '$lib/data/projects';
+import PixelCard from '$lib/components/svelte-bits/PixelCard.svelte';
+import {
+	BADGE_DOT_STYLES,
+	badgeLabelKey,
+	type Project,
+} from '$lib/data/projects';
 
 let {
 	project,
@@ -87,60 +92,76 @@ function handleClose() {
 	onclose={handleClose}
 >
 	{#if project}
-		<div
-			class="modal-card flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl border border-[#1E2D3D] bg-[#020618] shadow-2xl sm:max-h-full sm:rounded-2xl"
+		<PixelCard
+			theme="dark"
+			colors={['#43D9AD', '#A3A9B8']}
+			gap={14}
+			speed={20}
+			pixelSize={2}
+			origin="center"
+			glow={0}
+			opacity={0.2}
+			intro
+			trigger="always"
+			clickPulse={false}
+			noFocus
+			radius={16}
+			class="modal-card max-h-[92dvh] w-full max-w-5xl"
+			style="display:flex; flex-direction:column; align-items:stretch; justify-items:stretch; width:100%; height:auto; background:var(--color-ink-850); box-shadow:none; user-select:text"
 		>
 			<header
-				class="flex flex-none items-start justify-between gap-4 border-b border-[#1E2D3D] px-5 py-4 sm:px-6"
+				class="flex flex-none items-start justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6"
 			>
 				<div class="min-w-0">
 					<div class="mb-1.5 flex items-center gap-2">
 						{#if badge}
 							<span
-								class="rounded-md border px-2 py-0.5 text-[11px] font-medium {BADGE_STYLES[badge]}"
+								class="flex items-center gap-1.5 font-mono text-[11px] text-fog"
 							>
+								<span
+									aria-hidden="true"
+									class="h-1.5 w-1.5 rounded-full {BADGE_DOT_STYLES[badge]}"
+								></span>
 								{badgeLabel}
 							</span>
 						{/if}
 					</div>
 					<h2
 						id="project-modal-title"
-						class="text-lg font-bold leading-tight text-white sm:text-2xl"
+						class="font-display text-lg font-medium leading-tight text-paper sm:text-2xl"
 					>
-						<span class="text-[#607B96]">//&nbsp;</span>{project.title}
+						<span class="text-mist">//&nbsp;</span>{project.title}
 					</h2>
 				</div>
 				<button
 					type="button"
 					onclick={onClose}
 					aria-label={$_('close')}
-					class="-mr-2 -mt-1 flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-lg text-[#607B96] transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a]"
+					class="-mr-2 -mt-1 flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-lg text-mist transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
 				>
-					<XIcon size={20} />
+					<XIcon size={16} strokeWidth={1.5} />
 				</button>
 			</header>
 
-			<div class="scrollbar-thin flex-1 overflow-y-auto overscroll-contain">
+			<div class="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain">
 				<div class="grid gap-6 p-5 sm:p-6 md:grid-cols-5">
 					<div class="order-2 space-y-6 md:order-1 md:col-span-2">
 						<p
 							id="project-modal-desc"
-							class="text-sm leading-relaxed text-[#a8b5c4]"
+							class="text-sm leading-relaxed text-fog"
 						>
 							{project.longDescription || project.description || ''}
 						</p>
 
 						{#if project.technologies?.length}
 							<section>
-								<h3
-									class="mb-2 font-mono text-xs uppercase tracking-wider text-[#607B96]"
-								>
+								<h3 class="mb-2 font-mono text-xs text-mist">
 									{$_('technologies')}
 								</h3>
 								<ul class="flex flex-wrap gap-1.5">
 									{#each project.technologies as tech (tech)}
 										<li
-											class="rounded-md border border-white/10 bg-[#1E2D3D]/80 px-2.5 py-1 text-xs text-[#E5E9F0]"
+											class="rounded-md border border-white/10 bg-ink-800 px-2.5 py-1 text-xs text-paper"
 										>
 											{tech}
 										</li>
@@ -151,9 +172,7 @@ function handleClose() {
 
 						{#if project.projectLink || project.githubLink}
 							<section>
-								<h3
-									class="mb-2 font-mono text-xs uppercase tracking-wider text-[#607B96]"
-								>
+								<h3 class="mb-2 font-mono text-xs text-mist">
 									{$_('links')}
 								</h3>
 								<div class="flex flex-col gap-2">
@@ -162,11 +181,15 @@ function handleClose() {
 											href={project.githubLink}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="flex items-center gap-2 rounded-lg border border-[#1E2D3D] bg-white/[0.02] px-4 py-2.5 text-sm text-[#E5E9F0] transition-colors hover:border-[#ffb86a]/60 hover:text-[#ffb86a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a]"
+											class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-2.5 text-sm text-paper transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
 										>
 											<SiGithub size={16} />
 											<span>{$_('sourceCode')}</span>
-											<ExternalLink size={14} class="ml-auto opacity-60" />
+											<ExternalLink
+												class="ml-auto opacity-60"
+												size={16}
+												strokeWidth={1.5}
+											/>
 										</a>
 									{/if}
 									{#if project.projectLink}
@@ -174,11 +197,15 @@ function handleClose() {
 											href={project.projectLink}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="flex items-center gap-2 rounded-lg border border-[#1E2D3D] bg-white/[0.02] px-4 py-2.5 text-sm text-[#E5E9F0] transition-colors hover:border-[#ffb86a]/60 hover:text-[#ffb86a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a]"
+											class="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] px-4 py-2.5 text-sm text-paper transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
 										>
-											<ExternalLink size={16} />
+											<ExternalLink size={16} strokeWidth={1.5} />
 											<span>{$_('liveDemo')}</span>
-											<ExternalLink size={14} class="ml-auto opacity-60" />
+											<ExternalLink
+												class="ml-auto opacity-60"
+												size={16}
+												strokeWidth={1.5}
+											/>
 										</a>
 									{/if}
 								</div>
@@ -189,7 +216,7 @@ function handleClose() {
 					<div class="order-1 md:order-2 md:col-span-3">
 						{#if hasGallery}
 							<div
-								class="relative overflow-hidden rounded-xl border border-[#1E2D3D] bg-[#0b1622]"
+								class="relative overflow-hidden rounded-xl border border-white/10 bg-ink-900"
 							>
 								<div
 									class="flex max-h-[50vh] min-h-[200px] items-center justify-center"
@@ -205,7 +232,7 @@ function handleClose() {
 
 								{#if hasMultiple}
 									<span
-										class="pointer-events-none absolute top-3 right-3 rounded-md bg-black/60 px-2 py-0.5 font-mono text-xs text-[#E5E9F0] backdrop-blur-sm"
+										class="pointer-events-none absolute top-3 right-3 rounded-md bg-ink-900/80 px-2 py-0.5 font-mono text-xs text-paper"
 									>
 										{currentImageIndex + 1}
 										/ {images.length}
@@ -214,17 +241,17 @@ function handleClose() {
 										type="button"
 										onclick={() => navigateGallery('prev')}
 										aria-label={$_('previousImage')}
-										class="absolute top-1/2 left-2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a]"
+										class="absolute top-1/2 left-2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink-900/80 text-paper transition-colors hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-accent"
 									>
-										<ChevronLeft size={20} />
+										<ChevronLeft size={16} strokeWidth={1.5} />
 									</button>
 									<button
 										type="button"
 										onclick={() => navigateGallery('next')}
 										aria-label={$_('nextImage')}
-										class="absolute top-1/2 right-2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a]"
+										class="absolute top-1/2 right-2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink-900/80 text-paper transition-colors hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-accent"
 									>
-										<ChevronRight size={20} />
+										<ChevronRight size={16} strokeWidth={1.5} />
 									</button>
 								{/if}
 							</div>
@@ -239,8 +266,8 @@ function handleClose() {
 											onclick={() => (currentImageIndex = i)}
 											aria-label="{$_('screenshot')} {i + 1} / {images.length}"
 											aria-current={i === currentImageIndex}
-											class="flex-none cursor-pointer overflow-hidden rounded-md ring-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffb86a] {i === currentImageIndex
-	? 'ring-[#ffb86a]'
+											class="flex-none cursor-pointer overflow-hidden rounded-md ring-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent {i === currentImageIndex
+	? 'ring-accent'
 	: 'opacity-60 ring-transparent hover:opacity-100'}"
 										>
 											<img
@@ -256,16 +283,16 @@ function handleClose() {
 							{/if}
 						{:else}
 							<div
-								class="flex max-h-[50vh] min-h-[200px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#1E2D3D] bg-[#0b1622] text-[#607B96]"
+								class="flex max-h-[50vh] min-h-[200px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-white/10 bg-ink-900 text-mist"
 							>
-								<Images size={28} />
+								<Images size={16} strokeWidth={1.5} />
 								<p class="text-sm">{$_('noImagesAvailable')}</p>
 							</div>
 						{/if}
 					</div>
 				</div>
 			</div>
-		</div>
+		</PixelCard>
 	{/if}
 </dialog>
 
@@ -299,7 +326,7 @@ dialog[open] {
 }
 
 dialog::backdrop {
-	background-color: rgb(0 0 0 / 0.6);
+	background-color: rgb(5 8 13 / 0.7);
 	backdrop-filter: blur(3px);
 	-webkit-backdrop-filter: blur(3px);
 }

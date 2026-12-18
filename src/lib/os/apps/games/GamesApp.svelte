@@ -405,7 +405,7 @@ onDestroy(() => {
 });
 </script>
 
-<div class="flex min-h-0 flex-1 flex-col bg-[#011627]">
+<div class="flex min-h-0 flex-1 flex-col bg-ink-900">
 	{#if view === 'menu'}
 		<div
 			class="os-scroll flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3"
@@ -415,24 +415,24 @@ onDestroy(() => {
 				<button
 					type="button"
 					onclick={() => selectGame(g.id)}
-					class="group flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-left transition-all hover:scale-[1.02] hover:border-white/25 active:scale-[0.98]"
+					class="group flex min-h-16 w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-left transition-colors active:scale-[0.97]"
 				>
 					<span
-						class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl"
+						class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
 						style="background: {g.accent}22; border: 1px solid {g.accent}55; color: {g.accent}"
 					>
-						<Icon size={28} aria-hidden="true" />
+						<Icon size={24} aria-hidden="true" />
 					</span>
 					<span class="min-w-0 flex-1">
-						<span class="block truncate text-sm font-bold text-white"
+						<span class="block truncate text-sm font-medium text-white"
 							>{g.title}</span
 						>
 						<span
-							class="mt-0.5 inline-block rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-slate-300"
+							class="mt-0.5 inline-block rounded bg-white/10 px-1.5 py-0.5 font-mono text-[11px] text-slate-300"
 						>
-							GAME BOY
+							Game Boy
 						</span>
-						<span class="mt-1 block truncate text-[10px] text-slate-500"
+						<span class="mt-1 block truncate text-xs text-slate-500"
 							>{g.license}</span
 						>
 					</span>
@@ -447,18 +447,18 @@ onDestroy(() => {
 				type="button"
 				onclick={() => fileInput?.click()}
 				aria-label={$_('os.games.customTitle')}
-				class="group flex w-full items-center gap-3 rounded-2xl border border-dashed border-white/20 bg-transparent p-3 text-left transition-all hover:scale-[1.02] hover:border-white/40 active:scale-[0.98]"
+				class="group flex min-h-16 w-full items-center gap-3 rounded-2xl border border-dashed border-white/20 bg-transparent px-3 py-2 text-left transition-colors active:scale-[0.97]"
 			>
 				<span
-					class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300"
+					class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300"
 				>
-					<Upload size={26} aria-hidden="true" />
+					<Upload aria-hidden="true" size={20} strokeWidth={1.5} />
 				</span>
 				<span class="min-w-0 flex-1">
-					<span class="block truncate text-sm font-bold text-white">
+					<span class="block truncate text-sm font-medium text-white">
 						{$_('os.games.customTitle')}
 					</span>
-					<span class="mt-1 block truncate text-[10px] text-slate-500">
+					<span class="mt-1 block truncate text-xs text-slate-500">
 						{$_('os.games.customSub')}
 					</span>
 				</span>
@@ -484,30 +484,29 @@ onDestroy(() => {
 					width="160"
 					height="144"
 					aria-label={game ? `${game.title} screen` : 'Game screen'}
-					class="h-full max-w-full rounded-lg border border-[#1E2D3D] bg-black"
+					class="h-full max-w-full rounded-lg border border-white/10 bg-black"
 					style="aspect-ratio: 10 / 9; image-rendering: pixelated;"
 				></canvas>
 				{#if status === 'loading'}
 					<div
 						class="absolute inset-0 flex items-center justify-center rounded-lg bg-black/70"
 					>
-						<p class="animate-pulse text-xs text-slate-300">
+						<p class="text-xs text-slate-300">
 							{$_('os.games.loading')}
 						</p>
 					</div>
 				{/if}
 				{#if status === 'missing'}
 					<div
-						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-[#011627]/95 p-4 text-center"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-ink-900/95 p-4 text-center"
 					>
-						<p class="text-sm font-bold text-white">
+						<p class="text-sm font-medium text-white">
 							{$_('os.games.missingTitle')}
 						</p>
 						<p class="text-[11px] text-slate-400">
 							{$_('os.games.missingText')}
 						</p>
-						<code
-							class="rounded bg-white/10 px-2 py-1 text-[11px] text-[#fea55f]"
+						<code class="rounded bg-white/10 px-2 py-1 text-[11px] text-accent"
 							>static/roms/{game?.rom}</code
 						>
 						<button
@@ -521,9 +520,9 @@ onDestroy(() => {
 				{/if}
 				{#if status === 'error'}
 					<div
-						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-[#011627]/95 p-4 text-center"
+						class="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-ink-900/95 p-4 text-center"
 					>
-						<p class="text-sm font-bold text-white">
+						<p class="text-sm font-medium text-white">
 							{$_('os.games.invalidTitle')}
 						</p>
 						<p class="text-[11px] text-slate-400">
@@ -567,7 +566,7 @@ onDestroy(() => {
 					aria-label={$_('os.games.exit')}
 					class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-slate-300 hover:text-white"
 				>
-					<X size={16} />
+					<X size={16} strokeWidth={1.5} />
 				</button>
 				<button
 					type="button"
@@ -591,9 +590,9 @@ onDestroy(() => {
 					class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-slate-300 hover:text-white disabled:opacity-40"
 				>
 					{#if muted}
-						<VolumeX size={16} />
+						<VolumeX size={16} strokeWidth={1.5} />
 					{:else}
-						<Volume2 size={16} />
+						<Volume2 size={16} strokeWidth={1.5} />
 					{/if}
 				</button>
 				<button
@@ -603,12 +602,12 @@ onDestroy(() => {
 					aria-expanded={showHelp}
 					class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-slate-300 hover:text-white"
 				>
-					<span class="text-sm font-bold">?</span>
+					<span class="text-sm font-medium">?</span>
 				</button>
 			</div>
 			{#if showHelp && !coarse}
 				<div
-					class="grid shrink-0 grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-white/5 px-3 py-2 text-[10px] text-slate-300"
+					class="grid shrink-0 grid-cols-2 gap-x-3 gap-y-1 rounded-xl bg-white/5 px-3 py-2 text-xs text-slate-300"
 				>
 					<span><b>← ↑ ↓ →</b> · {$_('os.games.kDpad')}</span>
 					<span

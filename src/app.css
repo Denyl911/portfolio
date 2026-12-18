@@ -1,9 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-	--color-midnight: #607b96;
-	--color-cwhite: #e5e9f0;
-	--color-bluegray: #1e2d3d;
+	/* Unslop tokens (ink ramp tinted toward the editor world) */
+	--color-ink-950: #05080d;
+	--color-ink-900: #0b0d14;
+	--color-ink-850: #11141c;
+	--color-ink-800: #1a1e28;
+	--color-accent: #43d9ad;
+	--color-accent-ink: #052018;
+	--color-paper: #eef0f5;
+	--color-fog: #a3a9b8;
+	--color-mist: #7a8296;
+	--color-positive: #4cc38a;
+	--font-display: "Space Grotesk", "Fira Code", sans-serif;
+	--color-negative: #e5484d;
+
+	--radius-control: 10px;
+	--radius-card: 16px;
+	--radius-panel: 20px;
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @config "../tailwind.config.js";
@@ -11,6 +27,14 @@
 @font-face {
 	font-family: "Fira Code";
 	src: url("/fonts/FiraCode-VariableFont_wght.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("/fonts/SpaceGrotesk-Variable.woff2") format("woff2");
 	font-weight: 300 700;
 	font-style: normal;
 	font-display: swap;
@@ -66,9 +90,9 @@ label,
 
 /* ---- Custom scrollbars ---- */
 :root {
-	--scrollbar-bg: #14110e;
-	--scrollbar-thumb: #2a2a2a;
-	--scrollbar-thumb-hover: #607b96;
+	--scrollbar-bg: #0b0d14;
+	--scrollbar-thumb: #1a1e28;
+	--scrollbar-thumb-hover: #7a8296;
 	--scrollbar-width: 8px;
 }
 

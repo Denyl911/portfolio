@@ -103,7 +103,7 @@ $effect(() => {
 >
 	<div
 		aria-hidden="true"
-		class="pointer-events-none sticky -top-3 z-10 -mb-8 h-8 shrink-0 bg-gradient-to-b from-[#011627] to-transparent transition-opacity duration-200"
+		class="pointer-events-none sticky -top-3 z-10 -mb-8 h-8 shrink-0 bg-gradient-to-b from-ink-900 to-transparent transition-opacity duration-200"
 		style="opacity: {canUp ? 1 : 0}"
 	></div>
 	<p class="sr-only" role="status" aria-live="polite">
@@ -120,7 +120,6 @@ $effect(() => {
 			width={256}
 			height={256}
 			class="aspect-square w-full object-cover"
-			style="box-shadow: 0 8px 32px {accent}44"
 		>
 		<div
 			aria-hidden="true"
@@ -133,10 +132,10 @@ $effect(() => {
 	<!-- Título / artista / acciones -->
 	<div class="flex items-center gap-2 px-1 pt-2">
 		<div class="min-w-0 flex-1">
-			<p class="truncate text-lg leading-tight font-semibold">
+			<p class="truncate text-lg leading-tight font-medium">
 				{audio.track.title}
 			</p>
-			<p class="truncate text-sm" style="color: {accent}">
+			<p class="truncate text-sm text-fog">
 				{audio.track.artist}
 			</p>
 		</div>
@@ -147,7 +146,7 @@ $effect(() => {
 			aria-expanded={panel === 'options'}
 			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
 		>
-			<Ellipsis size={20} />
+			<Ellipsis size={16} strokeWidth={1.5} />
 		</button>
 		<button
 			type="button"
@@ -157,9 +156,10 @@ $effect(() => {
 			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 transition-colors hover:bg-white/25"
 		>
 			<Heart
-				size={19}
-				fill={isFav ? '#fa2d48' : 'none'}
-				color={isFav ? '#fa2d48' : '#fff'}
+				fill={isFav ? accent : 'none'}
+				color={isFav ? accent : '#fff'}
+				size={16}
+				strokeWidth={1.5}
 			/>
 		</button>
 	</div>
@@ -203,29 +203,30 @@ $effect(() => {
 			type="button"
 			onclick={() => audio.prev()}
 			aria-label={$_('os.prev')}
-			class="flex h-12 w-12 items-center justify-center text-white transition-transform hover:scale-110 active:scale-95"
+			class="flex h-12 w-12 items-center justify-center text-paper transition-[transform,color] hover:text-accent active:scale-[0.97]"
 		>
-			<SkipBack size={38} fill="currentColor" />
+			<SkipBack size={20} fill="currentColor" />
 		</button>
 		<button
 			type="button"
 			onclick={() => audio.toggle()}
 			aria-label={audio.playing ? $_('os.pause') : $_('os.play')}
-			class="flex h-14 w-14 items-center justify-center text-white transition-transform hover:scale-105 active:scale-95"
+			class="flex h-14 w-14 items-center justify-center rounded-full text-accent-ink transition-[transform,background-color] active:scale-[0.97]"
+			style="background: {accent}"
 		>
 			{#if audio.playing}
-				<Pause size={46} fill="currentColor" />
+				<Pause size={24} fill="currentColor" />
 			{:else}
-				<Play size={46} fill="currentColor" />
+				<Play size={24} fill="currentColor" />
 			{/if}
 		</button>
 		<button
 			type="button"
 			onclick={() => audio.next()}
 			aria-label={$_('os.next')}
-			class="flex h-12 w-12 items-center justify-center text-white transition-transform hover:scale-110 active:scale-95"
+			class="flex h-12 w-12 items-center justify-center text-paper transition-[transform,color] hover:text-accent active:scale-[0.97]"
 		>
-			<SkipForward size={38} fill="currentColor" />
+			<SkipForward size={20} fill="currentColor" />
 		</button>
 	</fieldset>
 
@@ -238,7 +239,7 @@ $effect(() => {
 			aria-pressed={audio.muted}
 			class="flex h-9 w-9 shrink-0 items-center justify-center text-white/50 hover:text-white"
 		>
-			<Volume1 size={17} />
+			<Volume1 size={16} strokeWidth={1.5} />
 		</button>
 		<label class="flex-1">
 			<span class="sr-only">{$_('os.volume')}</span>
@@ -262,7 +263,7 @@ $effect(() => {
 			class="flex h-9 w-9 shrink-0 items-center justify-center text-white/50"
 			aria-hidden="true"
 		>
-			<Volume2 size={18} />
+			<Volume2 size={16} strokeWidth={1.5} />
 		</span>
 	</div>
 
@@ -281,7 +282,7 @@ $effect(() => {
 			class="flex h-10 w-10 items-center justify-center rounded-lg transition-colors {panel === 'queue' ? 'text-white' : 'text-white/50 hover:text-white'}"
 			style={panel === 'queue' ? `background: ${accent}33` : ''}
 		>
-			<ListMusic size={21} />
+			<ListMusic size={16} strokeWidth={1.5} />
 		</button>
 		<button
 			type="button"
@@ -293,7 +294,7 @@ $effect(() => {
 			title={audio.theme}
 			class="flex h-10 items-center gap-1.5 rounded-full bg-white/15 px-3.5 text-white transition-colors hover:bg-white/25"
 		>
-			<Palette size={17} />
+			<Palette size={16} strokeWidth={1.5} />
 			<span
 				class="h-2.5 w-2.5 rounded-full"
 				style="background: {accent}"
@@ -308,7 +309,7 @@ $effect(() => {
 			class="flex h-10 w-10 items-center justify-center rounded-lg transition-colors {panel === 'options' ? 'text-white' : 'text-white/50 hover:text-white'}"
 			style={panel === 'options' ? `background: ${accent}33` : ''}
 		>
-			<Quote size={20} />
+			<Quote size={16} strokeWidth={1.5} />
 		</button>
 	</div>
 
@@ -340,7 +341,7 @@ $effect(() => {
 	{/if}
 	<div
 		aria-hidden="true"
-		class="pointer-events-none sticky -bottom-3 z-10 -mt-8 h-8 shrink-0 bg-gradient-to-t from-[#011627] to-transparent transition-opacity duration-200"
+		class="pointer-events-none sticky -bottom-3 z-10 -mt-8 h-8 shrink-0 bg-gradient-to-t from-ink-900 to-transparent transition-opacity duration-200"
 		style="opacity: {canDown ? 1 : 0}"
 	></div>
 </div>

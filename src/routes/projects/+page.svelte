@@ -13,6 +13,7 @@ import {
 	SiTauri,
 	SiVuedotjs,
 } from '@icons-pack/svelte-simple-icons';
+import Bot from 'lucide-svelte/icons/bot';
 import CheckSquare from 'lucide-svelte/icons/check-square';
 import ChevronDown from 'lucide-svelte/icons/chevron-down';
 import ChevronRight from 'lucide-svelte/icons/chevron-right';
@@ -20,15 +21,12 @@ import Columns2 from 'lucide-svelte/icons/columns-2';
 import Globe from 'lucide-svelte/icons/globe';
 import LayoutGrid from 'lucide-svelte/icons/layout-grid';
 import Smartphone from 'lucide-svelte/icons/smartphone';
-import SparklesIcon from 'lucide-svelte/icons/sparkles';
 import Square from 'lucide-svelte/icons/square';
 import Star from 'lucide-svelte/icons/star';
 import Terminal from 'lucide-svelte/icons/terminal';
 import XIcon from 'lucide-svelte/icons/x';
-import { onMount } from 'svelte';
 // biome-ignore lint/correctness/noUnusedImports: translation
 import { _, locale } from 'svelte-i18n';
-import Particles from '$lib/components/Particles.svelte';
 import ProjectCard from '$lib/components/ProjectCard.svelte';
 import ProjectModal from '$lib/components/ProjectModal.svelte';
 import { loadProjectsTranslations, type Project } from '$lib/data/projects';
@@ -43,26 +41,20 @@ let personalInfoOpenDesktop: boolean = $state(true);
 // Reactive state for mobile sidebar
 let openMobileAccordion: string | null = $state('');
 
-const categories = [
-	'Svelte',
-	'React',
-	'Vue',
-	'Solid',
-	'React Native',
-	'Tauri',
-	'NodeJs',
-	'BunJs',
-	'AI',
-	'Go',
-	'Lua',
-	'Creative',
-	'Stripe',
-	'HTML',
-	'Mobile',
-	'CLI',
-	'Scraper',
-	'Featured',
+const categoryGroups = [
+	{
+		label: 'Frontend',
+		items: ['Svelte', 'React', 'Vue', 'Solid', 'React Native', 'HTML'],
+	},
+	{
+		label: 'Backend & data',
+		items: ['BunJs', 'NodeJs', 'Go', 'Lua'],
+	},
+	{ label: 'Platforms', items: ['Tauri', 'Mobile'] },
+	{ label: 'Integrations', items: ['Stripe', 'AI', 'Scraper'] },
+	{ label: 'Other', items: ['Creative', 'CLI', 'Featured'] },
 ];
+const categories = categoryGroups.flatMap((g) => g.items);
 
 // Card grid density (columns on large screens), toggled from the topbar.
 let density: 2 | 3 = $state(3);
@@ -76,7 +68,6 @@ let selectedCategories: string[] = $state([...categories]);
 
 // Projects data
 let projects = $state<Project[]>([]);
-let isMobile = $state(false);
 
 async function loadProjects() {
 	const loaded = await loadProjectsTranslations();
@@ -139,12 +130,6 @@ function closeProjectModal() {
 	selectedProject = null; // Clear selected project when closing
 }
 
-onMount(() => {
-	isMobile =
-		window.matchMedia?.('(pointer: coarse), (max-width: 1023px)').matches ??
-		false;
-});
-
 $effect(() => {
 	const unsubscribe = locale.subscribe(async (lang) => {
 		if (lang) {
@@ -189,7 +174,7 @@ $effect(() => {
 		<SiStripe size={16} />
 	{/if}
 	{#if category === 'AI'}
-		<SparklesIcon size={16} />
+		<Bot size={16} strokeWidth={1.5} />
 	{/if}
 	{#if category === 'Go'}
 		<SiGo size={16} />
@@ -198,68 +183,65 @@ $effect(() => {
 		<SiLua size={16} />
 	{/if}
 	{#if category === 'Creative'}
-		<SparklesIcon size={16} />
+		<Bot size={16} strokeWidth={1.5} />
 	{/if}
 	{#if category === 'Mobile'}
-		<Smartphone size={16} />
+		<Smartphone size={16} strokeWidth={1.5} />
 	{/if}
 	{#if category === 'CLI'}
-		<Terminal size={16} />
+		<Terminal size={16} strokeWidth={1.5} />
 	{/if}
 	{#if category === 'Scraper'}
-		<Globe size={16} />
+		<Globe size={16} strokeWidth={1.5} />
 	{/if}
 	{#if category === 'Featured'}
-		<Star size={16} />
+		<Star size={16} strokeWidth={1.5} />
 	{/if}
 {/snippet}
 
 <div
-	class="text-cwhite relative flex h-full min-h-0 flex-col bg-gradient-to-br from-[#011627] to-[#0a2442] overflow-hidden"
+	class="text-paper relative flex h-full min-h-0 flex-col bg-ink-900 overflow-hidden"
 >
-	{#if !isMobile}
-		<div
-			class="pointer-events-none absolute inset-0 z-0 hidden sm:block"
-			aria-hidden="true"
-		>
-			<Particles />
-		</div>
-	{/if}
-
 	<div
 		class="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row"
 	>
 		<div
-			class="max-h-[45%] w-full flex-shrink-0 overflow-y-auto overscroll-contain border-b border-white/20 bg-black/20 text-sm text-[#E5E9F0] backdrop-blur-lg lg:flex lg:max-h-none lg:w-1/7 lg:flex-col lg:border-r lg:border-b-0"
+			class="max-h-[45%] w-full flex-shrink-0 overflow-y-auto overscroll-contain border-b border-white/10 bg-ink-900 text-sm text-paper lg:flex lg:max-h-none lg:w-[264px] lg:flex-col lg:border-r lg:border-b-0"
 		>
 			<div class="hidden min-h-0 flex-1 overflow-y-auto lg:flex lg:flex-col">
 				<div class="mb-4 min-h-0 flex-1 overflow-y-auto">
 					<button
 						type="button"
-						data-interactive-cursor="dropdown"
 						onclick={() => (personalInfoOpenDesktop = !personalInfoOpenDesktop)}
-						class="flex h-[42px] w-full items-center pl-4 hover:text-[#C5C5C5] {personalInfoOpenDesktop ? 'text-white' : ''} border-b border-[#1E2D3D]"
+						class="flex h-[42px] w-full items-center pl-4 hover:text-paper {personalInfoOpenDesktop ? 'text-white' : ''} border-b border-white/10"
 					>
 						{#if personalInfoOpenDesktop}
 							<ChevronDown
-								class="mr-2 h-3 w-3 fill-current transition-transform duration-200"
+								class="mr-2 fill-current transition-transform duration-200"
+								size={16}
+								strokeWidth={1.5}
 							/>
 						{:else}
 							<ChevronRight
-								class="mr-2 h-3 w-3 fill-current transition-transform duration-200"
+								class="mr-2 fill-current transition-transform duration-200"
+								size={16}
+								strokeWidth={1.5}
 							/>
 						{/if}
 						{$_('_technologies')}
-						<span class="ml-auto pr-4 text-xs text-[#607B96]">
+						<span class="ml-auto pr-4 text-xs text-mist">
 							{selectedCategories.length} {$_('active')}
 						</span>
 					</button>
 					{#if personalInfoOpenDesktop}
 						<div class="pt-2 pl-4">
-							{#each categories as category (category)}
+							{#each categoryGroups as group (group.label)}
+								<p class="mt-3 mb-1 font-mono text-[11px] text-mist first:mt-0">
+									{group.label}
+								</p>
+								{#each group.items as category (category)}
 								<label
-									data-interactive-cursor="navitem"
-									class="flex cursor-pointer items-center py-1 {selectedCategories.includes(category) ? 'text-cwhite' : 'text-midnight'}  hover:text-cwhite"
+									class="flex cursor-pointer items-center py-1 {selectedCategories.includes(category) ? 'text-paper' : 'text-mist'}  hover:text-paper"
 								>
 									<input
 										type="checkbox"
@@ -268,29 +250,33 @@ $effect(() => {
 										onchange={() => toggleCategory(category)}
 									>
 									{#if selectedCategories.includes(category)}
-										<CheckSquare class="mr-2 h-4 w-4 text-[#41d5aa]" />
+										<CheckSquare
+											class="mr-2 text-[#41d5aa]"
+											size={16}
+											strokeWidth={1.5}
+										/>
 									{:else}
-										<Square class="mr-2 h-4 w-4" />
+										<Square class="mr-2 " size={16} strokeWidth={1.5} />
 									{/if}
 									{@render showCategoryIcon(category)}
 									<span class="ml-1">{category}</span>
-									<span class="ml-auto pr-4 text-xs text-[#607B96]"
+									<span class="ml-auto pr-4 text-xs text-mist"
 										>{categoryCounts[category] ?? 0}</span
 									>
 								</label>
 							{/each}
+							{/each}
 							<button
 								type="button"
-								data-interactive-cursor="btn"
 								onclick={toggleAll}
-								class="mt-2 cursor-pointer pr-4 text-xs text-[#607B96] hover:text-cwhite"
+								class="mt-2 cursor-pointer pr-4 text-xs text-mist hover:text-paper"
 							>
 								{allSelected ? `⦾ ${$_('clearAll')} ` : $_('selectAll')}
 							</button>
 						</div>
 					{/if}
 				</div>
-				<!-- <div class="mt-auto border-t border-[#1E2D3D] px-4 py-3 text-xs text-[#607B96]">
+				<!-- <div class="mt-auto border-t border-white/10 px-4 py-3 text-xs text-mist">
 					<span class="float-right">v0.0.2</span>
 				</div> -->
 			</div>
@@ -301,26 +287,34 @@ $effect(() => {
 					<button
 						type="button"
 						onclick={() => toggleMobileAccordion('projects')}
-						class="flex w-full items-center justify-between border-b border-[#1E2D3D] p-4 hover:bg-[#1E2D3D]/30"
+						class="flex w-full items-center justify-between border-b border-white/10 p-4 hover:bg-ink-800/70"
 					>
 						<span class="flex items-center text-white">
 							{#if openMobileAccordion === 'projects'}
 								<ChevronDown
-									class="mr-2 h-4 w-4 transition-transform duration-200"
+									class="mr-2 transition-transform duration-200"
+									size={16}
+									strokeWidth={1.5}
 								/>
 							{:else}
 								<ChevronRight
-									class="mr-2 h-4 w-4 transition-transform duration-200"
+									class="mr-2 transition-transform duration-200"
+									size={16}
+									strokeWidth={1.5}
 								/>
 							{/if}
 							{$_('_technologies')}
 						</span>
 					</button>
 					{#if openMobileAccordion === 'projects'}
-						<div class="bg-[#011221] pl-4 text-sm">
-							{#each categories as category (category)}
+						<div class="bg-ink-850 pl-4 text-sm">
+							{#each categoryGroups as group (group.label)}
+								<p class="mt-3 mb-1 font-mono text-[11px] text-mist first:mt-0">
+									{group.label}
+								</p>
+								{#each group.items as category (category)}
 								<label
-									class="flex min-h-[44px] cursor-pointer items-center py-2 hover:text-[#C5C5C5]"
+									class="flex min-h-[44px] cursor-pointer items-center py-2 hover:text-paper"
 								>
 									<input
 										type="checkbox"
@@ -329,21 +323,26 @@ $effect(() => {
 										onchange={() => toggleCategory(category)}
 									>
 									{#if selectedCategories.includes(category)}
-										<CheckSquare class="mr-2 h-4 w-4 text-[#41d5aa]" />
+										<CheckSquare
+											class="mr-2 text-[#41d5aa]"
+											size={16}
+											strokeWidth={1.5}
+										/>
 									{:else}
-										<Square class="mr-2 h-4 w-4" />
+										<Square class="mr-2 " size={16} strokeWidth={1.5} />
 									{/if}
 									{@render showCategoryIcon(category)}
 									<span class="ml-1">{category}</span>
-									<span class="ml-auto pr-4 text-xs text-[#607B96]"
+									<span class="ml-auto pr-4 text-xs text-mist"
 										>{categoryCounts[category] ?? 0}</span
 									>
 								</label>
 							{/each}
+							{/each}
 							<button
 								type="button"
 								onclick={toggleAll}
-								class="w-full py-2 pr-4 text-left text-xs text-[#607B96] hover:text-[#C5C5C5]"
+								class="w-full py-2 pr-4 text-left text-xs text-mist hover:text-paper"
 							>
 								{allSelected ? `⦾ ${$_('clearAll')} ` : $_('selectAll')}
 							</button>
@@ -355,47 +354,46 @@ $effect(() => {
 
 		<div class="flex min-h-0 flex-1 flex-col overflow-hidden">
 			<div
-				class="hidden h-[42px] flex-shrink-0 items-center border-b border-[#1E2D3D] lg:flex"
+				class="hidden h-[42px] flex-shrink-0 items-center border-b border-white/10 lg:flex"
 			>
 				{#if selectedCategories.length > 0 && !allSelected}
 					<div
-						data-interactive-cursor="text"
-						class="flex items-center border-r border-[#1E2D3D] px-4 text-white"
+						class="flex items-center border-r border-white/10 px-4 text-white"
 					>
 						{selectedCategories.join(', ')}
 						<button
 							type="button"
 							class="ml-1 cursor-pointer"
-							data-interactive-cursor="btn"
 							onclick={() => (selectedCategories = [])}
 						>
-							<XIcon class=" h-3 w-3 text-[#E5E9F0] hover:text-[#C5C5C5]" />
+							<XIcon
+								class=" text-paper hover:text-paper"
+								size={16}
+								strokeWidth={1.5}
+							/>
 						</button>
 					</div>
 				{:else}
 					<div
-						class="flex items-center border-r border-[#1E2D3D] px-4 text-white"
+						class="flex items-center border-r border-white/10 px-4 text-white"
 					>
 						{$_('allProjects')}
 					</div>
 				{/if}
-				<div
-					class="ml-auto flex items-center gap-4 px-4 text-xs text-[#607B96]"
-				>
+				<div class="ml-auto flex items-center gap-4 px-4 text-xs text-mist">
 					<span class="hidden xl:inline">workspace / production / repos</span>
 					<span>{$_('showing')}: {filteredProjects.length}</span>
 					<button
 						type="button"
 						onclick={() => (density = density === 3 ? 2 : 3)}
-						class="flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded hover:text-cwhite"
+						class="flex min-h-[32px] min-w-[32px] cursor-pointer items-center justify-center rounded hover:text-paper"
 						aria-pressed={density === 3}
 						title={density === 3 ? '3 columns' : '2 columns'}
-						data-interactive-cursor="btn"
 					>
 						{#if density === 3}
-							<LayoutGrid size={16} />
+							<LayoutGrid size={16} strokeWidth={1.5} />
 						{:else}
-							<Columns2 size={16} />
+							<Columns2 size={16} strokeWidth={1.5} />
 						{/if}
 					</button>
 				</div>
@@ -404,7 +402,7 @@ $effect(() => {
 			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 lg:p-6">
 				{#key filteredKey}
 					{#if filteredProjects.length === 0}
-						<p class="text-center text-sm text-[#607B96]">
+						<p class="text-center text-sm text-mist">
 							{$_('noProjects')}
 						</p>
 					{:else}

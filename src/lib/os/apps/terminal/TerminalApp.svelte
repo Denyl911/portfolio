@@ -132,7 +132,7 @@ onMount(async () => {
 </script>
 
 <div
-	class="flex min-h-0 flex-1 flex-col bg-[#011627] font-mono text-xs leading-relaxed"
+	class="flex min-h-0 flex-1 flex-col bg-ink-900 font-mono text-xs leading-relaxed"
 >
 	<div
 		bind:this={scroller}
@@ -161,7 +161,7 @@ onMount(async () => {
 	>
 		<span
 			aria-hidden="true"
-			class="shrink-0 font-bold"
+			class="shrink-0 font-medium"
 			style="color: {C_PROMPT}"
 			>{PROMPT}</span
 		>
@@ -177,8 +177,8 @@ onMount(async () => {
 			spellcheck={false}
 			enterkeyhint="send"
 			aria-label="Terminal input"
-			class="min-w-0 flex-1 bg-transparent text-slate-100 caret-[#43d9ad] outline-none placeholder:text-slate-600"
-			placeholder="type help"
+			class="min-w-0 flex-1 bg-transparent text-slate-100 caret-accent outline-none placeholder:text-slate-600"
+			placeholder="help"
 		>
 	</form>
 </div>

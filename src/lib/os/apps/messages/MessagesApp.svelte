@@ -235,7 +235,7 @@ onDestroy(() => {
 });
 </script>
 
-<div class="flex min-h-0 flex-1 flex-col bg-[#011627]">
+<div class="flex min-h-0 flex-1 flex-col bg-ink-900">
 	{#if !ready}
 		<p class="p-3 text-xs text-slate-500">loading…</p>
 	{:else if view.name === 'thread'}

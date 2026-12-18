@@ -95,8 +95,8 @@ const ART = [
 function neofetch(ctx: TermCtx): TermLine[] {
 	const { audio, accent } = ctx;
 	const now = audio.playing
-		? `▶ ${audio.track.title} — ${audio.track.artist}`
-		: '⏸ idle';
+		? `${audio.track.title} — ${audio.track.artist}`
+		: 'Idle';
 	const rows: [string, string][] = [
 		['OS', 'PhoneOS 1.0 (web)'],
 		['Shell', 'os-sh'],
@@ -137,7 +137,7 @@ function help(): TermLine[] {
 
 function statusLine(ctx: TermCtx): TermLine {
 	const { audio } = ctx;
-	const state = audio.playing ? '▶ Playing' : '⏸ Paused';
+	const state = audio.playing ? 'Playing' : 'Paused';
 	const vol = audio.muted ? 'muted' : `${Math.round(audio.volume * 100)}%`;
 	return line('out', [
 		{

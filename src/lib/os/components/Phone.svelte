@@ -46,13 +46,13 @@ $effect(() => {
 <section
 	class={compact
 	? 'mx-auto w-full max-w-[340px]'
-	: 'relative w-[300px] shrink-0 rounded-[2.6rem] border border-[#1E2D3D] bg-[#020810] p-2.5 shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.04)]'}
+	: 'relative w-[300px] shrink-0 rounded-[2.6rem] border border-white/10 bg-[#020810] p-2.5 shadow-[0_24px_64px_rgba(0,0,0,0.45)]'}
 	aria-label={$_('os.phoneLabel')}
 >
 	<!-- Pantalla con relación de aspecto fija 9:19.5: idéntica en todas las apps -->
 	<div
-		class="relative flex w-full flex-col overflow-hidden bg-[#011627] {compact
-	? 'mx-auto aspect-[9/19.5] max-w-[calc(72dvh*0.4615)] rounded-2xl border border-[#1E2D3D]'
+		class="relative flex w-full flex-col overflow-hidden bg-ink-900 {compact
+	? 'mx-auto aspect-[9/19.5] max-w-[calc(72dvh*0.4615)] rounded-2xl border border-white/10'
 	: 'aspect-[9/19.5] rounded-[2rem]'}"
 	>
 		<!-- Isla dinámica superpuesta: no ocupa espacio en el layout -->
@@ -72,9 +72,9 @@ $effect(() => {
 		>
 			<span class="w-14 tabular-nums">{clock}</span>
 			<span class="flex items-center gap-1">
-				<Signal size={12} />
-				<Wifi size={12} />
-				<BatteryMedium size={15} />
+				<Signal size={16} strokeWidth={1.5} />
+				<Wifi size={16} strokeWidth={1.5} />
+				<BatteryMedium size={16} strokeWidth={1.5} />
 			</span>
 		</div>
 		{#if !os.unlocked}
@@ -91,7 +91,7 @@ $effect(() => {
 						aria-label={$_('os.home')}
 						class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
 					>
-						<ChevronLeft size={18} />
+						<ChevronLeft size={16} strokeWidth={1.5} />
 					</button>
 					<p
 						class="flex-1 truncate text-center text-xs font-medium text-slate-200"
@@ -137,7 +137,7 @@ $effect(() => {
 					aria-label={$_('os.home')}
 					class="flex h-8 w-24 items-center justify-center rounded-full text-slate-400 hover:bg-white/10 hover:text-white"
 				>
-					<Home size={15} />
+					<Home size={16} strokeWidth={1.5} />
 				</button>
 			</div>
 		{/if}
@@ -150,9 +150,9 @@ $effect(() => {
 			onclick={() => os.lock()}
 			aria-label={$_('os.lock')}
 			title={$_('os.lock')}
-			class="absolute -right-12 bottom-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-slate-500 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-[#43d9ad]"
+			class="absolute -right-12 bottom-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-slate-500 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-accent"
 		>
-			<Lock size={15} />
+			<Lock size={16} strokeWidth={1.5} />
 		</button>
 	{:else if os.unlocked}
 		<!-- Modo compacto (sin marco): botón fantasma bajo el teléfono -->
@@ -162,7 +162,7 @@ $effect(() => {
 			aria-label={$_('os.lock')}
 			class="mx-auto mt-2 flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-slate-400 transition-colors hover:border-white/25 hover:text-white"
 		>
-			<Lock size={12} />
+			<Lock size={16} strokeWidth={1.5} />
 			{$_('os.lock')}
 		</button>
 	{/if}

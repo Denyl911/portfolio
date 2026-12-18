@@ -1,4 +1,5 @@
 <script lang="ts">
+import { Music } from 'lucide-svelte';
 // biome-ignore lint/correctness/noUnusedImports: i18n translation
 import { _ } from 'svelte-i18n';
 import { audio } from '../../audio/engine.svelte';
@@ -35,8 +36,8 @@ let { accent = '#43d9ad' }: { accent?: string } = $props();
 					<span class="block truncate text-[11px] opacity-70">{t.artist}</span>
 				</span>
 				{#if i === audio.trackIndex}
-					<span aria-hidden="true" class="text-[11px]" style="color: {accent}"
-						>♪</span
+					<span aria-hidden="true" class="flex" style="color: {accent}"
+						><Music size={16} strokeWidth={1.5} /></span
 					>
 				{/if}
 			</button>

@@ -55,7 +55,7 @@ function onKey(e: KeyboardEvent) {
 </script>
 
 <div
-	class="relative flex min-h-0 flex-1 flex-col items-center overflow-hidden bg-[#011627] px-4 pt-3 pb-5 text-center text-white"
+	class="relative flex min-h-0 flex-1 flex-col items-center overflow-hidden bg-ink-900 px-4 pt-3 pb-5 text-center text-white"
 	ontouchstart={onTouchStart}
 	ontouchend={onTouchEnd}
 >
@@ -72,22 +72,10 @@ function onKey(e: KeyboardEvent) {
 	>
 	<div
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#011627]/70 via-transparent to-[#011627]/85"
+		class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-900/70 via-transparent to-ink-900/85"
 	></div>
-	<div
-		aria-hidden="true"
-		class="os-scanlines pointer-events-none absolute inset-0 opacity-60"
-	></div>
-	<div aria-hidden="true" class="pointer-events-none absolute inset-0">
-		<div
-			class="absolute top-[22%] left-1/2 h-44 w-60 -translate-x-1/2 rounded-full blur-3xl"
-			style="background: {themeAccent(audio.theme)}1f"
-		></div>
-	</div>
 
-	<p
-		class="relative text-5xl font-bold tracking-tight text-white tabular-nums [text-shadow:0_2px_16px_rgba(1,22,39,0.9)]"
-	>
+	<p class="font-display relative text-5xl font-medium text-white tabular-nums">
 		{time}
 	</p>
 	<p class="relative mt-1 text-xs text-slate-200 capitalize">{date}</p>
@@ -103,9 +91,9 @@ function onKey(e: KeyboardEvent) {
 				onkeydown={onKey}
 				disabled={unlocking}
 				aria-label={$_('os.unlock')}
-				class="min-h-[48px] w-full cursor-pointer rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-medium text-white backdrop-blur transition-all hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#43d9ad] disabled:opacity-60"
+				class="min-h-[48px] w-full cursor-pointer rounded-control border border-white/15 bg-ink-900/70 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-ink-800 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60"
 			>
-				<span class="unlock-hint inline-block">
+				<span class="inline-block">
 					{unlocking ? '…' : $_('os.unlockHint')}
 				</span>
 			</button>
@@ -113,32 +101,3 @@ function onKey(e: KeyboardEvent) {
 		</div>
 	</div>
 </div>
-
-<style>
-.os-scanlines {
-	background: repeating-linear-gradient(
-		to bottom,
-		transparent 0 2px,
-		rgba(1, 8, 14, 0.22) 2px 4px
-	);
-}
-.unlock-hint {
-	animation: nudge 2.4s ease-in-out infinite;
-}
-@keyframes nudge {
-	0%,
-	100% {
-		transform: translateY(0);
-		opacity: 0.85;
-	}
-	50% {
-		transform: translateY(-3px);
-		opacity: 1;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.unlock-hint {
-		animation: none;
-	}
-}
-</style>

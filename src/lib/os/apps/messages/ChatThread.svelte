@@ -43,7 +43,7 @@ onMount(() => {
 });
 </script>
 
-<div class="flex min-h-0 flex-1 flex-col bg-[#011627]">
+<div class="flex min-h-0 flex-1 flex-col bg-ink-900">
 	<div
 		class="flex shrink-0 items-center gap-1.5 border-b border-white/10 px-1.5 py-1.5"
 	>
@@ -53,22 +53,20 @@ onMount(() => {
 			aria-label="Back to chats"
 			class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white"
 		>
-			<ChevronLeft size={18} />
+			<ChevronLeft size={16} strokeWidth={1.5} />
 		</button>
 		<span
 			aria-hidden="true"
-			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-[#020618]"
+			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-medium text-accent-ink"
 			style="background: {contact.color}"
 		>
 			{contact.initials}
 		</span>
 		<span class="min-w-0 flex-1">
-			<span class="block truncate text-[13px] font-semibold text-white"
+			<span class="block truncate text-[13px] font-medium text-white"
 				>{contact.name}</span
 			>
-			<span class="block truncate text-[10px] text-slate-400"
-				>{contact.role}</span
-			>
+			<span class="block truncate text-xs text-slate-400">{contact.role}</span>
 		</span>
 	</div>
 
@@ -83,8 +81,8 @@ onMount(() => {
 			<div class="flex {m.from === 'me' ? 'justify-end' : 'justify-start'}">
 				<div
 					class="max-w-[85%] rounded-2xl px-2.5 py-1.5 text-xs leading-relaxed break-words {m.from === 'me'
-	? 'rounded-br-md text-[#020618]'
-	: 'rounded-bl-md bg-white/10 text-slate-100'}"
+	? 'rounded-br-md text-accent-ink'
+	: 'rounded-bl-md bg-ink-800 text-slate-100'}"
 					style={m.from === 'me' ? `background: ${accent}` : undefined}
 				>
 					<p>{m.text}</p>
@@ -93,14 +91,14 @@ onMount(() => {
 						<button
 							type="button"
 							onclick={() => goto(cta.href)}
-							class="mt-1.5 block w-full rounded-lg bg-black/25 px-2 py-1.5 text-center text-[11px] font-semibold text-white hover:bg-black/40"
+							class="mt-1.5 block w-full rounded-lg bg-black/25 px-2 py-1.5 text-center text-[11px] font-medium text-white hover:bg-black/40"
 						>
 							{cta.label}
 							→
 						</button>
 					{/if}
 					<p
-						class="mt-0.5 text-right text-[9px] tabular-nums {m.from === 'me' ? 'text-black/50' : 'text-slate-500'}"
+						class="mt-0.5 text-right text-[11px] tabular-nums {m.from === 'me' ? 'text-black/50' : 'text-slate-500'}"
 					>
 						{fmtTime(m.ts)}
 					</p>
@@ -167,16 +165,16 @@ onMount(() => {
 			enterkeyhint="send"
 			aria-label="Message"
 			placeholder="iMessage"
-			class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-slate-100 caret-[#43d9ad] outline-none placeholder:text-slate-500 focus:border-white/30"
+			class="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-slate-100 caret-accent outline-none placeholder:text-slate-500 focus:border-white/30"
 		>
 		<button
 			type="submit"
 			aria-label="Send message"
 			disabled={value.trim() === ''}
-			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#020618] transition-opacity disabled:opacity-40"
+			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-accent-ink transition-opacity disabled:opacity-40"
 			style="background: {accent}"
 		>
-			<SendHorizonal size={16} />
+			<SendHorizonal size={16} strokeWidth={1.5} />
 		</button>
 	</form>
 </div>
@@ -200,11 +198,9 @@ onMount(() => {
 	0%,
 	60%,
 	100% {
-		transform: translateY(0);
-		opacity: 0.5;
+		opacity: 0.35;
 	}
 	30% {
-		transform: translateY(-3px);
 		opacity: 1;
 	}
 }

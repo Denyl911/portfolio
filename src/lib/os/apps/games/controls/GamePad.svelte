@@ -1,4 +1,10 @@
 <script lang="ts">
+import {
+	ChevronDown,
+	ChevronLeft,
+	ChevronRight,
+	ChevronUp,
+} from 'lucide-svelte';
 import type { GbButton } from '../emulator';
 
 let { press }: { press: (btn: GbButton, down: boolean) => void } = $props();
@@ -38,11 +44,26 @@ function btn(btn: GbButton, label: string, cls: string, aria: string) {
 }
 
 const dpad = [
-	btn('up', '▲', 'col-start-2 row-start-1', 'Up'),
-	btn('left', '◀', 'col-start-1 row-start-2', 'Left'),
-	btn('right', '▶', 'col-start-3 row-start-2', 'Right'),
-	btn('down', '▼', 'col-start-2 row-start-3', 'Down'),
-];
+	{ btn: 'up', Icon: ChevronUp, cls: 'col-start-2 row-start-1', aria: 'Up' },
+	{
+		btn: 'left',
+		Icon: ChevronLeft,
+		cls: 'col-start-1 row-start-2',
+		aria: 'Left',
+	},
+	{
+		btn: 'right',
+		Icon: ChevronRight,
+		cls: 'col-start-3 row-start-2',
+		aria: 'Right',
+	},
+	{
+		btn: 'down',
+		Icon: ChevronDown,
+		cls: 'col-start-2 row-start-3',
+		aria: 'Down',
+	},
+] as const;
 const actions = [btn('b', 'B', '', 'Button B'), btn('a', 'A', '', 'Button A')];
 const pills = [
 	btn('select', 'SELECT', '', 'Select'),
@@ -66,7 +87,7 @@ const pills = [
 					onlostpointercapture={up(d.btn)}
 					oncontextmenu={(e) => e.preventDefault()}
 				>
-					{d.label}
+					<d.Icon size={18} strokeWidth={1.5} />
 				</button>
 			{/each}
 		</fieldset>
@@ -76,7 +97,7 @@ const pills = [
 				<button
 					type="button"
 					aria-label={a.aria}
-					class="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm font-bold text-slate-100 active:border-white/40 active:bg-white/25"
+					class="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm font-medium text-slate-100 active:border-white/40 active:bg-white/25"
 					style="touch-action: none;"
 					onpointerdown={down(a.btn)}
 					onpointerup={up(a.btn)}
@@ -95,7 +116,7 @@ const pills = [
 			<button
 				type="button"
 				aria-label={p.aria}
-				class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[9px] font-bold tracking-wider text-slate-300 active:bg-white/20"
+				class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-slate-300 active:bg-white/20"
 				style="touch-action: none;"
 				onpointerdown={down(p.btn)}
 				onpointerup={up(p.btn)}

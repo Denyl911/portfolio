@@ -12,6 +12,12 @@ function changeLanguage() {
 	locale.set(selectedLang);
 }
 
+const navItems = [
+	{ href: '/', key: 'home' },
+	{ href: '/about-me', key: 'about' },
+	{ href: '/projects', key: 'projects' },
+] as const;
+
 $effect(() => {
 	void page.url.pathname;
 	mobileMenuOpen = false;
@@ -36,191 +42,149 @@ function toggleMobileMenu() {
 </script>
 
 <header
-	class="sticky top-0 z-50 border-b border-white/20 bg-black/20 backdrop-blur-lg [@media(pointer:coarse)]:bg-[#011627]/95 [@media(pointer:coarse)]:backdrop-blur-none"
+	class="sticky top-0 z-50 flex h-12 shrink-0 items-stretch border-white/10 border-b bg-ink-900"
 >
-	<div class="flex">
-		<a
-			href="/"
-			data-interactive-cursor="text"
-			class="h-full border-[#1E2D3D] py-2 pl-4 text-lg font-semibold text-[#E5E9F0] md:border-r md:px-10 lg:px-16"
-		>
-			denilson-de-la-rosa
-		</a>
+	<a
+		href="/"
+		class="flex items-center whitespace-nowrap border-white/10 px-4 text-lg font-medium text-paper lg:border-r md:px-6"
+	>
+		denilson-de-la-rosa
+	</a>
 
-		<nav class="hidden md:flex">
+	<nav class="hidden lg:flex" aria-label="Main">
+		{#each navItems as item (item.href)}
 			<a
-				data-interactive-cursor="navitem"
-				href="/"
-				class="hvr-underline-from-center flex h-full items-center border-r border-[#1E2D3D] px-6 py-2 text-[#607B96] transition-colors duration-300 hover:text-[#E5E9F0]"
-				class:active={page.url.pathname === '/'}
-				>{$_('home')}</a
+				href={item.href}
+				class="nav-link flex h-full items-center whitespace-nowrap border-white/10 border-r px-4 text-sm text-fog transition-colors hover:text-paper"
+				class:active={page.url.pathname === item.href}
 			>
-			<a
-				data-interactive-cursor="navitem"
-				href="/about-me"
-				class="hvr-underline-from-center flex h-full items-center border-r border-[#1E2D3D] px-6 py-2 text-[#607B96] transition-colors duration-300 hover:text-[#E5E9F0]"
-				class:active={page.url.pathname === '/about-me'}
-				>{$_('about')}</a
-			>
-			<a
-				data-interactive-cursor="navitem"
-				href="/projects"
-				class="hvr-underline-from-center flex h-full items-center border-r border-[#1E2D3D] px-6 py-2 text-[#607B96] transition-colors duration-300 hover:text-[#E5E9F0]"
-				class:active={page.url.pathname === '/projects'}
-				>{$_('projects')}</a
-			>
-			<!-- <a
-				data-interactive-cursor="navitem"
-				href="/blog"
-				class="hvr-underline-from-center flex h-full items-center border-r border-[#1E2D3D] px-6 py-2 text-[#607B96] transition-colors duration-300 hover:text-[#E5E9F0]"
-				class:active={page.url.pathname.startsWith('/blog')}>_blog</a
-			> -->
-		</nav>
+				{$_(item.key)}
+			</a>
+		{/each}
+	</nav>
 
-		<nav
-			class="hidden grow justify-end md:flex"
-			data-interactive-cursor="navitem"
-		>
-			<div class="mr-2 flex items-center">
-				<div class="mr-2">
-					<Languages size={16} class="text-[#607B96]" aria-hidden="true" />
-				</div>
-				<select
-					data-interactive-cursor="btn"
-					bind:value={selectedLang}
-					onchange={() => changeLanguage()}
-					class=" rounded border border-[#1E2D3D] px-1 py-0.5 text-xs text-[#607B96]"
-					aria-label="Select language"
-				>
-					<option value="en">EN</option>
-					<option value="es">ES</option>
-					<option value="fr">FR</option>
-				</select>
-			</div>
-			<a
-				data-interactive-cursor="navitem"
-				href="/contact-me"
-				class="hvr-underline-from-center border-l border-[#1E2D3D] px-6 py-2 text-[#607B96] transition-colors duration-300 hover:text-[#E5E9F0]"
-				>{$_('contact')}</a
+	<div class="ml-auto hidden items-stretch lg:flex">
+		<div class="flex items-center gap-2 px-3">
+			<Languages
+				class="text-mist"
+				aria-hidden="true"
+				size={16}
+				strokeWidth={1.5}
+			/>
+			<select
+				bind:value={selectedLang}
+				onchange={() => changeLanguage()}
+				class="h-8 rounded-control border border-white/10 bg-ink-800 px-2 text-xs text-fog"
+				aria-label="Select language"
 			>
-		</nav>
-
-		<div class="mr-5 flex grow justify-end md:hidden">
-			<div class="mr-2 flex items-center">
-				<div class="mr-2">
-					<Languages size={16} class="text-[#607B96]" aria-hidden="true" />
-				</div>
-				<select
-					data-interactive-cursor="btn"
-					bind:value={selectedLang}
-					onchange={() => changeLanguage()}
-					class="rounded border border-[#1E2D3D] px-1 py-0.5 text-xs text-[#607B96]"
-					aria-label="Select language"
-				>
-					<option value="en">EN</option>
-					<option value="es">ES</option>
-					<option value="fr">FR</option>
-				</select>
-			</div>
-			<button
-				type="button"
-				onclick={toggleMobileMenu}
-				aria-label="Toggle menu"
-				aria-expanded={mobileMenuOpen}
-				class="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#607B96] focus:outline focus:outline-2 focus:outline-indigo-500"
-			>
-				{#if mobileMenuOpen}
-					<XIcon />
-				{:else}
-					<Menu />
-				{/if}
-			</button>
+				<option value="en">EN</option>
+				<option value="es">ES</option>
+				<option value="fr">FR</option>
+			</select>
 		</div>
+		<a
+			href="/contact-me"
+			class="nav-link flex items-center whitespace-nowrap border-white/10 border-l px-4 text-sm text-fog transition-colors hover:text-paper"
+			class:active={page.url.pathname === '/contact-me'}
+		>
+			{$_('contact')}
+		</a>
+	</div>
+
+	<div class="ml-auto flex items-center gap-2 pr-2 lg:hidden">
+		<Languages
+			class="text-mist"
+			aria-hidden="true"
+			size={16}
+			strokeWidth={1.5}
+		/>
+		<select
+			bind:value={selectedLang}
+			onchange={() => changeLanguage()}
+			class="h-8 rounded-control border border-white/10 bg-ink-800 px-1.5 text-xs text-fog"
+			aria-label="Select language"
+		>
+			<option value="en">EN</option>
+			<option value="es">ES</option>
+			<option value="fr">FR</option>
+		</select>
+		<button
+			type="button"
+			onclick={toggleMobileMenu}
+			aria-label="Toggle menu"
+			aria-expanded={mobileMenuOpen}
+			class="flex h-9 w-9 items-center justify-center text-fog focus-visible:outline-2 focus-visible:outline-accent"
+		>
+			{#if mobileMenuOpen}
+				<XIcon size={16} strokeWidth={1.5} />
+			{:else}
+				<Menu size={16} strokeWidth={1.5} />
+			{/if}
+		</button>
 	</div>
 </header>
 
 {#if mobileMenuOpen}
 	<div
-		class="fixed inset-0 z-40 flex flex-col items-start overflow-y-auto bg-[#011627]/95 p-1 pt-20 backdrop-blur-lg md:hidden"
+		class="fixed inset-0 z-40 flex flex-col items-start overflow-y-auto bg-ink-900 p-1 pt-14 lg:hidden"
 		role="dialog"
 		aria-modal="true"
 		aria-label="Menu"
 	>
-		<p
-			class="text-midnight mt-6 w-full border-b border-[#1E2D3D] p-4 text-xl hover:text-[#4D5BCE]"
-		>
+		<p class="mt-6 w-full border-white/10 border-b p-4 text-xl text-mist">
 			{$_('navigate')}
 		</p>
 		<a
 			href="/"
 			onclick={() => (mobileMenuOpen = false)}
-			class="flex min-h-[52px] w-full items-center border-b border-[#1E2D3D] p-4 text-xl text-[#E5E9F0] hover:text-[#4D5BCE]"
+			class="flex min-h-12 w-full items-center border-white/10 border-b p-4 text-xl text-paper hover:text-accent"
 			>{$_('home')}</a
 		>
 		<a
 			href="/about-me"
 			onclick={() => (mobileMenuOpen = false)}
-			class="flex min-h-[52px] w-full items-center border-b border-[#1E2D3D] p-4 text-xl text-[#E5E9F0] hover:text-[#4D5BCE]"
+			class="flex min-h-12 w-full items-center border-white/10 border-b p-4 text-xl text-paper hover:text-accent"
 			>{$_('about')}</a
 		>
 		<a
 			href="/projects"
 			onclick={() => (mobileMenuOpen = false)}
-			class="flex min-h-[52px] w-full items-center border-b border-[#1E2D3D] p-4 text-xl text-[#E5E9F0] hover:text-[#4D5BCE]"
+			class="flex min-h-12 w-full items-center border-white/10 border-b p-4 text-xl text-paper hover:text-accent"
 			>{$_('projects')}</a
 		>
-		<!-- <a
-			href="/blog"
-			onclick={() => (mobileMenuOpen = false)}
-			class="flex min-h-[52px] w-full items-center border-b border-[#1E2D3D] p-4 text-xl text-[#E5E9F0] hover:text-[#4D5BCE]"
-			>_blog</a
-		> -->
 		<a
 			href="/contact-me"
 			onclick={() => (mobileMenuOpen = false)}
-			class="flex min-h-[52px] w-full items-center border-b border-[#1E2D3D] p-4 text-xl text-[#E5E9F0] hover:text-[#4D5BCE]"
+			class="flex min-h-12 w-full items-center border-white/10 border-b p-4 text-xl text-paper hover:text-accent"
 			>{$_('contact')}</a
 		>
 	</div>
 {/if}
 
 <style>
-.hvr-underline-from-center {
-	display: inline-block;
-	vertical-align: middle;
-	-webkit-transform: perspective(1px) translateZ(0);
-	transform: perspective(1px) translateZ(0);
-	box-shadow: 0 0 1px rgba(0, 0, 0, 0);
+.nav-link {
 	position: relative;
 	overflow: hidden;
 }
-.hvr-underline-from-center:before {
+.nav-link::before {
 	content: "";
 	position: absolute;
-	z-index: -1;
-	left: 51%;
 	right: 51%;
 	bottom: 0;
-	background: #ffb86a;
+	left: 51%;
 	height: 2px;
-	-webkit-transition-property: left, right;
-	transition-property: left, right;
-	-webkit-transition-duration: 0.3s;
-	transition-duration: 0.3s;
-	-webkit-transition-timing-function: ease-out;
-	transition-timing-function: ease-out;
+	background: var(--color-accent);
+	transition:
+		left 0.3s ease-out,
+		right 0.3s ease-out;
 }
-.hvr-underline-from-center:hover:before,
-.hvr-underline-from-center:focus:before,
-.hvr-underline-from-center:active:before {
+.nav-link:hover::before,
+.nav-link:focus-visible::before,
+.nav-link.active::before {
 	left: 0;
 	right: 0;
 }
-.hvr-underline-from-center.active {
-	color: #e5e9f0;
-}
-.hvr-underline-from-center.active:before {
-	left: 0;
-	right: 0;
+.nav-link.active {
+	color: var(--color-paper);
 }
 </style>

@@ -16,7 +16,7 @@ let {
 } = $props();
 </script>
 
-<div class="w-full rounded-lg border border-[#1E2D3D] bg-[#011221] p-4 text-sm">
+<div class="w-full rounded-lg border border-white/10 bg-ink-850 p-4 text-sm">
 	<div class="mb-3 flex items-center justify-between">
 		<div class="flex items-center">
 			<img
@@ -27,23 +27,20 @@ let {
 			>
 			<div>
 				<p class="text-[#4D5BCE]">{username}</p>
-				<p class="text-midnight text-xs">Created {createdTime}</p>
+				<p class="text-mist text-xs">Created {createdTime}</p>
 			</div>
 		</div>
 	</div>
 
 	<div class="mb-3 overflow-x-auto rounded bg-[#010C15] p-3">
-		<pre
-			class="whitespace-pre-wrap"
-			data-interactive-cursor="code"
-		><code class="text-xs"
+		<pre class="whitespace-pre-wrap"><code class="text-xs"
 				>{@html Prism.highlight(code, Prism.languages[lang], lang)}</code
 			></pre>
 	</div>
 
 	{#if description}
 		<div class="flex items-start justify-between">
-			<p class="text-midnight pr-2 text-xs">{description}</p>
+			<p class="text-mist pr-2 text-xs">{description}</p>
 		</div>
 	{/if}
 </div>

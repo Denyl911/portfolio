@@ -209,11 +209,12 @@ export const projectsData: Project[] = [
 	},
 ];
 
-export const BADGE_STYLES: Record<ProjectBadge, string> = {
-	live: 'border-amber-400/30 bg-amber-950/70 text-amber-300',
-	'open-source': 'border-emerald-400/30 bg-emerald-950/70 text-emerald-300',
-	private: 'border-violet-400/30 bg-violet-950/70 text-violet-300',
-	product: 'border-sky-400/30 bg-sky-950/70 text-sky-300',
+/** Dot color per badge. The label itself stays neutral mono text. */
+export const BADGE_DOT_STYLES: Record<ProjectBadge, string> = {
+	live: 'bg-accent',
+	'open-source': 'bg-fog',
+	private: 'bg-mist',
+	product: 'bg-paper/70',
 };
 
 /** i18n key for a badge label (see src/lib/i18n/*.json). */

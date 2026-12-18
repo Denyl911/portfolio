@@ -1,145 +1,89 @@
 <script lang="ts">
-import { onMount } from 'svelte';
 import { _ } from 'svelte-i18n';
-import GlareHover from '$lib/components/bits/GlareHover.svelte';
-import SpotlightCard from '$lib/components/bits/SpotlightCard.svelte';
-import { BADGE_STYLES, badgeLabelKey, type Project } from '$lib/data/projects';
+import {
+	BADGE_DOT_STYLES,
+	badgeLabelKey,
+	type Project,
+} from '$lib/data/projects';
 
 let {
 	project,
 	openModal,
 }: { project: Project; openModal: (project: Project) => void } = $props();
 
-// Heavy pointer effects only on precise pointers; touch gets the flat card.
-let reduceEffects = $state(true);
-onMount(() => {
-	reduceEffects =
-		(window.matchMedia?.('(pointer: coarse)').matches ?? true) ||
-		(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-});
-
 const badge = $derived(project.badge);
 const visibleTechs = $derived((project.technologies ?? []).slice(0, 4));
 const extraTechs = $derived(
 	Math.max(0, (project.technologies ?? []).length - 4),
 );
-
-function activateCard() {
-	openModal(project);
-}
-
-function onCardKeydown(event: KeyboardEvent) {
-	if (event.key === 'Enter' || event.key === ' ') {
-		event.preventDefault();
-		activateCard();
-	}
-}
-
 const badgeLabel = $derived($_(badgeLabelKey(badge)));
 </script>
 
-{#snippet cardBody()}
-	<div class="relative aspect-[16/10] overflow-hidden">
+<article
+	class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-850 transition-colors hover:border-white/20 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent"
+>
+	<div class="relative aspect-[16/10] overflow-hidden border-white/10 border-b">
 		<img
 			src={project.imageUrl}
-			alt={project.title ?? 'Project preview'}
+			alt=""
 			width={800}
 			height={500}
 			loading="lazy"
 			decoding="async"
-			class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+			class="h-full w-full object-cover"
 		>
 		{#if badge}
 			<span
-				class="absolute top-3 right-3 rounded-md border px-2 py-1 text-[11px] font-medium backdrop-blur-sm {BADGE_STYLES[badge]}"
+				class="absolute top-3 right-3 flex items-center gap-1.5 rounded-md border border-white/10 bg-ink-900/80 px-2 py-1 font-mono text-[11px] text-fog"
 			>
+				<span
+					aria-hidden="true"
+					class="h-1.5 w-1.5 rounded-full {BADGE_DOT_STYLES[badge]}"
+				></span>
 				{badgeLabel}
 			</span>
 		{/if}
-		<div
-			class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-90"
-		></div>
 	</div>
-	<div
-		class="flex flex-1 flex-col p-4 sm:p-5"
-		data-interactive-cursor="navitem"
-	>
-		<h3 class="mb-2 flex items-baseline gap-1.5 text-lg font-semibold">
-			<span class="text-[#607b96]">//</span>
-			<span class="text-white">{project.title}</span>
+	<div class="flex flex-1 flex-col p-5">
+		<h3 class="font-display mb-2 text-lg font-medium">
+			<span class="text-mist">//</span>
+			<button
+				type="button"
+				onclick={() => openModal(project)}
+				aria-haspopup="dialog"
+				class="text-paper after:absolute after:inset-0 after:content-[''] hover:text-accent"
+			>
+				{project.title}
+			</button>
 		</h3>
 		<p
-			class="mb-3 line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-gray-300"
+			class="mb-3 line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-fog"
 		>
 			{project.description}
 		</p>
 		{#if visibleTechs.length > 0}
-			<!-- biome-ignore lint/a11y/useAriaPropsSupportedByRole: grouping label only, no interactive role -->
-			<div class="mb-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+			<ul class="mb-4 flex flex-wrap gap-1.5" aria-label="Technologies">
 				{#each visibleTechs as tech (tech)}
-					<span
-						class="rounded-md border border-white/10 bg-[#1E2D3D]/80 px-2 py-0.5 text-[11px] text-gray-300"
+					<li
+						class="rounded-md border border-white/10 bg-ink-800 px-2 py-0.5 text-[11px] text-fog"
 					>
 						{tech}
-					</span>
+					</li>
 				{/each}
 				{#if extraTechs > 0}
-					<span
-						class="rounded-md border border-white/10 bg-[#1E2D3D]/80 px-2 py-0.5 text-[11px] text-[#607B96]"
+					<li
+						class="rounded-md border border-white/10 bg-ink-800 px-2 py-0.5 text-[11px] text-mist"
 					>
 						+{extraTechs}
-					</span>
+					</li>
 				{/if}
-			</div>
+			</ul>
 		{/if}
 		<span
-			class="mt-auto flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#45556c]/60 px-6 py-3 text-sm font-semibold text-white transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-[#ffb86a] group-hover:to-[#FEA55F] group-hover:text-[#01080E]"
+			aria-hidden="true"
+			class="mt-auto flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink-800 px-6 py-3 text-sm font-medium text-paper transition-colors duration-300 group-hover:bg-accent group-hover:text-accent-ink"
 		>
-			{$_('viewProject')} <span aria-hidden="true">→</span>
+			{$_('viewProject')} <span>→</span>
 		</span>
 	</div>
-{/snippet}
-
-{#if reduceEffects}
-	<!-- biome-ignore lint/a11y/useSemanticElements: card body has heading/flow content that is invalid inside <button> -->
-	<div
-		role="button"
-		tabindex="0"
-		aria-haspopup="dialog"
-		aria-label={project.title}
-		onclick={activateCard}
-		onkeydown={onCardKeydown}
-		class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/20 bg-black/20 transition-transform duration-300 hover:scale-[1.01] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb86a]"
-	>
-		{@render cardBody()}
-	</div>
-{:else}
-	<SpotlightCard
-		spotlightColor="rgba(97, 95, 255, 0.25)"
-		class="h-full !rounded-xl !border-white/20 !bg-black/20 !p-0 backdrop-blur-lg"
-	>
-		<GlareHover
-			width="100%"
-			height="100%"
-			background="transparent"
-			borderRadius="12px"
-			borderColor="transparent"
-			glareOpacity={0.25}
-			transitionDuration={650}
-			class="!border-0"
-		>
-			<!-- biome-ignore lint/a11y/useSemanticElements: card body has heading/flow content that is invalid inside <button> -->
-			<div
-				role="button"
-				tabindex="0"
-				aria-haspopup="dialog"
-				aria-label={project.title}
-				onclick={activateCard}
-				onkeydown={onCardKeydown}
-				class="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffb86a]"
-			>
-				{@render cardBody()}
-			</div>
-		</GlareHover>
-	</SpotlightCard>
-{/if}
+</article>

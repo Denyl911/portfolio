@@ -78,7 +78,7 @@ onDestroy(() => {
 	{#if variant === 'dock'}
 		<!-- Dock al fondo del sidebar (solo desktop: el sidebar solo existe en lg+) -->
 		<section
-			class="hidden shrink-0 border-t border-white/10 bg-black/30 px-2 py-2 lg:block"
+			class="hidden shrink-0 border-t border-white/10 bg-ink-900 px-2 py-2 lg:block"
 			aria-label={$_('os.miniplayerLabel')}
 			in:fade={{ duration: 150 }}
 			out:fade={{ duration: 150 }}
@@ -96,7 +96,7 @@ onDestroy(() => {
 						alt=""
 						width={34}
 						height={34}
-						class="h-[34px] w-[34px] shrink-0 rounded-md"
+						class="h-[34px] w-[34px] shrink-0 rounded-lg"
 					>
 					<span class="min-w-0 flex-1">
 						<span class="block truncate text-xs font-medium text-white"
@@ -118,7 +118,7 @@ onDestroy(() => {
 					aria-label={$_('os.closeMiniplayer')}
 					class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-400 hover:text-white"
 				>
-					<X size={15} />
+					<X size={16} strokeWidth={1.5} />
 				</button>
 			</div>
 			<fieldset class="mt-1 flex items-center justify-center gap-1">
@@ -135,7 +135,7 @@ onDestroy(() => {
 					type="button"
 					onclick={() => audio.toggle()}
 					aria-label={audio.playing ? $_('os.pause') : $_('os.play')}
-					class="flex h-9 w-9 items-center justify-center rounded-full text-[#020618]"
+					class="flex h-9 w-9 items-center justify-center rounded-full text-accent-ink"
 					style="background: {accent}"
 				>
 					{#if audio.playing}
@@ -163,7 +163,7 @@ onDestroy(() => {
 			out:fade={{ duration: 150 }}
 		>
 			<div
-				class="mx-auto flex w-[min(92vw,380px)] items-center gap-1.5 rounded-full border border-white/15 bg-black/90 py-1.5 pr-1.5 pl-2 shadow-2xl backdrop-blur"
+				class="mx-auto flex w-[min(92vw,380px)] items-center gap-1.5 rounded-full border border-white/10 bg-ink-850 py-1.5 pr-1.5 pl-2"
 				onpointerdown={poke}
 			>
 				<button
@@ -187,7 +187,7 @@ onDestroy(() => {
 					type="button"
 					onclick={() => audio.toggle()}
 					aria-label={audio.playing ? $_('os.pause') : $_('os.play')}
-					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#020618]"
+					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-accent-ink"
 					style="background: {accent}"
 				>
 					{#if audio.playing}
@@ -210,7 +210,7 @@ onDestroy(() => {
 					aria-label={$_('os.closeMiniplayer')}
 					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 hover:text-white"
 				>
-					<X size={15} />
+					<X size={16} strokeWidth={1.5} />
 				</button>
 			</div>
 		</section>

@@ -26,18 +26,18 @@ let {
 			>
 				<span
 					aria-hidden="true"
-					class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#020618]"
+					class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-medium text-accent-ink"
 					style="background: {c.color}"
 				>
 					{c.initials}
 				</span>
 				<span class="min-w-0 flex-1">
 					<span class="flex items-baseline justify-between gap-2">
-						<span class="truncate text-[13px] font-semibold text-white"
+						<span class="truncate text-[13px] font-medium text-white"
 							>{c.name}</span
 						>
 						{#if last}
-							<span class="shrink-0 text-[10px] tabular-nums text-slate-500"
+							<span class="shrink-0 text-[11px] tabular-nums text-slate-500"
 								>{fmtTime(last.ts)}</span
 							>
 						{/if}
@@ -56,7 +56,7 @@ let {
 						{#if t && t.unread > 0}
 							<span
 								aria-hidden="true"
-								class="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full px-1 text-[9px] font-bold text-[#020618]"
+								class="flex min-h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-medium text-accent-ink"
 								style="background: {c.color}"
 							>
 								{t.unread}

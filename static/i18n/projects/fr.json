@@ -4,13 +4,13 @@
 			"id": 1,
 			"title": "sports-platform",
 			"description": "Plateforme de tournois multisports avec tableaux, classements et espace organisateur.",
-			"longDescription": "Monorepo bâti sur une idée : les types voyagent de la base de données au client sans être copiés — tables Drizzle vers schémas TypeBox, routes Elysia validées et client Eden, le tout vérifié par le typage. API Bun + Elysia avec REST, WebSockets et OpenAPI, site public et dashboard TanStack Start, PostgreSQL et Turborepo."
+			"longDescription": "Les types voyagent de la base de données au client sans être recopiés : tables Drizzle vers schémas TypeBox, routes Elysia validées et client Eden, le tout vérifié par le compilateur. API Bun + Elysia avec REST, WebSockets et OpenAPI, site public TanStack Start et tableau de bord admin, PostgreSQL et Turborepo."
 		},
 		{
 			"id": 2,
 			"title": "retail-pos",
 			"description": "Système de point de vente et d'inventaire pour un commerce de détail.",
-			"longDescription": "API Go (Fiber + Huma, GORM, MariaDB, migrations goose) avec sessions JWT et docs OpenAPI, consommée par un client SvelteKit 5 + Tauri 2 pour desktop, web et Android. Ventes, retours, inventaire et accès par rôle avec lecture de codes-barres."
+			"longDescription": "API Go (Fiber + Huma, GORM, MariaDB, migrations goose) avec sessions JWT et docs OpenAPI, utilisée par un client SvelteKit 5 + Tauri 2 pour bureau, web et Android. Ventes, retours, stock et accès par rôles avec lecteur de codes-barres."
 		},
 		{
 			"id": 3,
@@ -28,7 +28,7 @@
 			"id": 5,
 			"title": "news-autopilot",
 			"description": "Pipeline d'ingestion et de publication de news assisté par IA.",
-			"longDescription": "Scraping avec Crawl4AI, découverte via SearXNG, déduplication d'URL et clustering par embeddings, réécriture et enrichissement multi-sources par LLM, images sur S3 et publication automatique vers WordPress — piloté depuis un bot Telegram avec notes vocales."
+			"longDescription": "Scraping avec Crawl4AI, découverte via SearXNG, dédoublonnage d’URL et clustering par embeddings, réécriture LLM et enrichissement multi-sources, images sur S3 et publication automatique vers WordPress. Piloté depuis un bot Telegram qui accepte aussi des notes vocales."
 		},
 		{
 			"id": 6,
@@ -58,7 +58,7 @@
 			"id": 10,
 			"title": "portfolio",
 			"description": "Ce portfolio.",
-			"longDescription": "Portfolio SvelteKit 2 + Svelte 5 avec un mini OS interactif, i18n EN/ES/FR, Tailwind CSS 4, GSAP et audio Strudel rendu hors ligne."
+			"longDescription": "Le site où vous êtes : SvelteKit 2 + Svelte 5 avec un mini OS interactif, i18n EN/ES/FR, Tailwind CSS 4, GSAP et audio Strudel rendu hors ligne."
 		}
 	]
 }

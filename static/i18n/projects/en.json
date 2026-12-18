@@ -4,13 +4,13 @@
 			"id": 1,
 			"title": "sports-platform",
 			"description": "Multi-sport tournament platform with live brackets, standings and an organizer dashboard.",
-			"longDescription": "Monorepo built around one idea: types travel from the database to the client without being copied — Drizzle tables to TypeBox schemas, validated Elysia routes and an Eden client, all type-checked. Bun + Elysia API with REST, WebSockets and OpenAPI, TanStack Start public site plus admin dashboard, PostgreSQL and Turborepo."
+			"longDescription": "Types travel from the database to the client without being copied: Drizzle tables to TypeBox schemas, validated Elysia routes and an Eden client, all type-checked. Bun + Elysia API with REST, WebSockets and OpenAPI, TanStack Start public site plus admin dashboard, PostgreSQL and Turborepo."
 		},
 		{
 			"id": 2,
 			"title": "retail-pos",
 			"description": "Point-of-sale and inventory system for a retail business.",
-			"longDescription": "Go API (Fiber + Huma, GORM, MariaDB, goose migrations) with JWT sessions and OpenAPI docs, consumed by a SvelteKit 5 + Tauri 2 client for desktop, web and Android. Sales, returns, inventory and role-based access with barcode scanning."
+			"longDescription": "Go API (Fiber + Huma, GORM, MariaDB, goose migrations) with JWT sessions and OpenAPI docs, used by a SvelteKit 5 + Tauri 2 client for desktop, web and Android. Sales, returns, inventory and role-based access with barcode scanning."
 		},
 		{
 			"id": 3,
@@ -28,7 +28,7 @@
 			"id": 5,
 			"title": "news-autopilot",
 			"description": "AI-assisted news ingestion and publishing pipeline.",
-			"longDescription": "Scraping with Crawl4AI, discovery via SearXNG, URL dedup and embedding-based clustering, LLM rewriting and multi-source enrichment, S3 image storage and autopilot publishing to WordPress — operated from a Telegram bot with voice notes."
+			"longDescription": "Scraping with Crawl4AI, discovery via SearXNG, URL dedup and embedding-based clustering, LLM rewriting and multi-source enrichment, S3 image storage and autopilot publishing to WordPress. It runs from a Telegram bot that also takes voice notes."
 		},
 		{
 			"id": 6,
@@ -58,7 +58,7 @@
 			"id": 10,
 			"title": "portfolio",
 			"description": "This portfolio.",
-			"longDescription": "SvelteKit 2 + Svelte 5 portfolio with an interactive mini OS, EN/ES/FR i18n, Tailwind CSS 4, GSAP and offline-rendered Strudel audio."
+			"longDescription": "The site you're on: SvelteKit 2 + Svelte 5 with an interactive mini OS, EN/ES/FR i18n, Tailwind CSS 4, GSAP and offline-rendered Strudel audio."
 		}
 	]
 }

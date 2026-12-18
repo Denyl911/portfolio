@@ -56,7 +56,7 @@ onMount(() => {
 });
 </script>
 
-<div class="relative flex w-full flex-grow flex-col overflow-hidden bg-ink-900">
+<div class="relative flex w-full flex-grow flex-col bg-ink-900 lg:overflow-hidden">
 	<div class="absolute inset-0" aria-hidden="true">
 		<Dither
 			pixelSize={3}
@@ -83,7 +83,7 @@ onMount(() => {
 		class="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/50 to-transparent"
 	></div>
 	<div
-		class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-grow flex-col items-center justify-center gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 lg:flex-row lg:justify-between lg:gap-10 lg:py-0"
+		class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-grow flex-col items-center justify-start gap-10 px-4 py-8 sm:gap-12 sm:px-6 sm:py-14 lg:flex-row lg:justify-between lg:gap-10 lg:py-0"
 	>
 		<div
 			class="w-full py-4 text-center sm:py-6 lg:w-[42%] lg:py-0 lg:text-left"

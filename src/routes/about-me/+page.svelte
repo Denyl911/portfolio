@@ -165,14 +165,13 @@ async function selectContent(
 	activeItemKey = itemKey;
 	activeSubKey = subItemKey;
 	if (subItemKey && PersonalInfoItems[itemKey]?.subItems?.[subItemKey]) {
+		activeDesktopTab = PersonalInfoItems[itemKey].subItems[subItemKey].text;
 		if (subItemKey === 'skills') {
 			showSkills = true;
-			activeDesktopTab = PersonalInfoItems[itemKey].subItems[subItemKey].text;
-			return;
+		} else {
+			currentContent = PersonalInfoItems[itemKey].subItems[subItemKey].content;
+			await renderBio();
 		}
-		currentContent = PersonalInfoItems[itemKey].subItems[subItemKey].content;
-		activeDesktopTab = PersonalInfoItems[itemKey].subItems[subItemKey].text;
-		await renderBio();
 	} else if (itemKey === 'contacts') {
 		currentContent = '## Contact \n\n';
 		currentContent += contactItems

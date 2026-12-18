@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Genera covers 1280×800 para proyectos sin captura pública segura.
+ * Genera covers 1280×800 abstractas para las cards de proyectos.
+ * Sin texto, sin glow, sin gradientes de color: tinta plana + un acento mint.
+ * El título, stack y estado se renderizan en DOM (ProjectCard/ProjectModal).
  * Renderiza HTML con Brave/Chromium (playwright-core) y exporta PNG + WebP
  * a src/lib/assets/. Uso: node scripts/generate-project-covers.mjs
  */
 import { existsSync } from 'node:fs';
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
@@ -24,135 +26,137 @@ const BROWSER_CANDIDATES = [
 	'/usr/bin/google-chrome-stable',
 ];
 
+const INK = '#0b0d14';
+const LINE = 'rgba(238,240,245,0.16)';
+const MUTED = 'rgba(238,240,245,0.07)';
+const ACCENT = '#43d9ad';
+
+/** One abstract motif per project: geometry from what the project does. */
+const MOTIFS = {
+	// tournament brackets + court lane lines
+	'sports-platform': `
+		<g stroke="${LINE}" fill="none" stroke-width="3">
+			<rect x="120" y="150" width="1040" height="500" rx="24"/>
+			<path d="M120 400h1040M440 150v500M840 150v500"/>
+			<path d="M280 260h-80v140M280 540h-80v-140" />
+		</g>
+		<g stroke="${LINE}" fill="none" stroke-width="6">
+			<path d="M160 250h120v300H160M1120 250H1000v300h120"/>
+		</g>
+		<circle cx="440" cy="400" r="90" stroke="${LINE}" fill="none" stroke-width="3"/>
+		<path d="M840 320h160v160H840z" stroke="${ACCENT}" fill="none" stroke-width="4"/>`,
+	// receipt edge + barcode stripes
+	'retail-pos': `
+		<g fill="${MUTED}">
+			<rect x="200" y="140" width="420" height="520" rx="8"/>
+		</g>
+		<g stroke="${LINE}" stroke-width="3">
+			<path d="M240 210h340M240 270h340M240 330h220M240 390h340M240 450h280"/>
+			<path d="M240 560h340" stroke-dasharray="10 10"/>
+		</g>
+		<path d="M200 660l20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20" stroke="${LINE}" fill="none" stroke-width="3"/>
+		<g stroke="${ACCENT}" stroke-width="10">
+			<path d="M760 240v300M800 240v300M830 240v300M880 240v300M930 240v300M960 240v300M1010 240v300"/>
+		</g>`,
+	// QR-like modules
+	'event-checkin': `
+		<g fill="${LINE}">
+			<rect x="240" y="160" width="200" height="200"/><rect x="840" y="160" width="200" height="200"/>
+			<rect x="240" y="440" width="200" height="200"/>
+			<rect x="480" y="200" width="48" height="48"/><rect x="576" y="200" width="48" height="48"/>
+			<rect x="672" y="296" width="48" height="48"/><rect x="480" y="392" width="48" height="48"/>
+			<rect x="576" y="488" width="48" height="48"/><rect x="672" y="584" width="48" height="48"/>
+			<rect x="840" y="440" width="48" height="48"/><rect x="936" y="536" width="48" height="48"/>
+			<rect x="840" y="584" width="48" height="48"/><rect x="1032" y="584" width="48" height="48"/>
+		</g>
+		<g fill="${INK}"><rect x="280" y="200" width="120" height="120"/><rect x="880" y="200" width="120" height="120"/><rect x="280" y="480" width="120" height="120"/></g>
+		<g stroke="${LINE}" fill="none" stroke-width="16"><rect x="280" y="200" width="120" height="120"/><rect x="880" y="200" width="120" height="120"/><rect x="280" y="480" width="120" height="120"/></g>
+		<rect x="880" y="480" width="120" height="120" fill="${ACCENT}"/>`,
+	// table of records + folder tab
+	'policyholder-crm': `
+		<g stroke="${LINE}" fill="none" stroke-width="3">
+			<path d="M180 220h920M180 320h920M180 420h920M180 520h920M180 620h920"/>
+			<path d="M180 180v480M400 180v480M620 180v480M840 180v480M1100 180v480"/>
+			<path d="M180 180h920"/>
+		</g>
+		<g fill="${MUTED}"><rect x="220" y="240" width="140" height="60"/><rect x="440" y="340" width="140" height="60"/><rect x="660" y="440" width="140" height="60"/></g>
+		<rect x="860" y="240" width="200" height="60" fill="${ACCENT}"/>`,
+	// feed nodes converging into one
+	'news-autopilot': `
+		<g stroke="${LINE}" fill="none" stroke-width="3">
+			<path d="M240 200c300 0 300 200 560 200M240 400h560M240 600c300 0 300-200 560-200"/>
+		</g>
+		<g fill="${LINE}">
+			<circle cx="240" cy="200" r="14"/><circle cx="240" cy="400" r="14"/><circle cx="240" cy="600" r="14"/>
+		</g>
+		<circle cx="880" cy="400" r="120" stroke="${LINE}" fill="none" stroke-width="3"/>
+		<circle cx="880" cy="400" r="16" fill="${ACCENT}"/>
+		<path d="M1000 400h160M860 520v100M900 520v100" stroke="${LINE}" stroke-width="3"/>`,
+	// generative rings
+	'drose-generative': `
+		<g stroke="${LINE}" fill="none">
+			<circle cx="640" cy="400" r="80" stroke-width="2"/>
+			<circle cx="640" cy="400" r="140" stroke-width="2"/>
+			<circle cx="640" cy="400" r="200" stroke-width="2"/>
+			<circle cx="640" cy="400" r="260" stroke-width="2"/>
+			<circle cx="640" cy="400" r="320" stroke-width="2"/>
+		</g>
+		<g stroke="${LINE}" stroke-width="2">
+			<path d="M320 400h640M640 80v640"/>
+		</g>
+		<circle cx="760" cy="330" r="8" fill="${ACCENT}"/>`,
+	// shader wave lines
+	'hyprglaze-plugin': `
+		<g stroke="${LINE}" fill="none" stroke-width="3">
+			<path d="M120 300c120-120 240 120 360 0s240 120 360 0 200 96 320 0"/>
+			<path d="M120 380c120-120 240 120 360 0s240 120 360 0 200 96 320 0"/>
+			<path d="M120 460c120-120 240 120 360 0s240 120 360 0 200 96 320 0"/>
+			<path d="M120 540c120-120 240 120 360 0s240 120 360 0 200 96 320 0"/>
+		</g>
+		<circle cx="880" cy="380" r="10" fill="${ACCENT}"/>`,
+};
+
 const COVERS = [
-	{
-		slug: 'sports-platform',
-		code: 'SP',
-		accent: '#43d9ad',
-		stack: ['Bun', 'Elysia', 'Drizzle', 'PostgreSQL', 'TanStack Start', 'WebSockets'],
-		status: 'open source',
-	},
-	{
-		slug: 'retail-pos',
-		code: 'RP',
-		accent: '#ffb86a',
-		stack: ['Go', 'Fiber', 'Huma', 'GORM', 'MariaDB', 'SvelteKit 5', 'Tauri 2'],
-		status: 'case study · private client',
-	},
-	{
-		slug: 'event-checkin',
-		code: 'EQ',
-		accent: '#615fff',
-		stack: ['Bun', 'Elysia', 'Drizzle', 'PostgreSQL', 'HMAC QR', 'Google IAP'],
-		status: 'case study · private client',
-	},
-	{
-		slug: 'policyholder-crm',
-		code: 'PH',
-		accent: '#fe53bb',
-		stack: ['Vue', 'Nuxt', 'Node.js', 'Express', 'JWT', 'OpenAPI'],
-		status: 'case study · private client',
-	},
-	{
-		slug: 'news-autopilot',
-		code: 'NA',
-		accent: '#43d9ad',
-		stack: ['Bun', 'Elysia', 'Crawl4AI', 'SearXNG', 'Qwen', 'S3', 'WordPress'],
-		status: 'case study · private client',
-	},
-	{
-		slug: 'drose-generative',
-		out: 'd-rose-cover',
-		code: 'DR',
-		accent: '#fe53bb',
-		stack: ['p5.js', 'Vite', 'Bun', 'Canvas', 'Perlin noise'],
-		status: 'open source',
-		image: 'd-rose-favicon.png',
-	},
-	{
-		slug: 'hyprglaze-plugin',
-		code: 'HG',
-		accent: '#a78bfa',
-		stack: ['Luau', 'Noctalia', 'Hyprland', 'Shadertoy', 'Lua tests'],
-		status: 'open source',
-	},
+	{ slug: 'sports-platform' },
+	{ slug: 'retail-pos' },
+	{ slug: 'event-checkin' },
+	{ slug: 'policyholder-crm' },
+	{ slug: 'news-autopilot' },
+	{ slug: 'drose-generative', out: 'd-rose-cover', motif: 'drose-generative' },
+	{ slug: 'hyprglaze-plugin' },
 ];
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-function html({ slug, code, accent, stack, status, art }) {
+function html({ slug, motif }) {
 	return `<!doctype html>
 <meta charset="utf-8">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;width:1280px;height:800px;overflow:hidden}
-  body{
-    background:#011627;
-    color:#e5e9f0;
-    font-family:ui-monospace,'DejaVu Sans Mono','Fira Code',monospace;
-    padding:44px;
-  }
-  .frame{
-    position:relative;height:100%;border:1px solid #1e2d3d;border-radius:18px;
-    background:linear-gradient(135deg,#012133 0%,#011627 55%,#001526 100%);
-    overflow:hidden;display:flex;flex-direction:column;
-  }
-  .grid{
-    position:absolute;inset:0;opacity:.5;
-    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-    background-size:48px 48px;
-  }
-  .glow{
-    position:absolute;width:620px;height:620px;right:-180px;top:-220px;border-radius:50%;
-    background:radial-gradient(circle,${accent}33,transparent 65%);
-  }
-  header{
-    position:relative;z-index:1;display:flex;align-items:center;gap:10px;
-    padding:18px 22px;border-bottom:1px solid #1e2d3d;color:#607b96;font-size:15px;
-  }
-  .dot{width:11px;height:11px;border-radius:50%;background:#1e2d3d}
-  .path{margin-left:10px}
-  main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 64px}
-  .code{
-    width:92px;height:92px;border-radius:20px;display:flex;align-items:center;justify-content:center;
-    font-size:34px;font-weight:800;color:${accent};border:1px solid ${accent}66;background:${accent}14;
-    letter-spacing:-1px;margin-bottom:26px;
-  }
-  .art{
-    width:300px;height:300px;object-fit:contain;margin-bottom:22px;
-    filter:drop-shadow(0 18px 40px ${accent}33);
-  }
-  .kicker{color:#607b96;font-size:20px;margin-bottom:10px}
-  h1{font-size:58px;line-height:1.05;margin:0 0 18px;color:#e5e9f0;letter-spacing:-2px}
-  .stack{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 26px}
-  .stack li{
-    font-size:17px;color:${accent};background:${accent}14;border:1px solid ${accent}3d;
-    padding:7px 13px;border-radius:999px;
-  }
-  footer{position:relative;z-index:1;padding:18px 64px;border-top:1px solid #1e2d3d;color:#607b96;font-size:16px}
-  .status{color:${accent}}
+  html,body{margin:0;width:1280px;height:800px;overflow:hidden;background:${INK}}
 </style>
-<div class="frame">
-  <div class="grid"></div><div class="glow"></div>
-  <header><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="path">~/projects/${esc(slug)}</span></header>
-  <main>
-    ${art ? `<img class="art" src="${art}" alt="">` : `<div class="code">${esc(code)}</div>`}
-    <div class="kicker">// project</div>
-    <h1>${esc(slug)}</h1>
-    <ul class="stack">${stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-  </main>
-  <footer><span class="status">●</span> ${esc(status)}</footer>
-</div>`;
+<svg width="1280" height="800" viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="${INK}"/>
+  <rect x="1" y="1" width="1278" height="798" stroke="${MUTED}" fill="none"/>
+  ${MOTIFS[motif ?? slug] ?? ''}
+</svg>`;
 }
 
 function ffmpeg(input, output, extra = []) {
 	return new Promise((resolveRun, reject) => {
-		const child = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', input, ...extra, output]);
+		const child = spawn('ffmpeg', [
+			'-y',
+			'-loglevel',
+			'error',
+			'-i',
+			input,
+			...extra,
+			output,
+		]);
 		let err = '';
 		child.stderr.on('data', (c) => (err += c));
 		child.on('error', reject);
-		child.on('close', (code) => (code === 0 ? resolveRun() : reject(new Error(err))));
+		child.on('close', (code) =>
+			code === 0 ? resolveRun() : reject(new Error(err)),
+		);
 	});
 }
 
@@ -170,18 +174,17 @@ const browser = await chromium.launch({
 });
 
 try {
-	const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+	const page = await browser.newPage({
+		viewport: { width: 1280, height: 800 },
+	});
 	for (const cover of COVERS) {
-		const art = cover.image
-			? `data:image/png;base64,${(await readFile(join(OUT, cover.image))).toString('base64')}`
-			: undefined;
-		await page.setContent(html({ ...cover, art }), { waitUntil: 'load' });
+		await page.setContent(html(cover), { waitUntil: 'load' });
 		const base = cover.out ?? cover.slug;
 		const png = join(OUT, `${base}.png`);
 		const webp = join(OUT, `${base}.webp`);
 		await page.screenshot({ path: png, type: 'png' });
 		await ffmpeg(png, webp, ['-c:v', 'libwebp', '-quality', '82']);
-		console.log(`✓ ${base}.png + .webp`);
+		console.log(`✓ ${base}.webp`);
 	}
 } finally {
 	await browser.close();

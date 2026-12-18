@@ -1,0 +1,6 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"registries": {
+		"@sveltebits": "https://sveltebits.xyz/r/{name}.json"
+	}
+}

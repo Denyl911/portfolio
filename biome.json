@@ -51,13 +51,18 @@
 	},
 	"overrides": [
 		{
-			"includes": ["**/*.svelte"],
+			"includes": [
+				"**/*.svelte"
+			],
 			"linter": {
 				"rules": {
 					"suspicious": {
 						"noAssignInExpressions": "off"
 					}
 				}
+			},
+			"formatter": {
+				"enabled": false
 			}
 		}
 	]
